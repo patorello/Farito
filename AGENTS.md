@@ -1,0 +1,92 @@
+# AGENTS.md
+
+Manual de trabajo de este repo. Leelo antes de empezar cualquier tarea acá.
+
+---
+
+## Qué es
+
+Este repo es **Farito DS**, el design system de **Farito**, una app de salud.
+
+Farito es el portal de salud personal de cada usuario: entra y ve sus recetas y la medicación que tiene que tomar, los análisis y chequeos que se hizo en el año, y sus citas (dentista, clínico, oftalmólogo). Además puede grabar sus consultas y tomar notas, hablar con un agente de IA sobre cómo se siente, y ponerse objetivos de revisiones anuales, con un panel de datos y métricas para seguirlo todo.
+
+Farito DS es la capa visual y de interacción de ese portal: los tokens, los componentes y los patrones que hacen que Farito se vea y se comporte igual en todas sus pantallas.
+
+**Lo que eso implica para tu trabajo:** acá se muestra información médica de personas reales. Un valor fuera de rango, un recordatorio de medicación, un control vencido. Dos reglas que atraviesan cualquier decisión:
+
+1. **Claridad antes que estética.** Si hay que elegir entre que algo se vea mejor o se entienda mejor, gana entender.
+2. **Sin dramatismo.** La interfaz informa, no diagnostica ni asusta. El color y el tono importan tanto como el dato.
+
+Contexto más amplio del proyecto: [README.md](./README.md).
+
+---
+
+## Tecnología
+
+| Pieza | Qué usamos |
+|---|---|
+| **Librería de UI** | React |
+| **Lenguaje** | TypeScript |
+| **Build / dev server** | Vite |
+| **Estilos** | Tailwind |
+| **Iconos** | Tabler Icons |
+| **Librería de componentes** | Ninguna |
+
+### Los componentes los hacemos desde cero
+
+No usamos ninguna librería de componentes. Ni MUI, ni Chakra, ni shadcn, ni Radix, ni Ant Design, ni nada por el estilo.
+
+Si una tarea necesita un botón, un modal, un select o un tooltip, **lo construimos acá**. Ese es el punto del repo: los componentes de Farito son nuestros.
+
+**Antes de agregar cualquier dependencia nueva de UI, preguntá.** No la instales por tu cuenta aunque parezca que simplifica la tarea.
+
+### Reglas de estilos
+
+- Los estilos van con Tailwind. Evitá CSS suelto salvo que Tailwind genuinamente no llegue.
+- Los valores de diseño (color, espaciado, tipografía) salen de los tokens, no hardcodeados en las clases.
+- Modo claro y oscuro: cualquier componente nuevo tiene que funcionar en los dos.
+
+### Iconos
+
+Siempre Tabler Icons. No mezcles sets de iconos ni pegues SVGs sueltos cuando Tabler ya tiene el que necesitás.
+
+### Accesibilidad
+
+Como no partimos de primitivas accesibles ya hechas, la accesibilidad es responsabilidad de cada componente que escribimos: foco visible, navegación por teclado, roles y etiquetas ARIA correctos, contraste suficiente, targets táctiles de tamaño usable. No es un pulido final, es requisito para que el componente se considere terminado.
+
+---
+
+## Cómo trabajamos
+
+### En español
+
+Todo en español: las conversaciones, los mensajes de commit, las descripciones de PR y los comentarios en el código.
+
+### Siempre en una rama, siempre con PR
+
+A partir de ahora, **nunca commitees directo a `main`**. Cada cambio va así:
+
+1. Rama nueva desde `main`.
+2. Commits en esa rama.
+3. PR hacia `main`.
+
+Esto vale incluso para cambios chiquitos. Si una tarea parece demasiado simple como para justificar una rama, igual hacé la rama.
+
+### Explicá los cambios sin jerga
+
+Los mensajes de commit y las descripciones de PR se escriben para que los entienda cualquiera del equipo, no solo quien programa.
+
+Contá **qué cambia y por qué**, en lenguaje llano. Nada de volcar términos técnicos sin explicar o asumir que se entiende el contexto.
+
+| En vez de | Escribí |
+|---|---|
+| "Refactor del provider de theming con memoización del context value" | "El cambio de modo claro a oscuro era lento. Ahora la pantalla se redibuja solo donde hace falta." |
+| "Fix a11y en Button" | "El botón no se podía usar con el teclado. Ahora sí, y se ve con claridad cuál está seleccionado." |
+
+### Si tocás `package.json`, actualizá `package-lock.json`
+
+Van juntos, **en la misma PR**. Siempre.
+
+Si agregás, sacás o cambiás la versión de una dependencia, el lockfile tiene que reflejarlo en ese mismo cambio. Una PR que modifica `package.json` sin su `package-lock.json` está incompleta.
+
+La forma práctica: instalá con `npm`, dejá que actualice el lockfile solo, y commiteá los dos archivos juntos. No edites el lockfile a mano.
