@@ -90,9 +90,26 @@ Acá es donde Farito DS deja de parecerse a cualquier otro design system. Las pi
 - Versionado y changelog, para que actualizar no sea una sorpresa.
 - Distribución: cómo consumen el DS los productos de Farito.
 
-### Decisiones técnicas: pendientes
+## Stack propuesto
 
-El stack, el tooling y la estrategia de distribución **todavía no están decididos** y se van a documentar acá cuando lo estén. Este README describe la intención del proyecto, no su implementación.
+> **Ojo: esto es una propuesta, no una decisión.** Nada de lo que sigue está acordado ni instalado todavía. Está acá para arrancar la discusión con algo concreto sobre la mesa, no para cerrarla.
+
+| Pieza | Propuesta | Por qué |
+|---|---|---|
+| **Librería de UI** | React | El ecosistema más grande para design systems, con la mayor cantidad de herramientas de accesibilidad maduras. |
+| **Lenguaje** | TypeScript | Las props de un componente son un contrato. Si manejás dosis y rangos de referencia, ese contrato lo querés chequeado. |
+| **Tokens de diseño** | Design tokens en formato estándar (W3C / Style Dictionary) | Una sola fuente de verdad para color, tipografía y espaciado, que se exporta a código y a Figma sin copiar valores a mano. |
+| **Documentación** | Storybook | Cada componente con sus estados y variantes, navegable y probable. Es el lugar donde diseño y desarrollo miran lo mismo. |
+
+### Lo que esta propuesta deja abierto
+
+- **Estrategia de estilos**: CSS Modules, vanilla-extract, Tailwind, CSS-in-JS. Cada una tiene consecuencias distintas para el theming claro/oscuro.
+- **Base de componentes accesibles**: construir desde cero o partir de primitivas headless (Radix, React Aria). Para una app de salud, esta decisión pesa más que el resto.
+- **Distribución**: paquete npm, monorepo con los productos de Farito, o ambas.
+- **Testing**: unitario, visual regression, y cómo se testea accesibilidad de forma automática.
+- **Build y versionado**: bundler, changelog, política de versiones.
+
+Cuando estas decisiones se tomen, se documentan acá con su razón. Por ahora, este README describe la intención del proyecto, no su implementación.
 
 ## En qué estado está
 
@@ -102,7 +119,7 @@ El stack, el tooling y la estrategia de distribución **todavía no están decid
 |---|---|
 | Definición de producto | ✅ Clara |
 | Alcance del design system | ✅ Definido en este README |
-| Stack y tooling | ⬜ Sin decidir |
+| Stack y tooling | 🟨 Propuesto, sin acordar |
 | Tokens de diseño | ⬜ No empezado |
 | Componentes base | ⬜ No empezado |
 | Patrones de dominio | ⬜ No empezado |
