@@ -121,7 +121,7 @@ export function Input({
             Icon ? PADDING_WITH_ICON[size] : PADDING_WITHOUT_ICON[size],
             hasError
               ? 'border-rose-500 focus-visible:outline-rose-600 dark:border-rose-500 dark:focus-visible:outline-rose-400'
-              : 'border-neutral-300 focus-visible:outline-teal-600 dark:border-neutral-700 dark:focus-visible:outline-teal-400',
+              : 'border-neutral-300 focus-visible:outline-blue-600 dark:border-neutral-700 dark:focus-visible:outline-blue-400',
             className,
           )}
           {...rest}

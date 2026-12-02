@@ -76,11 +76,11 @@ Resumen por componente. El detalle con líneas está en la sección 3.
 | Componente | Familias y escalones |
 |---|---|
 | **Button** | `blue` 400·600·700·800 · `rose` 400·500·600·700·800·900 · `neutral` 50·100·200·300·400·500·700·800·900 · `white` |
-| **Input** | `neutral` 50·100·300·400·500·700·900·950 · `rose` 400·500·600·700 · `teal` 400·600 · `white` |
-| **Card** | `neutral` 100·200·300·400·600·700·800·900 · `teal` 400·600 · `white` |
+| **Input** | `neutral` 50·100·300·400·500·700·900·950 · `rose` 400·500·600·700 · `blue` 400·600 · `white` |
+| **Card** | `neutral` 100·200·300·400·600·700·800·900 · `blue` 400·600 · `white` |
 | **Badge** | `neutral` 100·200·300·500·700·800 · `sky` 50·200·300·500·800·900·950 · `emerald` 50·200·300·500·800·900·950 · `amber` 50·200·300·500·900·950 · `rose` 50·200·300·500·800·900·950 |
 
-Son **siete familias de color** en total: `blue`, `rose`, `neutral`, `teal`, `sky`, `emerald`, `amber`, más `white`.
+Son **seis familias de color** en total: `blue`, `rose`, `neutral`, `sky`, `emerald`, `amber`, más `white`.
 
 ### Espaciado
 
@@ -146,11 +146,9 @@ Tres radios distintos en cuatro componentes, sin una regla que los relacione.
 | 118 | `dark:bg-neutral-900` `dark:text-neutral-100` `dark:placeholder:text-neutral-500` |
 | 119 | `dark:disabled:bg-neutral-950` |
 | 123 | `border-rose-500` `focus-visible:outline-rose-600` `dark:border-rose-500` `dark:focus-visible:outline-rose-400` |
-| **124** | `border-neutral-300` **`focus-visible:outline-teal-600`** `dark:border-neutral-700` **`dark:focus-visible:outline-teal-400`** |
+| 124 | `border-neutral-300` `focus-visible:outline-blue-600` `dark:border-neutral-700` `dark:focus-visible:outline-blue-400` |
 | 137 | `text-rose-700` `dark:text-rose-400` |
 | 138 | `text-neutral-500` `dark:text-neutral-400` |
-
-> ⚠️ **Línea 124: queda verde azulado.** El anillo de foco del campo sigue en `teal`, mientras que el botón principal ya pasó a `blue`. Al tabular por un formulario, el campo se resalta en verde y el botón en azul.
 
 #### `src/components/Card.tsx`
 
@@ -158,13 +156,11 @@ Tres radios distintos en cuatro componentes, sin una regla que los relacione.
 |---|---|
 | 52 | `border-neutral-200` `bg-white` |
 | 53 | `dark:border-neutral-800` `dark:bg-neutral-900` |
-| **66** | **`text-teal-600`** **`dark:text-teal-400`** |
+| 66 | `text-blue-600` `dark:text-blue-400` |
 | 71 | `text-neutral-900` `dark:text-neutral-100` |
 | 76 | `text-neutral-600` `dark:text-neutral-400` |
 | 89 | `text-neutral-700` `dark:text-neutral-300` |
 | 100 | `border-neutral-200` `dark:border-neutral-800` |
-
-> ⚠️ **Línea 66: queda verde azulado.** El icono de la cabecera sigue en `teal`. Es el segundo resto del color anterior.
 
 #### `src/components/Badge.tsx`
 
@@ -208,7 +204,7 @@ No hay ninguno dentro de `src/components/`. Sí fuera:
 
 | Archivo:línea | Valor | Nota |
 |---|---|---|
-| `public/favicon.svg:2` | `#0F766E` | Verde azulado. Es el icono de la pestaña del navegador, y quedó del color anterior |
+| `public/favicon.svg:2` | `#155DFC` | Es `blue-600` escrito en hexadecimal. Un SVG no puede leer las variables de Tailwind, así que el valor está duplicado: si cambia el color principal, hay que cambiarlo aquí también |
 | `public/favicon.svg:5` | `#FFFFFF` | Blanco |
 
 ---
