@@ -8,7 +8,6 @@ import {
   IconPill,
   IconStethoscope,
 } from '@tabler/icons-react'
-import { Showcase } from './Showcase'
 
 /**
  * Reference page for Tailwind's default values.
@@ -244,8 +243,6 @@ export default function App() {
             ))}
           </div>
         </Section>
-
-        <Showcase />
       </main>
     </div>
   )
