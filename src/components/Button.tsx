@@ -21,17 +21,20 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-medium ' +
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium ' +
   'transition-colors select-none ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'disabled:cursor-not-allowed disabled:opacity-50'
 
 const VARIANTS: Record<ButtonVariant, string> = {
+  // blue-600 and not blue-500: white text on blue-500 only reaches 3.76:1,
+  // below the 4.5:1 WCAG AA asks for. blue-600 reaches 5.25:1.
+  // The same scale is used in dark mode so the text stays white, as asked.
   primary:
-    'bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900 ' +
-    'focus-visible:outline-teal-700 ' +
-    'dark:bg-teal-500 dark:text-teal-950 dark:hover:bg-teal-400 dark:active:bg-teal-300 ' +
-    'dark:focus-visible:outline-teal-400',
+    'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 ' +
+    'focus-visible:outline-blue-600 ' +
+    'dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 dark:active:bg-blue-800 ' +
+    'dark:focus-visible:outline-blue-400',
   secondary:
     'border border-neutral-300 bg-white text-neutral-900 ' +
     'hover:bg-neutral-50 active:bg-neutral-100 ' +
