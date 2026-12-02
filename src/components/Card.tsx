@@ -63,7 +63,7 @@ export function Card({
                 size={20}
                 stroke={2}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400"
+                className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
               />
             )}
             <div className="min-w-0">
