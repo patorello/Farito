@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import {
+  IconLock,
   IconMessageCircle,
   IconMoodSmile,
   IconPill,
@@ -152,32 +153,38 @@ export default function AssistantScreen() {
 
   return (
     <>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
-            Farito
-          </p>
-          <h1 className="mt-2 flex items-center gap-3 text-3xl font-bold tracking-tight">
+      <header>
+        <p className="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
+          Farito
+        </p>
+
+        {/* The clear button shares this row with the heading so the two line
+            up. items-center and not items-baseline: the button's first child
+            is its icon, so the browser takes the icon's bottom edge as the
+            button's baseline, which left the label sitting 6px high. */}
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h1 className="flex items-baseline gap-3 text-3xl font-bold tracking-tight">
             Asistente
             <Badge tone="warning" size="sm">
               Maqueta
             </Badge>
           </h1>
-          <p className="mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
-            Un espacio para contar cómo te sentís. Lo que escribas queda
-            anotado y podés llevarlo a tu próxima consulta.
-          </p>
+          {!isEmpty && (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={IconTrash}
+              onClick={() => setMessages([])}
+            >
+              Vaciar conversación
+            </Button>
+          )}
         </div>
-        {!isEmpty && (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={IconTrash}
-            onClick={() => setMessages([])}
-          >
-            Vaciar conversación
-          </Button>
-        )}
+
+        <p className="mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
+          Un espacio para contar cómo te sentís. Lo que escribas queda
+          anotado y podés llevarlo a tu próxima consulta.
+        </p>
       </header>
 
       <section
@@ -200,6 +207,10 @@ export default function AssistantScreen() {
         )}
       </section>
 
+      {/* items-end lines the button up with the bottom of the field. The
+          field's note lives further down instead of inside the Input: while
+          it sat there, the block measured label + field + note, and the
+          button lined up with the bottom of the note rather than the field. */}
       <form onSubmit={handleSubmit} className="mt-4 flex items-end gap-3">
         <div className="grow">
           <Input
@@ -208,7 +219,6 @@ export default function AssistantScreen() {
             icon={IconMessageCircle}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            hint="Nadie más lee esto. Lo compartís vos cuando quieras."
           />
         </div>
         <Button type="submit" icon={IconSend} disabled={draft.trim() === ''}>
@@ -216,7 +226,12 @@ export default function AssistantScreen() {
         </Button>
       </form>
 
-      <div className="mt-6 flex items-start gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+      <div className="mt-4 flex items-start gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+        <IconLock size={14} stroke={2} aria-hidden="true" className="mt-px shrink-0" />
+        <p>Nadie más lee esto. Lo compartís vos cuando quieras.</p>
+      </div>
+
+      <div className="mt-2 flex items-start gap-2 text-xs text-neutral-500 dark:text-neutral-400">
         <IconStethoscope size={14} stroke={2} aria-hidden="true" className="mt-px shrink-0" />
         <p>
           El asistente no da diagnósticos ni cambia tu tratamiento. Ante
