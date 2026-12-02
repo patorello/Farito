@@ -5,8 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
-// Configuración de ESLint: revisa el código y avisa de fallos.
-// Se ejecuta con `npm run lint`.
+// ESLint configuration: reviews the code and reports problems.
+// Run it with `npm run lint`.
 export default defineConfig([
   globalIgnores(['dist']),
   {

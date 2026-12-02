@@ -6,17 +6,17 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
-  /** Qué peso visual tiene el botón dentro de la pantalla. */
+  /** How much visual weight the button carries on the screen. */
   variant?: ButtonVariant
-  /** Qué tan grande es. */
+  /** How big it is. */
   size?: ButtonSize
-  /** Icono de Tabler, opcional. Se pasa el componente, no el elemento: icon={IconPlus} */
+  /** Optional Tabler icon. Pass the component, not the element: icon={IconPlus} */
   icon?: ComponentType<IconProps>
-  /** De qué lado del texto va el icono. */
+  /** Which side of the label the icon sits on. */
   iconPosition?: 'left' | 'right'
-  /** Muestra un indicador girando y bloquea el botón mientras dura la acción. */
+  /** Shows a spinner and blocks the button while the action is running. */
   loading?: boolean
-  /** Ocupa todo el ancho disponible. Útil en móvil o dentro de un formulario. */
+  /** Takes up the full available width. Useful on mobile or inside a form. */
   fullWidth?: boolean
 }
 
@@ -26,7 +26,7 @@ const BASE =
   'focus-visible:outline-2 focus-visible:outline-offset-2 ' +
   'disabled:cursor-not-allowed disabled:opacity-50'
 
-const VARIANTES: Record<ButtonVariant, string> = {
+const VARIANTS: Record<ButtonVariant, string> = {
   primary:
     'bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900 ' +
     'focus-visible:outline-teal-700 ' +
@@ -51,24 +51,24 @@ const VARIANTES: Record<ButtonVariant, string> = {
     'dark:focus-visible:outline-rose-400',
 }
 
-const TAMANOS: Record<ButtonSize, string> = {
+const SIZES: Record<ButtonSize, string> = {
   sm: 'h-8 px-3 text-sm',
   md: 'h-10 px-4 text-sm',
   lg: 'h-12 px-5 text-base',
 }
 
-const TAMANO_ICONO: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
+const ICON_SIZES: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
 
 /**
- * Botón.
+ * Button.
  *
- * Si el botón lleva solo un icono y ningún texto, hay que pasarle
- * aria-label para que un lector de pantalla pueda decir qué hace.
+ * When the button holds only an icon and no label, pass aria-label so a
+ * screen reader can tell what it does.
  */
 export function Button({
   variant = 'primary',
   size = 'md',
-  icon: Icono,
+  icon: Icon,
   iconPosition = 'left',
   loading = false,
   fullWidth = false,
@@ -76,39 +76,39 @@ export function Button({
   className,
   children,
   type = 'button',
-  ...resto
+  ...rest
 }: ButtonProps) {
-  const bloqueado = disabled || loading
-  const medidaIcono = TAMANO_ICONO[size]
+  const isBlocked = disabled || loading
+  const iconSize = ICON_SIZES[size]
 
-  const iconoVisible = loading ? (
+  const iconElement = loading ? (
     <IconLoader2
-      size={medidaIcono}
+      size={iconSize}
       stroke={2}
       className="animate-spin"
       aria-hidden="true"
     />
-  ) : Icono ? (
-    <Icono size={medidaIcono} stroke={2} aria-hidden="true" />
+  ) : Icon ? (
+    <Icon size={iconSize} stroke={2} aria-hidden="true" />
   ) : null
 
   return (
     <button
       type={type}
-      disabled={bloqueado}
+      disabled={isBlocked}
       aria-busy={loading || undefined}
       className={cn(
         BASE,
-        VARIANTES[variant],
-        TAMANOS[size],
+        VARIANTS[variant],
+        SIZES[size],
         fullWidth && 'w-full',
         className,
       )}
-      {...resto}
+      {...rest}
     >
-      {iconPosition === 'left' && iconoVisible}
+      {iconPosition === 'left' && iconElement}
       {children}
-      {iconPosition === 'right' && iconoVisible}
+      {iconPosition === 'right' && iconElement}
     </button>
   )
 }

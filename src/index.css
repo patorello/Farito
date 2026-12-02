@@ -1,6 +1,6 @@
-/* theme(static) hace que Tailwind publique TODAS las variables de su tema,
-   no solo las que detecta usadas en el código.
-   Lo necesitamos porque esta página de referencia pinta los valores leyendo
-   las variables directamente (por ejemplo var(--color-mauve-500)), y Tailwind
-   no puede detectar ese uso escaneando el código. */
+/* theme(static) makes Tailwind publish ALL of its theme variables, not just
+   the ones it detects as used in the source.
+   We need it because the reference page paints values by reading the variables
+   directly (var(--color-mauve-500) and friends), and Tailwind cannot detect
+   that usage by scanning the source. */
 @import "tailwindcss" theme(static);

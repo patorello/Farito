@@ -6,17 +6,17 @@ export type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 export type BadgeSize = 'sm' | 'md'
 
 export interface BadgeProps extends ComponentPropsWithRef<'span'> {
-  /** Qué tipo de estado comunica. */
+  /** Which kind of state it communicates. */
   tone?: BadgeTone
-  /** Qué tan grande es. */
+  /** How big it is. */
   size?: BadgeSize
-  /** Icono de Tabler, opcional. */
+  /** Optional Tabler icon. */
   icon?: ComponentType<IconProps>
-  /** Punto de color a la izquierda del texto. Alternativa al icono. */
+  /** Coloured dot to the left of the label. An alternative to the icon. */
   dot?: boolean
 }
 
-const TONOS: Record<BadgeTone, string> = {
+const TONES: Record<BadgeTone, string> = {
   neutral:
     'bg-neutral-100 text-neutral-700 ring-neutral-200 ' +
     'dark:bg-neutral-800 dark:text-neutral-300 dark:ring-neutral-700',
@@ -34,7 +34,7 @@ const TONOS: Record<BadgeTone, string> = {
     'dark:bg-rose-950 dark:text-rose-300 dark:ring-rose-900',
 }
 
-const COLOR_PUNTO: Record<BadgeTone, string> = {
+const DOT_COLORS: Record<BadgeTone, string> = {
   neutral: 'bg-neutral-500',
   info: 'bg-sky-500',
   success: 'bg-emerald-500',
@@ -42,49 +42,49 @@ const COLOR_PUNTO: Record<BadgeTone, string> = {
   danger: 'bg-rose-500',
 }
 
-const TAMANOS: Record<BadgeSize, string> = {
+const SIZES: Record<BadgeSize, string> = {
   sm: 'h-5 gap-1 px-2 text-[11px]',
   md: 'h-6 gap-1.5 px-2.5 text-xs',
 }
 
-const TAMANO_ICONO: Record<BadgeSize, number> = { sm: 12, md: 14 }
+const ICON_SIZES: Record<BadgeSize, number> = { sm: 12, md: 14 }
 
 /**
- * Etiqueta chica que marca un estado.
+ * Small label that marks a state.
  *
- * Importante: el color nunca va solo. Toda badge lleva texto, porque mucha
- * gente no distingue bien los colores y porque en una app de salud confundir
- * "al día" con "vencido" no es un detalle estético.
+ * Important: colour never travels alone. Every badge carries text, because
+ * plenty of people cannot tell colours apart and because in a health app
+ * mixing up "up to date" with "overdue" is not a cosmetic detail.
  */
 export function Badge({
   tone = 'neutral',
   size = 'md',
-  icon: Icono,
+  icon: Icon,
   dot = false,
   className,
   children,
-  ...resto
+  ...rest
 }: BadgeProps) {
   return (
     <span
       className={cn(
         'inline-flex items-center rounded-full font-medium ring-1 ring-inset',
         'whitespace-nowrap',
-        TONOS[tone],
-        TAMANOS[size],
+        TONES[tone],
+        SIZES[size],
         className,
       )}
-      {...resto}
+      {...rest}
     >
       {dot && (
         <span
           aria-hidden="true"
-          className={cn('size-1.5 shrink-0 rounded-full', COLOR_PUNTO[tone])}
+          className={cn('size-1.5 shrink-0 rounded-full', DOT_COLORS[tone])}
         />
       )}
-      {!dot && Icono && (
-        <Icono
-          size={TAMANO_ICONO[size]}
+      {!dot && Icon && (
+        <Icon
+          size={ICON_SIZES[size]}
           stroke={2}
           aria-hidden="true"
           className="shrink-0"
