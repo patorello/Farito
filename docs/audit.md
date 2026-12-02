@@ -262,3 +262,104 @@ Dos componentes sustituyen una prop del HTML por una suya:
 - **No se usa `forwardRef`.** Los componentes son funciones normales; las `ref` funcionan como una prop más (React 19).
 - **Ningún componente tiene exportación por defecto.** Todos se importan por nombre, desde el propio archivo o desde `src/components/index.ts`.
 - **Todas las props nativas pasan al elemento.** Lo que no reconoce el componente se reenvía con `{...rest}`.
+
+---
+
+## 5. Prueba sin reglas
+
+`src/screens/before.tsx` es la primera pantalla construida con estos componentes. Se hizo **sin tokens y sin reglas escritas**, que es justo el estado en el que está el design system. Esta sección recoge lo que salió mal, porque es la mejor prueba de qué reglas hacen falta.
+
+Nada de esto se arregla aquí: la pantalla se deja como está, para que sirva de punto de comparación.
+
+### 5.1 Valores escritos a mano
+
+#### Colores que repiten a mano lo que ya decide un componente
+
+| Archivo:línea | Lo escrito a mano | Lo que ya existe |
+|---|---|---|
+| `before.tsx:86` | `bg-blue-600` `text-white` en la burbuja propia | `Button.tsx:34` ya define ese par para la variante principal |
+
+Es exactamente el fallo del verde azulado otra vez. Cuando el color principal cambió de `teal` a `blue`, el botón se actualizó y el anillo de foco no. Aquí la burbuja repite el azul a mano: si el color principal vuelve a cambiar, el botón cambiará y **la burbuja se quedará atrás**.
+
+#### Colores que no usa ningún componente
+
+| Archivo:línea | Valor | Por qué llama la atención |
+|---|---|---|
+| `before.tsx:87` | `text-neutral-800` | Ningún componente usa ese escalón para texto. Los textos del sistema son `neutral-600`, `700` o `900` |
+| `before.tsx:192` | `bg-neutral-50/60` | Primera vez que se usa transparencia en un fondo. Ningún componente lo hace |
+| `before.tsx:192` | `dark:bg-neutral-900/40` | Lo mismo, en modo oscuro |
+
+#### Radios nuevos
+
+| Archivo:línea | Valor |
+|---|---|
+| `before.tsx:86`, `:87` | `rounded-2xl` |
+| `before.tsx:86` | `rounded-br-sm` |
+| `before.tsx:87` | `rounded-bl-sm` |
+
+La sección 2 ya señalaba tres radios distintos entre cuatro componentes. La pantalla añade tres más. Van **seis** en total, sin ninguna regla que los relacione.
+
+#### Valores arbitrarios
+
+| Archivo:línea | Valor | Nota |
+|---|---|---|
+| `before.tsx:82` | `max-w-[78%]` | El 78 % no sale de ningún sitio. Es el segundo valor arbitrario del repo, después de `text-[11px]` en `Badge.tsx:46` |
+
+#### Píxeles sueltos, repetidos
+
+| Archivo:línea | Valor |
+|---|---|
+| `before.tsx:230`, `:235`, `:243` | `size={14} stroke={2}` |
+
+El mismo par, tres veces, en el mismo archivo. La sección 3.2 ya contaba seis repeticiones de `stroke={2}` en los componentes; con estas van nueve.
+
+### 5.2 Componentes copiados en vez de usados
+
+#### El contenedor de la conversación reescribe el de Card
+
+| Archivo:línea | Qué |
+|---|---|
+| `before.tsx:192` | `rounded-xl border border-neutral-200 ... dark:border-neutral-800` |
+| `Card.tsx:52-53` | `rounded-xl border border-neutral-200 bg-white` · `dark:border-neutral-800 dark:bg-neutral-900` |
+
+Las clases coinciden salvo el fondo. Es la caja de `Card` copiada a mano para cambiarle un color. `Card` no admite otro fondo, así que la salida fácil fue reescribirla en vez de añadirle esa posibilidad.
+
+#### Un bloque repetido tres veces dentro del mismo archivo
+
+| Archivo:línea | Qué |
+|---|---|
+| `before.tsx:229`, `:234`, `:242` | `flex items-start gap-2 text-xs text-neutral-500 dark:text-neutral-400` + icono + párrafo |
+
+El mismo pie de aviso, tres veces, cambiando solo el icono y el texto. Copiado y pegado, no reutilizado.
+
+#### Dos componentes que viven escondidos en la pantalla
+
+| Archivo:línea | Componente |
+|---|---|
+| `before.tsx:78-104` | `Bubble` |
+| `before.tsx:106-129` | `EmptyState` |
+
+No están en `src/components/`, así que **no salen en Storybook, no figuran en `docs/componentes.md` y nadie más puede usarlos**. Si mañana otra pantalla necesita una burbuja de mensaje, lo normal es que se escriba otra desde cero y las dos se separen.
+
+### 5.3 Nombres distintos de los de los componentes
+
+| Archivo:línea | Lo que hace la pantalla | Lo que hacen los componentes |
+|---|---|---|
+| `before.tsx:78` | `Bubble` recibe un objeto entero: `<Bubble message={...} />` | Todos reciben propiedades sueltas: `<Badge tone="success" size="sm">` |
+| `before.tsx:32` | El campo de la hora se llama `at` | Los nombres son descriptivos: `label`, `hint`, `description`, `footer` |
+| `before.tsx:79` | La bandera se llama `fromPerson` | Dentro de los componentes son `hasError` (`Input.tsx:69`) e `isBlocked` (`Button.tsx:84`) |
+| `before.tsx:106` | `EmptyState` recibe `onPick` | No hay ninguna propiedad de evento inventada en el sistema: se usan las nativas, `onClick` y `onChange` |
+| `before.tsx:106` | `EmptyState` lleva su título y su texto escritos dentro | `Card` los recibe desde fuera, por `title` y `description` |
+| `before.tsx:78`, `:106` | Ni `Bubble` ni `EmptyState` tienen `variant`, `size` ni `tone` | Los cuatro componentes se configuran así |
+
+### 5.4 Qué dice esto
+
+Todo lo anterior lo escribió la misma persona que hizo los componentes, con los componentes a la vista, en la misma semana. Aun así: repitió un color de marca a mano, inventó tres radios, copió la caja de `Card`, pegó el mismo bloque tres veces y usó otro estilo de nombres.
+
+No fue por descuido, fue porque **no había nada que lo impidiera**. No hay tokens que obliguen a nombrar el azul en un solo sitio, no hay una escala de radios que diga cuáles existen, y `Card` no admitía el fondo que hacía falta, así que salía más barato reescribirla.
+
+Las tres reglas que esta pantalla pide, por orden de lo que habría evitado:
+
+1. **Tokens de color.** Habrían evitado el azul repetido a mano, que es el fallo más caro: se rompe en silencio al cambiar la marca.
+2. **Una escala de radios cerrada.** Seis radios sin regla es la señal más clara de que no hay sistema.
+3. **Una regla sobre dónde vive un componente.** Si algo se dibuja dos veces, va a `src/components/`, con su historia y su fila en `docs/componentes.md`.
