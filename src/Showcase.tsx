@@ -12,30 +12,33 @@ import {
 import { Badge, Button, Card, Input } from './components'
 
 /**
- * Muestrario de los componentes de Farito DS.
+ * Showcase for the Farito DS components.
  *
- * Es una página de prueba para poder mirarlos: no forma parte del design
- * system en sí, y se puede borrar sin romper nada.
+ * A scratch page so we can look at them: it is not part of the design system
+ * itself and can be deleted without breaking anything.
+ *
+ * The visible copy stays in Spanish on purpose. It is sample content for a
+ * Spanish-language product, not code.
  */
 
-function Bloque({
-  titulo,
+function Group({
+  title,
   children,
 }: {
-  titulo: string
+  title: string
   children: React.ReactNode
 }) {
   return (
     <div className="mb-8">
       <h3 className="mb-3 font-mono text-xs tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
-        {titulo}
+        {title}
       </h3>
       {children}
     </div>
   )
 }
 
-export function Componentes() {
+export function Showcase() {
   const [email, setEmail] = useState('pato@')
 
   return (
@@ -49,7 +52,7 @@ export function Componentes() {
 
       <h3 className="mb-4 text-lg font-semibold">Button</h3>
 
-      <Bloque titulo="Variantes">
+      <Group title="Variantes">
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="primary">Guardar</Button>
           <Button variant="secondary">Cancelar</Button>
@@ -58,9 +61,9 @@ export function Componentes() {
             Eliminar
           </Button>
         </div>
-      </Bloque>
+      </Group>
 
-      <Bloque titulo="Tamaños">
+      <Group title="Tamaños">
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm" icon={IconPlus}>
             Pequeño
@@ -72,9 +75,9 @@ export function Componentes() {
             Grande
           </Button>
         </div>
-      </Bloque>
+      </Group>
 
-      <Bloque titulo="Con icono, cargando y bloqueado">
+      <Group title="Con icono, cargando y bloqueado">
         <div className="flex flex-wrap items-center gap-3">
           <Button icon={IconDownload}>Icono a la izquierda</Button>
           <Button icon={IconDownload} iconPosition="right" variant="secondary">
@@ -84,7 +87,7 @@ export function Componentes() {
           <Button disabled>Bloqueado</Button>
           <Button variant="secondary" icon={IconSearch} aria-label="Buscar" />
         </div>
-      </Bloque>
+      </Group>
 
       <h3 className="mt-10 mb-4 text-lg font-semibold">Input</h3>
 
@@ -115,7 +118,7 @@ export function Componentes() {
 
       <h3 className="mt-10 mb-4 text-lg font-semibold">Badge</h3>
 
-      <Bloque titulo="Tonos">
+      <Group title="Tonos">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="neutral">Borrador</Badge>
           <Badge tone="info">Programado</Badge>
@@ -123,9 +126,9 @@ export function Componentes() {
           <Badge tone="warning">Por vencer</Badge>
           <Badge tone="danger">Vencido</Badge>
         </div>
-      </Bloque>
+      </Group>
 
-      <Bloque titulo="Con punto, con icono y pequeñas">
+      <Group title="Con punto, con icono y pequeñas">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="success" dot>
             Activa
@@ -140,7 +143,7 @@ export function Componentes() {
             Pendiente
           </Badge>
         </div>
-      </Bloque>
+      </Group>
 
       <h3 className="mt-10 mb-4 text-lg font-semibold">Card</h3>
 

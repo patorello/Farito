@@ -58,9 +58,20 @@ Como no partimos de primitivas accesibles ya hechas, la accesibilidad es respons
 
 ## Cómo trabajamos
 
-### En español
+### Qué va en cada idioma
 
-Todo en español: las conversaciones, los mensajes de commit, las descripciones de PR y los comentarios en el código.
+| Qué | Idioma |
+|---|---|
+| Conversaciones | Español |
+| Mensajes de commit | Español |
+| Descripciones de PR | Español |
+| **El código**: nombres de variables, constantes, funciones, tipos, props, archivos | **Inglés** |
+| **Los comentarios del código** y la documentación de componentes | **Inglés** |
+| Los textos que ve el usuario en pantalla | Español |
+
+El código en inglés porque es la convención del ecosistema: React, Tailwind y Tabler ya están en inglés, y mezclar `VARIANTES` con `variant` dentro del mismo archivo se lee mal.
+
+Los textos de pantalla en español porque Farito es un producto en español. No se traducen por ser "texto en el código": no son código, son contenido.
 
 ### Siempre en una rama, siempre con PR
 

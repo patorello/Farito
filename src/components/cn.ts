@@ -1,12 +1,12 @@
 /**
- * Junta clases de CSS y descarta las vacías.
+ * Joins CSS classes and drops the empty ones.
  *
- * Sirve para escribir clases condicionales sin terminar con espacios de más:
- *   cn('base', activo && 'activo', props.className)
+ * Lets us write conditional classes without ending up with stray spaces:
+ *   cn('base', isActive && 'active', props.className)
  *
- * Está escrito a mano a propósito: hace falta tan poco que no justifica
- * sumar una dependencia al proyecto.
+ * Hand-written on purpose: it does so little that pulling in a dependency
+ * for it would not be worth it.
  */
-export function cn(...clases: Array<string | false | null | undefined>): string {
-  return clases.filter(Boolean).join(' ')
+export function cn(...classes: Array<string | false | null | undefined>): string {
+  return classes.filter(Boolean).join(' ')
 }

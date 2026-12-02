@@ -1,7 +1,7 @@
 /**
- * Punto de entrada de los componentes.
+ * Entry point for the components.
  *
- * Permite importarlos de un solo sitio:
+ * Lets them be imported from a single place:
  *   import { Button, Badge } from './components'
  */
 export { Button } from './Button'
