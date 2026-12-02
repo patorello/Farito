@@ -8,6 +8,7 @@ import {
   IconPill,
   IconStethoscope,
 } from '@tabler/icons-react'
+import { Componentes } from './Componentes'
 
 /**
  * Página de referencia de los valores por defecto de Tailwind.
@@ -241,6 +242,8 @@ export default function App() {
             ))}
           </div>
         </Seccion>
+
+        <Componentes />
       </main>
     </div>
   )
