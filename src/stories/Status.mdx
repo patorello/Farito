@@ -1,0 +1,18 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+
+{/*
+  This page has no content of its own on purpose.
+
+  It reads docs/componentes.md and paints it. That file is the single source
+  of truth for the component status table: if the table were copied here too,
+  the two copies would drift apart and nobody would know which one to trust.
+
+  The ?raw suffix tells Vite to hand over the file as plain text instead of
+  trying to interpret it.
+*/}
+
+import componentStatus from '../../docs/componentes.md?raw'
+
+<Meta title="Estado/Componentes" />
+
+<Markdown>{componentStatus}</Markdown>
