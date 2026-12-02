@@ -1,0 +1,16 @@
+/* The Storybook canvas has no background of its own, so a component rendered
+   in dark mode used to land on a white sheet: light text on white, unreadable.
+   This gives the canvas the same surface the app uses, following the operating
+   system's light/dark setting. Values come from Tailwind's own variables so
+   they stay in step with the app. */
+body {
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--color-neutral-950);
+    color: var(--color-neutral-100);
+  }
+}
