@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "storybook": "storybook dev -p 6048 --exact-port",
+    "storybook": "storybook dev -p 6006 --exact-port",
     "build-storybook": "storybook build"
   },
   "dependencies": {
