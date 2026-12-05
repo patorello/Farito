@@ -21,6 +21,26 @@ Contexto más amplio del proyecto: [README.md](./README.md).
 
 ---
 
+## Decisiones
+
+**Las decisiones del design system viven en `docs/adr/`.** Un ADR es la nota donde queda escrita una decisión y, sobre todo, por qué se tomó.
+
+Tres reglas:
+
+1. **Leelos antes de proponer cualquier cambio que afecte al alcance o a los principios.** Si la tarea toca qué cubre el design system, qué tecnología usa, o cómo se decide algo visual, el ADR ya tiene la respuesta o explica por qué todavía no la hay.
+2. **Nunca se contradicen sin escribir un ADR nuevo.** Si una decisión ya tomada estorba, no se rodea ni se ignora en silencio: se escribe otro ADR que la sustituya, diciendo qué cambia y por qué. Una decisión que se incumple sin dejar rastro es peor que no haberla tomado.
+3. **Cada ADR nuevo se apunta en la lista de abajo, en la misma PR** que lo crea. Si el ADR entra y la lista no se actualiza, la PR está incompleta.
+
+### Los ADR
+
+| ADR | Qué decide |
+|---|---|
+| [ADR-001 · Alcance y principios](./docs/adr/001-alcance.md) | Qué cubre Farito DS y qué queda fuera, la tecnología, y los cinco principios con los que se construye |
+
+### Si este archivo y un ADR no dicen lo mismo
+
+Manda el ADR. Este manual resume cómo trabajamos; el ADR es dónde se decidió, con su contexto y sus consecuencias. Cuando notes que se contradicen, decilo en vez de elegir por tu cuenta: quiere decir que uno de los dos quedó desactualizado.
+
 ## Tecnología
 
 | Pieza | Qué usamos |
