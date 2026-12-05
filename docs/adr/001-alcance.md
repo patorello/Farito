@@ -66,7 +66,9 @@ Ningún color, radio, espaciado ni tamaño de texto se escribe a mano dentro de 
 
 Ningún estado se comunica únicamente con color. Siempre lo acompaña texto, un icono o una forma.
 
-> **Cómo se comprueba:** abrir en Storybook la historia de cada estado y comprobar que, además del color, hay **texto o icono** que diga lo mismo. Es un sí o un no por estado, no una impresión.
+> **Cómo se comprueba:** abrir en Storybook la historia de cada estado y comprobar que, además del color, hay **texto o icono visible que diga lo mismo**. Es un sí o un no por estado.
+>
+> El texto no tiene por qué estar dentro del mismo elemento que lleva el color: en un campo con error, el color está en el borde y el mensaje va debajo. Lo que se comprueba es que el estado se entienda mirando el componente entero.
 
 #### 3. Nada se considera terminado sin cumplir WCAG AA
 
@@ -75,7 +77,7 @@ Es requisito de entrada, no un pulido posterior. Cubre contraste (4.5:1 en texto
 > **Cómo se comprueba:** en Storybook, sobre cada historia del componente, cuatro medidas con resultado numérico o de sí o no:
 >
 > 1. Contraste del texto sobre su fondo: **4.5 o más**.
-> 2. Contraste de lo que no es texto —bordes, iconos, anillos de foco— sobre su fondo: **3 o más**.
+> 2. Contraste de lo que no es texto sobre su fondo: **3 o más**. Cuenta lo que hace falta para identificar un control o su estado: el borde de un campo, el de un botón que se distingue por su contorno, el anillo de foco, un icono que comunique algo. **No cuenta** el borde de un contenedor como una tarjeta, que es decoración y no identifica ningún control.
 > 3. Con el tabulador se llega a todos los controles, y en cada parada **el contorno de foco se ve**.
 > 4. Cada campo tiene una etiqueta unida a él, y cada control que solo lleva icono tiene `aria-label`.
 >
@@ -140,17 +142,17 @@ Los estilos van en clases de Tailwind sobre el propio componente. Sin hojas de C
 
 ### Dónde se comprueba cada principio
 
-| # | Principio | Dónde | Qué se mira |
+| # | Principio | Revisando el código | Mirándolo en Storybook |
 |---|---|---|---|
-| 1 | Todo valor visual sale de un token | **Código** | Buscar en `src/` clases con valor literal y hexadecimales. Tiene que dar cero |
-| 2 | El color nunca viaja solo | **Storybook** | En la historia de cada estado: ¿hay texto o icono además del color? |
-| 3 | Nada terminado sin cumplir WCAG AA | **Storybook** | Sobre cada historia: contraste 4.5 y 3, foco visible al tabular, etiquetas unidas |
-| 4 | Clínico e interfaz no comparten color | **Código** | Dos listas de colores, la clínica y la de interfaz. Sin valores en común |
-| 5 | Un patrón que usa otra pantalla se vuelve componente | **Las dos** | En el código: ningún bloque repetido entre pantallas. En Storybook: que la historia abre |
-| 6 | Las pantallas se construyen con componentes | **Código** | Buscar clases de color, borde, radio y sombra en `src/screens/`. Cero, salvo la página de Tailwind |
-| 7 | Cada componente se construye desde cero | **Código** | `package.json` sin librería de componentes; un solo CSS en `src/` |
+| 1 | Todo valor visual sale de un token | ✅ Buscar en `src/` clases con valor literal y hexadecimales. Tiene que dar cero | — |
+| 2 | El color nunca viaja solo | — | ✅ En la historia de cada estado: ¿hay texto o icono además del color? |
+| 3 | Nada terminado sin cumplir WCAG AA | — | ✅ Sobre cada historia: contraste de texto 4.5, de controles 3, foco visible al tabular, etiquetas unidas |
+| 4 | Clínico e interfaz no comparten color | ✅ Dos listas de colores, la clínica y la de interfaz. Sin valores en común | — |
+| 5 | Un patrón que usa otra pantalla se vuelve componente | ✅ Ningún bloque con las mismas clases repetido entre dos pantallas | ✅ Que la historia del componente extraído abre y se ve |
+| 6 | Las pantallas se construyen con componentes | ✅ Buscar clases de color, borde, radio y sombra en `src/screens/`. Cero, salvo la página de Tailwind | — |
+| 7 | Cada componente se construye desde cero | ✅ `package.json` sin librería de componentes; un solo CSS en `src/` | — |
 
-El principio 5 es el único que necesita las dos cosas: el código dice si falta extraer algo, y Storybook dice si lo extraído está realmente documentado.
+Cinco se comprueban leyendo el código, dos abriendo Storybook, y el 5 necesita las dos cosas: el código dice si falta extraer algo, Storybook dice si lo extraído está documentado de verdad.
 
 ### Cómo se hacen cumplir
 
@@ -186,8 +188,8 @@ De los siete principios:
 | Principio | Estado |
 |---|---|
 | 7 · Desde cero con nuestra tecnología | Se cumple ya. No hay ninguna librería de componentes en las dependencias, y el único CSS de `src/` es el que carga Tailwind |
-| 2 · El color nunca viaja solo | Se cumple en los componentes actuales |
-| 3 · WCAG AA | Se cumple en los componentes actuales, medido |
+| 2 · El color nunca viaja solo | Se cumple. Comprobado sobre las 18 historias en los dos modos |
+| 3 · WCAG AA | **No se cumple.** El contraste del texto sí (120 medidas, todas por encima del mínimo), pero el borde de los campos de texto en su estado normal da 1.48 en claro y 1.91 en oscuro, cuando un control necesita 3. El borde del botón secundario, lo mismo. Se midió al escribir esta tabla: hasta ahora solo se había medido el contraste del texto |
 | 1 · Todo valor sale de un token | **No se puede aplicar todavía**: los tokens no existen |
 | 4 · Clínico e interfaz separados | **No se cumple**: hoy el mismo rojo sirve para las dos cosas |
 | 5 · Cuándo se extrae un componente | **No se cumple.** Al ejecutar la comprobación apareció un caso: la línea pequeña en mayúsculas de la cabecera (`font-mono text-xs tracking-wide text-neutral-500`) está repetida en `before.tsx:157` y en `tailwind.tsx:110`. Dos pantallas la usan, así que debería ser un componente |
