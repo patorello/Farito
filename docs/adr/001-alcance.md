@@ -66,13 +66,20 @@ Ningún color, radio, espaciado ni tamaño de texto se escribe a mano dentro de 
 
 Ningún estado se comunica únicamente con color. Siempre lo acompaña texto, un icono o una forma.
 
-> **Cómo se comprueba:** para cada estado que use color —error de campo, tono de etiqueta, resultado fuera de rango—, comprobar que al quitarle el color sigue entendiéndose qué dice.
+> **Cómo se comprueba:** abrir en Storybook la historia de cada estado y comprobar que, además del color, hay **texto o icono** que diga lo mismo. Es un sí o un no por estado, no una impresión.
 
 #### 3. Nada se considera terminado sin cumplir WCAG AA
 
 Es requisito de entrada, no un pulido posterior. Cubre contraste (4.5:1 en texto, 3:1 en lo que no es texto), foco visible, manejo completo con teclado, y etiquetas y roles correctos.
 
-> **Cómo se comprueba:** medir el contraste de cada combinación en el navegador, recorrer el componente con el tabulador, y verificar que cada campo tiene su etiqueta asociada. Los dos fallos que ya encontramos solo aparecieron al medir.
+> **Cómo se comprueba:** en Storybook, sobre cada historia del componente, cuatro medidas con resultado numérico o de sí o no:
+>
+> 1. Contraste del texto sobre su fondo: **4.5 o más**.
+> 2. Contraste de lo que no es texto —bordes, iconos, anillos de foco— sobre su fondo: **3 o más**.
+> 3. Con el tabulador se llega a todos los controles, y en cada parada **el contorno de foco se ve**.
+> 4. Cada campo tiene una etiqueta unida a él, y cada control que solo lleva icono tiene `aria-label`.
+>
+> Los dos fallos de contraste que ya encontramos pasaban el revisor de código y se veían bien a ojo: solo aparecieron al medir.
 
 #### 4. El estado clínico y el estado de interfaz no comparten color
 
@@ -80,7 +87,12 @@ Un valor fuera de rango no se pinta con el mismo color que un botón de borrar o
 
 Este principio enuncia la separación; qué colores concretos usa cada lenguaje se decide en el ADR de color.
 
-> **Cómo se comprueba:** los tokens de estado clínico y los de estado de interfaz no comparten ningún valor. Se compara una lista con la otra.
+> **Cómo se comprueba:** hacer dos listas leyendo el código y comprobar que **no comparten ningún color**:
+>
+> - Los colores que aparecen donde se muestra un dato clínico: resultado de análisis, estado de una medicación, vencimiento de un control.
+> - Los colores de la variante destructiva de los botones y de los mensajes de error de la aplicación.
+>
+> No hace falta esperar a los tokens: hoy mismo se puede hacer la comparación sobre las clases escritas en los componentes y las pantallas. Hecha hoy, da que **sí comparten** color, y por eso el principio aparece como no cumplido más abajo.
 
 #### 5. Un patrón que necesita una segunda pantalla se vuelve componente
 
@@ -88,7 +100,10 @@ Mientras algo lo use una sola pantalla, puede vivir en esa pantalla. En cuanto u
 
 El criterio no es cuántas veces se repite dentro de un archivo, sino que lo necesite otra pantalla: evita inventar abstracciones con un solo caso, que es el error contrario y también caro.
 
-> **Cómo se comprueba:** para cada componente usado por dos o más pantallas, existen las tres cosas: el archivo en `src/components/`, su historia, y su fila en la tabla de estado.
+> **Cómo se comprueba:** dos pasos, porque uno solo no detecta el incumplimiento.
+>
+> 1. **Buscar lo que falta por extraer:** ningún bloque de marcado con las mismas clases de aspecto aparece en dos archivos distintos de `src/screens/`. Si aparece, es un componente sin extraer.
+> 2. **Comprobar lo ya extraído:** para cada componente que usan dos o más pantallas existen las tres cosas: el archivo en `src/components/`, su historia abierta en Storybook, y su fila en `docs/componentes.md`.
 
 #### 6. Las pantallas se construyen con componentes, no con marcado suelto
 
@@ -107,7 +122,9 @@ La diferencia entre los dos principios, en corto:
 
 `before.tsx:192` es el ejemplo de lo que este principio prohíbe: reescribe las clases de la caja de `Card` solo para cambiarle el fondo, porque `Card` no admitía otro. Lo correcto habría sido dárselo a `Card`.
 
-> **Cómo se comprueba:** en un archivo de `src/screens/`, ninguna clase de aspecto —color, borde, radio, sombra— aparece sobre marcado que duplique lo que ya hace un componente. Las clases que quedan en la pantalla son de disposición: `flex`, `grid`, `gap`, márgenes y anchos.
+> **Cómo se comprueba:** buscar en `src/screens/` clases de **color, borde, radio y sombra** (`bg-`, `text-` de color, `border-`, `ring-`, `rounded-`, `shadow-`). El resultado tiene que ser cero. Lo único que queda en una pantalla son clases de disposición: `flex`, `grid`, `gap`, márgenes y anchos.
+>
+> Una excepción, y está nombrada: `src/screens/tailwind.tsx` es la página que existe precisamente para mostrar los colores y radios de Tailwind, así que ahí las clases de color son su contenido, no su estilo.
 
 #### 7. Cada componente se construye desde cero, con nuestra tecnología
 
@@ -120,6 +137,20 @@ La contrapartida es real y hay que decirla: construir desde cero quiere decir qu
 Los estilos van en clases de Tailwind sobre el propio componente. Sin hojas de CSS sueltas, salvo que Tailwind genuinamente no llegue.
 
 > **Cómo se comprueba:** en `package.json` no hay ninguna dependencia de librería de componentes ni de primitivas de interfaz. En `src/` el único archivo de CSS es el que carga Tailwind.
+
+### Dónde se comprueba cada principio
+
+| # | Principio | Dónde | Qué se mira |
+|---|---|---|---|
+| 1 | Todo valor visual sale de un token | **Código** | Buscar en `src/` clases con valor literal y hexadecimales. Tiene que dar cero |
+| 2 | El color nunca viaja solo | **Storybook** | En la historia de cada estado: ¿hay texto o icono además del color? |
+| 3 | Nada terminado sin cumplir WCAG AA | **Storybook** | Sobre cada historia: contraste 4.5 y 3, foco visible al tabular, etiquetas unidas |
+| 4 | Clínico e interfaz no comparten color | **Código** | Dos listas de colores, la clínica y la de interfaz. Sin valores en común |
+| 5 | Un patrón que usa otra pantalla se vuelve componente | **Las dos** | En el código: ningún bloque repetido entre pantallas. En Storybook: que la historia abre |
+| 6 | Las pantallas se construyen con componentes | **Código** | Buscar clases de color, borde, radio y sombra en `src/screens/`. Cero, salvo la página de Tailwind |
+| 7 | Cada componente se construye desde cero | **Código** | `package.json` sin librería de componentes; un solo CSS en `src/` |
+
+El principio 5 es el único que necesita las dos cosas: el código dice si falta extraer algo, y Storybook dice si lo extraído está realmente documentado.
 
 ### Cómo se hacen cumplir
 
@@ -159,7 +190,7 @@ De los siete principios:
 | 3 · WCAG AA | Se cumple en los componentes actuales, medido |
 | 1 · Todo valor sale de un token | **No se puede aplicar todavía**: los tokens no existen |
 | 4 · Clínico e interfaz separados | **No se cumple**: hoy el mismo rojo sirve para las dos cosas |
-| 5 · Cuándo se extrae un componente | Sin casos todavía: solo hay una pantalla de producto |
+| 5 · Cuándo se extrae un componente | **No se cumple.** Al ejecutar la comprobación apareció un caso: la línea pequeña en mayúsculas de la cabecera (`font-mono text-xs tracking-wide text-neutral-500`) está repetida en `before.tsx:157` y en `tailwind.tsx:110`. Dos pantallas la usan, así que debería ser un componente |
 | 6 · Pantallas con componentes | **No se cumple en `before.tsx`**, que se deja como está a propósito |
 
 ### Lo que este ADR deja sin decidir
