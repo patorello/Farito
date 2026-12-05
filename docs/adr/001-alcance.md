@@ -48,7 +48,9 @@ También quedan fuera la web de marketing y los emails.
 
 ### Tecnología
 
-React con TypeScript, Tailwind para los estilos, Tabler Icons para los iconos, y **ninguna librería de componentes**: los componentes de Farito son nuestros.
+React con TypeScript, Tailwind para los estilos, Tabler Icons para los iconos, y **ninguna librería de componentes**.
+
+Cada componente se construye desde cero sobre esa base. Ni MUI, ni Chakra, ni shadcn, ni Radix, ni primitivas de terceros: si hace falta un botón, un modal, un select o un tooltip, se escribe aquí. Es el principio 5, y abajo está qué implica.
 
 ### Los cinco principios
 
@@ -60,33 +62,84 @@ Ningún color, radio, espaciado ni tamaño de texto se escribe a mano dentro de 
 
 > **Cómo se comprueba:** buscar en `src/` clases de Tailwind con valor literal (`bg-blue-600`, `rounded-2xl`, `text-[11px]`) y valores en hexadecimal. El resultado tiene que ser cero, salvo en la definición de los propios tokens.
 
-#### 2. El color nunca viaja solo
+#### 2. El color nunca viaja solo, y nunca significa dos cosas
 
-Ningún estado se comunica únicamente con color. Siempre lo acompaña texto, un icono o una forma.
+Dos reglas sobre lo mismo: cuánto peso puede cargar el color.
 
-> **Cómo se comprueba:** para cada estado que use color —error de campo, tono de etiqueta, resultado fuera de rango—, comprobar que al quitarle el color sigue entendiéndose qué dice.
+**No viaja solo.** Ningún estado se comunica únicamente con color. Siempre lo acompaña texto, un icono o una forma.
+
+**No significa dos cosas.** Un valor clínico fuera de rango no se pinta con el mismo color que un botón de borrar o que un error de conexión. El estado clínico y el estado de interfaz son dos lenguajes y se mantienen separados.
+
+Este principio enuncia la separación; qué colores concretos usa cada lenguaje se decide en el ADR de color.
+
+> **Cómo se comprueba, la primera mitad:** abrir en Storybook la historia de cada estado y comprobar que, además del color, hay **texto o icono visible que diga lo mismo**. Es un sí o un no por estado.
+>
+> El texto no tiene por qué estar dentro del mismo elemento que lleva el color: en un campo con error, el color está en el borde y el mensaje va debajo. Lo que se comprueba es que el estado se entienda mirando el componente entero.
+
+> **Cómo se comprueba, la segunda mitad:** hacer dos listas leyendo el código y comprobar que **no comparten ningún color**:
+>
+> - Los colores que aparecen donde se muestra un dato clínico: resultado de análisis, estado de una medicación, vencimiento de un control.
+> - Los colores de la variante destructiva de los botones y de los mensajes de error de la aplicación.
+>
+> No hace falta esperar a los tokens: hoy mismo se puede hacer la comparación sobre las clases escritas en los componentes y las pantallas. Hecha hoy, da que **sí comparten** color, y por eso el principio aparece como no cumplido más abajo.
 
 #### 3. Nada se considera terminado sin cumplir WCAG AA
 
 Es requisito de entrada, no un pulido posterior. Cubre contraste (4.5:1 en texto, 3:1 en lo que no es texto), foco visible, manejo completo con teclado, y etiquetas y roles correctos.
 
-> **Cómo se comprueba:** medir el contraste de cada combinación en el navegador, recorrer el componente con el tabulador, y verificar que cada campo tiene su etiqueta asociada. Los dos fallos que ya encontramos solo aparecieron al medir.
+> **Cómo se comprueba:** en Storybook, sobre cada historia del componente, cuatro medidas con resultado numérico o de sí o no:
+>
+> 1. Contraste del texto sobre su fondo: **4.5 o más**.
+> 2. Contraste de lo que no es texto sobre su fondo: **3 o más**. Cuenta lo que hace falta para identificar un control o su estado: el borde de un campo, el de un botón que se distingue por su contorno, el anillo de foco, un icono que comunique algo. **No cuenta** el borde de un contenedor como una tarjeta, que es decoración y no identifica ningún control.
+> 3. Con el tabulador se llega a todos los controles, y en cada parada **el contorno de foco se ve**.
+> 4. Cada campo tiene una etiqueta unida a él, y cada control que solo lleva icono tiene `aria-label`.
+>
+> Los dos fallos de contraste que ya encontramos pasaban el revisor de código y se veían bien a ojo: solo aparecieron al medir.
 
-#### 4. El estado clínico y el estado de interfaz no comparten color
+#### 4. Lo visual vive en los componentes, no en las pantallas
 
-Un valor fuera de rango no se pinta con el mismo color que un botón de borrar o que un error de conexión. Son dos lenguajes distintos y se mantienen separados.
+Una pantalla compone piezas del sistema y las coloca. Lo que aporta es **disposición**: en qué orden va cada cosa, cuánto espacio hay entre secciones, qué se ve en pantalla ancha y qué en estrecha.
 
-Este principio enuncia la separación; qué colores concretos usa cada lenguaje se decide en el ADR de color.
+**Una pantalla no vuelve a dibujar algo que ya existe.** Si un componente casi sirve pero le falta una posibilidad, se le añade esa posibilidad al componente; no se copian sus clases para retocarlas por fuera.
 
-> **Cómo se comprueba:** los tokens de estado clínico y los de estado de interfaz no comparten ningún valor. Se compara una lista con la otra.
+`before.tsx:192` es el ejemplo de lo que esto prohíbe: reescribe las clases de la caja de `Card` solo para cambiarle el fondo, porque `Card` no admitía otro. Lo correcto habría sido dárselo a `Card`.
 
-#### 5. Un patrón que necesita una segunda pantalla se vuelve componente
+**Un patrón que necesita una segunda pantalla se muda a `src/components/`**, con su historia en Storybook y su fila en `docs/componentes.md`, en la misma PR. Mientras lo use una sola pantalla puede vivir ahí, pero vive como un componente local con su nombre, no como marcado repetido dentro del cuerpo.
 
-Mientras algo lo use una sola pantalla, puede vivir en esa pantalla. En cuanto una segunda lo necesita, se muda a `src/components/` **con su historia en Storybook y su fila en `docs/componentes.md`**, en la misma PR.
+El criterio para mudarlo no es cuántas veces se repite dentro de un archivo, sino que lo necesite otra pantalla: evita inventar abstracciones con un solo caso, que es el error contrario y también caro.
 
-El criterio no es cuántas veces se repite dentro de un archivo, sino que lo necesite otra pantalla: evita inventar abstracciones con un solo caso, que es el error contrario y también caro.
+> **Cómo se comprueba, que las pantallas no dibujen:** buscar en `src/screens/` clases de **color, borde, radio y sombra** (`bg-`, `text-` de color, `border-`, `ring-`, `rounded-`, `shadow-`). El resultado tiene que ser cero. Lo único que queda en una pantalla son clases de disposición: `flex`, `grid`, `gap`, márgenes y anchos.
+>
+> Una excepción, y está nombrada: `src/screens/tailwind.tsx` es la página que existe precisamente para mostrar los colores y radios de Tailwind, así que ahí las clases de color son su contenido, no su estilo.
 
-> **Cómo se comprueba:** para cada componente usado por dos o más pantallas, existen las tres cosas: el archivo en `src/components/`, su historia, y su fila en la tabla de estado.
+> **Cómo se comprueba, que lo compartido esté extraído:** dos pasos, porque uno solo no detecta el incumplimiento.
+>
+> 1. **Buscar lo que falta por extraer:** ningún bloque de marcado con las mismas clases de aspecto aparece en dos archivos distintos de `src/screens/`. Si aparece, es un componente sin extraer.
+> 2. **Comprobar lo ya extraído:** para cada componente que usan dos o más pantallas existen las tres cosas: el archivo en `src/components/`, su historia abierta en Storybook, y su fila en `docs/componentes.md`.
+
+#### 5. Cada componente se construye desde cero, con nuestra tecnología
+
+React con TypeScript para el comportamiento, Tailwind para el aspecto. **Ninguna librería de componentes ni primitivas de terceros.**
+
+El motivo no es orgullo: es que en una app de salud la accesibilidad y el comportamiento de cada pieza son decisiones nuestras, y heredarlas de una librería significa heredar también sus supuestos sobre qué es un error, qué es urgente y cómo se anuncia. Al escribirlas nosotros, el principio 3 es algo que controlamos, no algo que esperamos que alguien más haya hecho bien.
+
+La contrapartida es real y hay que decirla: construir desde cero quiere decir que la accesibilidad de cada componente es trabajo nuestro, no un regalo del paquete.
+
+Los estilos van en clases de Tailwind sobre el propio componente. Sin hojas de CSS sueltas, salvo que Tailwind genuinamente no llegue.
+
+> **Cómo se comprueba:** en `package.json` no hay ninguna dependencia de librería de componentes ni de primitivas de interfaz. En `src/` el único archivo de CSS es el que carga Tailwind.
+
+### Dónde se comprueba cada principio
+
+| # | Principio | Revisando el código | Mirándolo en Storybook |
+|---|---|---|---|
+| 1 | Todo valor visual sale de un token | ✅ Buscar en `src/` clases con valor literal y hexadecimales. Tiene que dar cero | — |
+| 2 | El color nunca viaja solo, y nunca significa dos cosas | ✅ Las dos listas de color, la clínica y la de interfaz, sin valores en común | ✅ En la historia de cada estado: ¿hay texto o icono además del color? |
+| 3 | Nada terminado sin cumplir WCAG AA | — | ✅ Sobre cada historia: contraste de texto 4.5, de controles 3, foco visible al tabular, etiquetas unidas |
+| 4 | Lo visual vive en los componentes | ✅ Cero clases de color, borde, radio y sombra en `src/screens/`, y ningún bloque repetido entre dos pantallas | ✅ Que la historia del componente extraído abre y se ve |
+| 5 | Cada componente se construye desde cero | ✅ `package.json` sin librería de componentes; un solo CSS en `src/` | — |
+
+Dos principios necesitan las dos cosas: el 2 y el 4, porque cada uno junta dos reglas que se comprueban de forma distinta, una mirando la pantalla y otra leyendo el código. El 1 y el 5 se resuelven enteros en el código; el 3, entero en Storybook.
 
 ### Cómo se hacen cumplir
 
@@ -101,9 +154,10 @@ Es una decisión consciente de coste: automatizar el principio 1 requiere constr
 ### Lo que mejora
 
 - **El cambio de marca deja de romperse en silencio.** Con el principio 1, cambiar el azul es editar un valor. Hoy es buscar por todo el repositorio y esperar no olvidarse de ninguno, que es exactamente lo que ya falló dos veces.
-- **Las pantallas dejan de inventar.** El principio 5 da una respuesta clara a "¿esto lo extraigo o lo dejo aquí?", que es la pregunta que, sin respuesta, produjo la caja de `Card` copiada.
+- **Las pantallas dejan de inventar.** El principio 4 da una respuesta clara a "¿esto lo extraigo o lo dejo aquí?", que es la pregunta que, sin respuesta, produjo la caja de `Card` copiada.
 - **La accesibilidad deja de depender de que alguien se acuerde.** El principio 3 la convierte en condición de entrada.
-- **El usuario deja de recibir señales contradictorias.** El principio 4 impide que un resultado clínico y un botón de borrar se vean igual.
+- **El usuario deja de recibir señales contradictorias.** El principio 2 impide que un resultado clínico y un botón de borrar se vean igual.
+- **Las pantallas dejan de reescribir lo que ya existe.** El principio 4 junta dos reglas a propósito: una dice cuándo se extrae un patrón compartido, y la otra prohíbe reescribir por fuera lo que un componente ya resuelve. Hacía falta la segunda, porque la caja de `Card` copiada se usó en una sola pantalla y la primera la habría dejado pasar.
 
 ### Lo que cuesta
 
@@ -111,11 +165,26 @@ Es una decisión consciente de coste: automatizar el principio 1 requiere constr
 - **Los cuatro componentes existentes no cumplen el principio 1.** Habrá que migrarlos. La auditoría ya lista qué hay que cambiar en cada uno, con archivo y línea.
 - **`before.tsx` se queda como está.** Es la foto del antes, guardada en la rama `antes`. No se migra: su valor es servir de comparación.
 - **Medir accesibilidad a mano lleva tiempo.** Cada componente nuevo exige medir contraste y recorrerlo con el teclado.
+- **Los componentes van a tener que crecer.** El principio 4 obliga a que, cuando a un componente le falte una posibilidad, se le añada. `Card` tendrá que admitir otro fondo. Cada caso así es trabajo dentro del componente en vez de un retoque rápido en la pantalla: más lento al escribirlo, más barato después.
+- **La accesibilidad queda entera de nuestro lado.** El principio 5 renuncia a heredar ese trabajo de una librería. Es a propósito, porque también evita heredar sus supuestos sobre qué es un error y cómo se anuncia, pero significa que cada componente lo resuelve por su cuenta.
+
+### Dónde estamos hoy
+
+De los cinco principios:
+
+| Principio | Estado |
+|---|---|
+| 5 · Desde cero con nuestra tecnología | **Se cumple.** No hay ninguna librería de componentes en las dependencias, y el único CSS de `src/` es el que carga Tailwind |
+| 2 · El color nunca viaja solo… | **Se cumple la primera mitad.** Comprobado sobre las 18 historias en los dos modos: 178 elementos con color de estado, todos acompañados de texto o icono |
+| 2 · …y nunca significa dos cosas | **No se cumple la segunda mitad.** Hoy el mismo rojo sirve para el dato clínico, para el botón de borrar y para el error de la aplicación |
+| 1 · Todo valor sale de un token | **No se puede aplicar todavía**: los tokens no existen |
+| 3 · WCAG AA | **No se cumple.** El contraste del texto sí: 120 medidas, todas por encima del mínimo. Pero el borde de los campos de texto en su estado normal da 1.48 en claro y 1.91 en oscuro, cuando un control necesita 3. El borde del botón secundario, lo mismo. Se midió al escribir esta tabla: hasta entonces solo se había medido el contraste del texto |
+| 4 · Lo visual vive en los componentes | **No se cumple.** `before.tsx` lleva clases de aspecto y reescribe la caja de `Card`; se deja así a propósito, como foto del antes. Y al ejecutar la comprobación apareció otro caso: la línea pequeña en mayúsculas de la cabecera está repetida en `before.tsx:157` y `tailwind.tsx:110`, así que debería ser un componente |
 
 ### Lo que este ADR deja sin decidir
 
 - **Los valores concretos de los tokens**: qué azul, qué escala de radios, qué espaciados. Van en el ADR de tokens.
-- **Qué colores usa el lenguaje clínico.** El principio 4 dice que están separados; no dice cuáles son.
+- **Qué colores usa el lenguaje clínico.** El principio 2 dice que están separados; no dice cuáles son.
 - **El panel de datos y métricas**, entero.
 - **Cómo se distribuye el design system** si algún día lo consume más de un producto.
 
