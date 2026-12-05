@@ -1,6 +1,6 @@
 # ADR-001 · Alcance y principios
 
-- **Autor:** Pato
+- **Autor:** Patricio Torello
 - **Fecha:** 5 de diciembre de 2026
 - **Contexto de partida:** [docs/audit.md](../audit.md)
 
