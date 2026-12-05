@@ -48,9 +48,11 @@ También quedan fuera la web de marketing y los emails.
 
 ### Tecnología
 
-React con TypeScript, Tailwind para los estilos, Tabler Icons para los iconos, y **ninguna librería de componentes**: los componentes de Farito son nuestros.
+React con TypeScript, Tailwind para los estilos, Tabler Icons para los iconos, y **ninguna librería de componentes**.
 
-### Los cinco principios
+Cada componente se construye desde cero sobre esa base. Ni MUI, ni Chakra, ni shadcn, ni Radix, ni primitivas de terceros: si hace falta un botón, un modal, un select o un tooltip, se escribe aquí. Es el principio 7, y abajo está qué implica.
+
+### Los siete principios
 
 Cada uno se puede comprobar. Si no se puede comprobar, no es un principio: es una intención.
 
@@ -88,6 +90,37 @@ El criterio no es cuántas veces se repite dentro de un archivo, sino que lo nec
 
 > **Cómo se comprueba:** para cada componente usado por dos o más pantallas, existen las tres cosas: el archivo en `src/components/`, su historia, y su fila en la tabla de estado.
 
+#### 6. Las pantallas se construyen con componentes, no con marcado suelto
+
+Una pantalla compone piezas del sistema y las coloca. Lo que aporta es **disposición**: en qué orden va cada cosa, cuánto espacio hay entre secciones, qué se ve en pantalla ancha y qué en estrecha.
+
+Lo que una pantalla no hace es volver a dibujar algo que ya existe. Si un componente casi sirve pero le falta una posibilidad, se le añade esa posibilidad al componente; no se copian sus clases para retocarlas por fuera.
+
+Esto convive con el principio 5: un patrón que todavía no tiene componente puede vivir en la pantalla, pero vive **como un componente local con su nombre**, no como marcado repetido dentro del cuerpo de la pantalla.
+
+La diferencia entre los dos principios, en corto:
+
+| | |
+|---|---|
+| **Principio 5** | Dice *cuándo* un patrón local se muda a `src/components/`: cuando lo necesita otra pantalla |
+| **Principio 6** | Dice *qué no vale nunca*: reescribir por fuera algo que un componente ya resuelve |
+
+`before.tsx:192` es el ejemplo de lo que este principio prohíbe: reescribe las clases de la caja de `Card` solo para cambiarle el fondo, porque `Card` no admitía otro. Lo correcto habría sido dárselo a `Card`.
+
+> **Cómo se comprueba:** en un archivo de `src/screens/`, ninguna clase de aspecto —color, borde, radio, sombra— aparece sobre marcado que duplique lo que ya hace un componente. Las clases que quedan en la pantalla son de disposición: `flex`, `grid`, `gap`, márgenes y anchos.
+
+#### 7. Cada componente se construye desde cero, con nuestra tecnología
+
+React con TypeScript para el comportamiento, Tailwind para el aspecto. **Ninguna librería de componentes ni primitivas de terceros.**
+
+El motivo no es orgullo: es que en una app de salud la accesibilidad y el comportamiento de cada pieza son decisiones nuestras, y heredarlas de una librería significa heredar también sus supuestos sobre qué es un error, qué es urgente y cómo se anuncia. Al escribirlas nosotros, el principio 3 es algo que controlamos, no algo que esperamos que alguien más haya hecho bien.
+
+La contrapartida es real y hay que decirla: construir desde cero quiere decir que la accesibilidad de cada componente es trabajo nuestro, no un regalo del paquete.
+
+Los estilos van en clases de Tailwind sobre el propio componente. Sin hojas de CSS sueltas, salvo que Tailwind genuinamente no llegue.
+
+> **Cómo se comprueba:** en `package.json` no hay ninguna dependencia de librería de componentes ni de primitivas de interfaz. En `src/` el único archivo de CSS es el que carga Tailwind.
+
 ### Cómo se hacen cumplir
 
 Por revisión de PR, no por comprobación automática. La regla está escrita y quien revisa la aplica.
@@ -104,6 +137,7 @@ Es una decisión consciente de coste: automatizar el principio 1 requiere constr
 - **Las pantallas dejan de inventar.** El principio 5 da una respuesta clara a "¿esto lo extraigo o lo dejo aquí?", que es la pregunta que, sin respuesta, produjo la caja de `Card` copiada.
 - **La accesibilidad deja de depender de que alguien se acuerde.** El principio 3 la convierte en condición de entrada.
 - **El usuario deja de recibir señales contradictorias.** El principio 4 impide que un resultado clínico y un botón de borrar se vean igual.
+- **Las pantallas dejan de reescribir lo que ya existe.** El principio 6 tapa el hueco que el 5 no cubre: el 5 solo actúa cuando un patrón aparece en dos pantallas, y la caja de `Card` copiada se usó una sola vez, así que el 5 la habría dejado pasar.
 
 ### Lo que cuesta
 
@@ -111,6 +145,22 @@ Es una decisión consciente de coste: automatizar el principio 1 requiere constr
 - **Los cuatro componentes existentes no cumplen el principio 1.** Habrá que migrarlos. La auditoría ya lista qué hay que cambiar en cada uno, con archivo y línea.
 - **`before.tsx` se queda como está.** Es la foto del antes, guardada en la rama `antes`. No se migra: su valor es servir de comparación.
 - **Medir accesibilidad a mano lleva tiempo.** Cada componente nuevo exige medir contraste y recorrerlo con el teclado.
+- **Los componentes van a tener que crecer.** El principio 6 obliga a que, cuando a un componente le falte una posibilidad, se le añada. `Card` tendrá que admitir otro fondo. Cada caso así es trabajo dentro del componente en vez de un retoque rápido en la pantalla: más lento al escribirlo, más barato después.
+- **La accesibilidad queda entera de nuestro lado.** El principio 7 renuncia a heredar ese trabajo de una librería. Es a propósito, porque también evita heredar sus supuestos sobre qué es un error y cómo se anuncia, pero significa que cada componente lo resuelve por su cuenta.
+
+### Dónde estamos hoy
+
+De los siete principios:
+
+| Principio | Estado |
+|---|---|
+| 7 · Desde cero con nuestra tecnología | Se cumple ya. No hay ninguna librería de componentes en las dependencias, y el único CSS de `src/` es el que carga Tailwind |
+| 2 · El color nunca viaja solo | Se cumple en los componentes actuales |
+| 3 · WCAG AA | Se cumple en los componentes actuales, medido |
+| 1 · Todo valor sale de un token | **No se puede aplicar todavía**: los tokens no existen |
+| 4 · Clínico e interfaz separados | **No se cumple**: hoy el mismo rojo sirve para las dos cosas |
+| 5 · Cuándo se extrae un componente | Sin casos todavía: solo hay una pantalla de producto |
+| 6 · Pantallas con componentes | **No se cumple en `before.tsx`**, que se deja como está a propósito |
 
 ### Lo que este ADR deja sin decidir
 
