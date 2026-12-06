@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { tokens } from './tokens'
+
+{/*
+  Entry page of the primitive tokens. Each kind of token has its own page in
+  this same folder; they all read tokens/tokens.json through ./tokens.ts and
+  draw it with ./Muestras.tsx.
+*/}
+
+<Meta title="Fundamentos/Primitivos/Introducción" />
+
+# Primitivos
+
+{tokens.$description}
+
+Cada tipo de token tiene su página:
+
+| Página | Qué muestra |
+|---|---|
+| Color | Las escalas de color, de 50 a 950 |
+| Espaciado | La escala de espacios, donde 100 son 4px |
+| Radios | El redondeo de las esquinas |
+| Tipografía | Familias, tamaños, pesos e interlineados |
+| Bordes | Los grosores de borde |
+| Sombras | Las piezas para montar una sombra |
+| Breakpoints | Los anchos de pantalla |
+
+Todas leen `tokens/tokens.json`. Ninguna tiene valores propios: si un token cambia en ese archivo, su página cambia con él.

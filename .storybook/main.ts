@@ -5,6 +5,20 @@ const config: StorybookConfig = {
   // exception: it documents the whole set, not a single component.
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-docs'],
+  // Sidebar order. In Storybook 11 this lives here: the storySort option in
+  // preview.ts is no longer read, and ignoring it raises no warning.
+  // Foundations before the components built on them, and the primitive pages
+  // in reading order rather than alphabetical order.
+  storySorts: [
+    {
+      order: [
+        'Estado',
+        'Fundamentos',
+        ['Primitivos', ['Introducción', 'Color', 'Espaciado', 'Radios', 'Tipografía', 'Bordes', 'Sombras', 'Breakpoints']],
+        'Components',
+      ],
+    },
+  ],
   framework: {
     name: '@storybook/react-vite',
     options: {},
