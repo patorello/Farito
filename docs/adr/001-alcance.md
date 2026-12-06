@@ -60,7 +60,14 @@ Cada uno se puede comprobar. Si no se puede comprobar, no es un principio: es un
 
 Ningún color, radio, espaciado ni tamaño de texto se escribe a mano dentro de un componente o una pantalla. Se usa el token que lo nombra.
 
-> **Cómo se comprueba:** buscar en `src/` clases de Tailwind con valor literal (`bg-blue-600`, `rounded-2xl`, `text-[11px]`) y valores en hexadecimal. El resultado tiene que ser cero, salvo en la definición de los propios tokens.
+**Los tokens viven en un único archivo: `tokens/tokens.json`.** Es la fuente: no hay un segundo archivo de tokens, ni variables de CSS propias, ni constantes en el código que definan valores de diseño por su cuenta. Si un valor no está en ese archivo, no es un token.
+
+Si alguna vez hace falta llevar los tokens a otro formato —por ejemplo, variables de CSS para que Tailwind las use—, ese archivo **se genera** a partir de `tokens/tokens.json` y no se edita a mano. Así hay una sola fuente aunque haya varias salidas.
+
+> **Cómo se comprueba:** dos búsquedas en el código.
+>
+> 1. Buscar en `src/` clases de Tailwind con valor literal (`bg-blue-600`, `rounded-2xl`, `text-[11px]`) y valores en hexadecimal. El resultado tiene que ser cero.
+> 2. Buscar en el repositorio archivos que definan valores de diseño. El único tiene que ser `tokens/tokens.json`; cualquier otro, o es una salida generada a partir de él, o sobra.
 
 #### 2. El color nunca viaja solo, y nunca significa dos cosas
 
@@ -133,7 +140,7 @@ Los estilos van en clases de Tailwind sobre el propio componente. Sin hojas de C
 
 | # | Principio | Revisando el código | Mirándolo en Storybook |
 |---|---|---|---|
-| 1 | Todo valor visual sale de un token | ✅ Buscar en `src/` clases con valor literal y hexadecimales. Tiene que dar cero | — |
+| 1 | Todo valor visual sale de un token | ✅ Cero clases con valor literal y cero hexadecimales en `src/`, y un único archivo de tokens: `tokens/tokens.json` | — |
 | 2 | El color nunca viaja solo, y nunca significa dos cosas | ✅ Las dos listas de color, la clínica y la de interfaz, sin valores en común | ✅ En la historia de cada estado: ¿hay texto o icono además del color? |
 | 3 | Nada terminado sin cumplir WCAG AA | — | ✅ Sobre cada historia: contraste de texto 4.5, de controles 3, foco visible al tabular, etiquetas unidas |
 | 4 | Lo visual vive en los componentes | ✅ Cero clases de color, borde, radio y sombra en `src/screens/`, y ningún bloque repetido entre dos pantallas | ✅ Que la historia del componente extraído abre y se ve |
@@ -161,7 +168,7 @@ Es una decisión consciente de coste: automatizar el principio 1 requiere constr
 
 ### Lo que cuesta
 
-- **Hay que construir los tokens antes de poder cumplir el principio 1.** Mientras no existan, el principio está escrito pero no se puede aplicar: es trabajo pendiente, no una regla vigente.
+- **Hay que terminar los tokens antes de poder cumplir el principio 1.** La capa primitiva ya existe en `tokens/tokens.json`, pero esos valores no dicen para qué sirven: falta la capa que diga qué es "principal", qué es "error" o qué es un dato clínico, y que los componentes pasen a usarla. Hasta entonces, el principio está escrito pero no se puede aplicar entero.
 - **Los cuatro componentes existentes no cumplen el principio 1.** Habrá que migrarlos. La auditoría ya lista qué hay que cambiar en cada uno, con archivo y línea.
 - **`before.tsx` se queda como está.** Es la foto del antes, guardada en la rama `antes`. No se migra: su valor es servir de comparación.
 - **Medir accesibilidad a mano lleva tiempo.** Cada componente nuevo exige medir contraste y recorrerlo con el teclado.
@@ -177,13 +184,13 @@ De los cinco principios:
 | 5 · Desde cero con nuestra tecnología | **Se cumple.** No hay ninguna librería de componentes en las dependencias, y el único CSS de `src/` es el que carga Tailwind |
 | 2 · El color nunca viaja solo… | **Se cumple la primera mitad.** Comprobado sobre las 18 historias en los dos modos: 178 elementos con color de estado, todos acompañados de texto o icono |
 | 2 · …y nunca significa dos cosas | **No se cumple la segunda mitad.** Hoy el mismo rojo sirve para el dato clínico, para el botón de borrar y para el error de la aplicación |
-| 1 · Todo valor sale de un token | **No se puede aplicar todavía**: los tokens no existen |
+| 1 · Todo valor sale de un token | **A medias.** La fuente única ya existe: `tokens/tokens.json`, con la capa primitiva, y es el único archivo de tokens del repositorio. Pero ningún componente la usa todavía: siguen con los colores de Tailwind escritos a mano. Y queda un valor de marca fuera del archivo: `public/favicon.svg` lleva `#155DFC` escrito, porque un SVG no puede leer tokens; según este principio, debería generarse a partir de `tokens/tokens.json` |
 | 3 · WCAG AA | **No se cumple.** El contraste del texto sí: 120 medidas, todas por encima del mínimo. Pero el borde de los campos de texto en su estado normal da 1.48 en claro y 1.91 en oscuro, cuando un control necesita 3. El borde del botón secundario, lo mismo. Se midió al escribir esta tabla: hasta entonces solo se había medido el contraste del texto |
 | 4 · Lo visual vive en los componentes | **No se cumple.** `before.tsx` lleva clases de aspecto y reescribe la caja de `Card`; se deja así a propósito, como foto del antes. Y al ejecutar la comprobación apareció otro caso: la línea pequeña en mayúsculas de la cabecera está repetida en `before.tsx:157` y `tailwind.tsx:110`, así que debería ser un componente |
 
 ### Lo que este ADR deja sin decidir
 
-- **Los valores concretos de los tokens**: qué azul, qué escala de radios, qué espaciados. Van en el ADR de tokens.
+- **La capa semántica de los tokens**: qué valor primitivo significa "principal", "error" o "borde de un campo". Los valores en crudo ya están en `tokens/tokens.json`; lo que no está decidido es qué significa cada uno.
 - **Qué colores usa el lenguaje clínico.** El principio 2 dice que están separados; no dice cuáles son.
 - **El panel de datos y métricas**, entero.
 - **Cómo se distribuye el design system** si algún día lo consume más de un producto.
