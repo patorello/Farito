@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Unstyled } from '@storybook/addon-docs/blocks'
 import {
   colorToCss,
   dimensionToCss,
@@ -12,7 +13,7 @@ import {
 
 /**
  * The samples that draw each primitive group on the Fundamentos/Primitivos
- * page. Every value comes from tokens/tokens.json through ./tokens; nothing
+ * pages. Every value comes from tokens/tokens.json through ./tokens; nothing
  * here defines a design value of its own.
  *
  * The styles are inline on purpose: this page documents the tokens, so it must
@@ -36,19 +37,45 @@ function ValueLabel({ children }: { children: ReactNode }) {
   )
 }
 
-function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+/** Props every sample group accepts. */
+interface SamplesProps {
+  /**
+   * Show the group's own heading. Turn it off on a page that holds a single
+   * group: the page title already names it, and repeating it adds nothing.
+   */
+  heading?: boolean
+}
+
+function Section({ title, note, heading = true, children }: {
+  title: string
+  note?: string
+  heading?: boolean
+  children: ReactNode
+}) {
   return (
-    <section style={{ marginBottom: 48, paddingTop: 24, borderTop: '1px solid #e5e5e5' }}>
-      <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>{title}</h2>
+    <section style={heading ? { marginBottom: 48, paddingTop: 24, borderTop: '1px solid #e5e5e5' } : { marginBottom: 48 }}>
+      {heading && <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>{title}</h2>}
       {note && <p style={{ fontSize: 14, color: '#525252', margin: '4px 0 20px' }}>{note}</p>}
       {children}
     </section>
   )
 }
 
-export function ColorSamples() {
+/**
+ * Wraps a whole page of samples. Unstyled keeps Storybook's documentation
+ * styles off the samples, so they show the token and nothing else.
+ */
+export function SamplesPage({ children }: { children: ReactNode }) {
   return (
-    <Section title="Color" note={tokens.color.$description}>
+    <Unstyled>
+      <div style={{ fontFamily: 'system-ui, sans-serif', color: '#171717' }}>{children}</div>
+    </Unstyled>
+  )
+}
+
+export function ColorSamples({ heading = true }: SamplesProps) {
+  return (
+    <Section heading={heading} title="Color" note={tokens.color.$description}>
       {COLOR_FAMILIES.map((family) => (
         <div key={family} style={{ marginBottom: 20 }}>
           <div style={{ marginBottom: 6 }}><NameLabel>color.{family}</NameLabel></div>
@@ -95,10 +122,10 @@ export function ColorSamples() {
   )
 }
 
-export function SpacingSamples() {
+export function SpacingSamples({ heading = true }: SamplesProps) {
   const bar = colorToCss(tokens.color.brand['500'].$value)
   return (
-    <Section title="Espaciado" note={tokens.spacing.$description}>
+    <Section heading={heading} title="Espaciado" note={tokens.spacing.$description}>
       {stepsOf(tokens.spacing, isDimension).map(({ name, value }) => (
         <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 6 }}>
           <div style={{ width: 56 }}><NameLabel>{name}</NameLabel></div>
@@ -110,9 +137,9 @@ export function SpacingSamples() {
   )
 }
 
-export function RadiusSamples() {
+export function RadiusSamples({ heading = true }: SamplesProps) {
   return (
-    <Section title="Radios" note={tokens.radius.$description}>
+    <Section heading={heading} title="Radios" note={tokens.radius.$description}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
         {stepsOf(tokens.radius, isDimension).map(({ name, value }) => (
           <div key={name} style={{ textAlign: 'center' }}>
@@ -130,9 +157,9 @@ export function RadiusSamples() {
   )
 }
 
-export function BorderWidthSamples() {
+export function BorderWidthSamples({ heading = true }: SamplesProps) {
   return (
-    <Section title="Grosores de borde" note={tokens['border-width'].$description}>
+    <Section heading={heading} title="Grosores de borde" note={tokens['border-width'].$description}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
         {stepsOf(tokens['border-width'], isDimension).map(({ name, value }) => (
           <div key={name} style={{ textAlign: 'center' }}>
@@ -149,9 +176,9 @@ export function BorderWidthSamples() {
   )
 }
 
-export function FontFamilySamples() {
+export function FontFamilySamples({ heading = true }: SamplesProps) {
   return (
-    <Section title="Familias tipográficas" note={tokens['font-family'].$description}>
+    <Section heading={heading} title="Familias tipográficas" note={tokens['font-family'].$description}>
       {stepsOf(tokens['font-family'], isFontStack).map(({ name, value }) => (
         <div key={name} style={{ marginBottom: 16 }}>
           <NameLabel>{name}</NameLabel>
@@ -165,9 +192,9 @@ export function FontFamilySamples() {
   )
 }
 
-export function FontSizeSamples() {
+export function FontSizeSamples({ heading = true }: SamplesProps) {
   return (
-    <Section title="Tamaños de texto">
+    <Section heading={heading} title="Tamaños de texto">
       {stepsOf(tokens['font-size'], isDimension).map(({ name, value }) => (
         <div key={name} style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
           <div style={{ width: 56 }}><NameLabel>{name}</NameLabel></div>
@@ -179,9 +206,9 @@ export function FontSizeSamples() {
   )
 }
 
-export function FontWeightSamples() {
+export function FontWeightSamples({ heading = true }: SamplesProps) {
   return (
-    <Section title="Pesos de texto">
+    <Section heading={heading} title="Pesos de texto">
       {stepsOf(tokens['font-weight'], isNumber).map(({ name, value }) => (
         <div key={name} style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
           <div style={{ width: 56 }}><NameLabel>{name}</NameLabel></div>
@@ -192,10 +219,10 @@ export function FontWeightSamples() {
   )
 }
 
-export function LineHeightSamples() {
+export function LineHeightSamples({ heading = true }: SamplesProps) {
   const stripe = colorToCss(tokens.color.brand['50'].$value)
   return (
-    <Section title="Interlineados" note={tokens['line-height'].$description}>
+    <Section heading={heading} title="Interlineados" note={tokens['line-height'].$description}>
       {stepsOf(tokens['line-height'], isDimension).map(({ name, value }) => {
         const lineHeight = dimensionToCss(value)
         return (
@@ -217,10 +244,10 @@ export function LineHeightSamples() {
   )
 }
 
-export function ShadowSamples() {
+export function ShadowSamples({ heading = true }: SamplesProps) {
   const shadowColor = colorToCss(tokens.shadow.color['25'].$value)
   return (
-    <Section title="Piezas de sombra" note={tokens.shadow.$description}>
+    <Section heading={heading} title="Piezas de sombra" note={tokens.shadow.$description}>
       {SHADOW_PIECES.map((piece) => (
         <div key={piece} style={{ marginBottom: 24 }}>
           <div style={{ marginBottom: 8 }}><NameLabel>shadow.{piece}</NameLabel> <ValueLabel>{tokens.shadow[piece].$description}</ValueLabel></div>
@@ -261,9 +288,9 @@ export function ShadowSamples() {
   )
 }
 
-export function BreakpointSamples() {
+export function BreakpointSamples({ heading = true }: SamplesProps) {
   return (
-    <Section title="Breakpoints">
+    <Section heading={heading} title="Breakpoints">
       {stepsOf(tokens.breakpoint, isDimension).map(({ name, value }) => (
         <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 6 }}>
           <div style={{ width: 56 }}><NameLabel>{name}</NameLabel></div>

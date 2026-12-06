@@ -11,11 +11,6 @@ const preview: Preview = {
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
-    options: {
-      storySort: {
-        order: ['Estado', 'Components'],
-      },
-    },
   },
 }
 
