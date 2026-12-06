@@ -1,12 +1,27 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { tokens } from './primitivos/tokens'
+import {
+  ColorSamples,
+  SpacingSamples,
+  RadiusSamples,
+  BorderWidthSamples,
+  FontFamilySamples,
+  FontSizeSamples,
+  FontWeightSamples,
+  LineHeightSamples,
+  ShadowSamples,
+  BreakpointSamples,
+} from './primitivos/Muestras'
 
 {/*
   This page reads tokens/tokens.json and paints it. It holds no values of its
   own: that file is the single source. If a token changes there, this page
   changes with it.
-*/}
 
-import tokens from '../../tokens/tokens.json'
+  The reading and the conversion to CSS live in ./primitivos/tokens.ts, and the
+  samples in ./primitivos/Muestras.tsx, so TypeScript and the linter check them
+  and any other page can reuse them.
+*/}
 
 <Meta title="Fundamentos/Primitivos" />
 
@@ -17,245 +32,25 @@ import tokens from '../../tokens/tokens.json'
 <Unstyled>
 <div style={{ fontFamily: 'system-ui, sans-serif', color: '#171717' }}>
 
-{/* ---------- helpers ---------- */}
-export const pasos = (grupo) => Object.keys(grupo).filter((k) => !k.startsWith('$'))
+<ColorSamples />
 
-{/* Turns a DTCG value into something CSS understands.
-    color:     { colorSpace: 'oklch', components: [L, C, H], alpha? } -> oklch(L C H / alpha)
-               any other colour space                                -> color(space a b c / alpha)
-    dimension: { value, unit }                                       -> "<value><unit>"
-    Numbers (font weights) and arrays (font families) pass through untouched. */}
-export const css = (v) => {
-  if (v && typeof v === 'object' && !Array.isArray(v)) {
-    if ('colorSpace' in v) {
-      const [a, b, c] = v.components
-      const alfa = v.alpha !== undefined && v.alpha !== 1 ? ` / ${v.alpha}` : ''
-      return v.colorSpace === 'oklch'
-        ? `oklch(${a} ${b} ${c}${alfa})`
-        : `color(${v.colorSpace} ${a} ${b} ${c}${alfa})`
-    }
-    if ('unit' in v) return `${v.value}${v.unit}`
-  }
-  return v
-}
+<SpacingSamples />
 
-export const Nombre = ({ children }) => (
-  <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 12, color: '#525252' }}>{children}</code>
-)
+<RadiusSamples />
 
-export const Valor = ({ children }) => (
-  <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: '#a3a3a3' }}>{children}</code>
-)
+<BorderWidthSamples />
 
-export const Bloque = ({ titulo, nota, children }) => (
-  <section style={{ marginBottom: 48, paddingTop: 24, borderTop: '1px solid #e5e5e5' }}>
-    <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>{titulo}</h2>
-    {nota && <p style={{ fontSize: 14, color: '#525252', margin: '4px 0 20px' }}>{nota}</p>}
-    {children}
-  </section>
-)
+<FontFamilySamples />
 
-{/* ---------- color ---------- */}
+<FontSizeSamples />
 
-<Bloque titulo="Color" nota={tokens.color.$description}>
-  {['brand', 'blue', 'red', 'orange', 'green'].map((familia) => (
-    <div key={familia} style={{ marginBottom: 20 }}>
-      <div style={{ marginBottom: 6 }}><Nombre>color.{familia}</Nombre></div>
-      <div style={{ display: 'flex', gap: 4 }}>
-        {pasos(tokens.color[familia]).map((paso) => (
-          <div key={paso} style={{ flex: 1, minWidth: 0 }}>
-            <div
-              title={css(tokens.color[familia][paso].$value)}
-              style={{
-                height: 56, borderRadius: 4, background: css(tokens.color[familia][paso].$value),
-                border: '1px solid rgba(0,0,0,.06)',
-              }}
-            />
-            <div style={{ marginTop: 4, textAlign: 'center' }}>
-              <div style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11 }}>{paso}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  ))}
-  <div style={{ fontSize: 13, color: '#525252', marginTop: 16 }}>
-    La escala de marca comparte un único tono en todos sus escalones. La de Tailwind
-    no: su tono se desvía según el escalón. El <strong>600</strong> de las dos coincide,
-    porque es el color de marca.
-  </div>
-  <details style={{ marginTop: 12, fontSize: 13 }}>
-    <summary style={{ cursor: 'pointer', color: '#525252' }}>Ver los valores</summary>
-    <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '4px 16px' }}>
-      {['brand', 'blue', 'red', 'orange', 'green'].flatMap((f) =>
-        pasos(tokens.color[f]).map((p) => (
-          <div key={f + p} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ width: 14, height: 14, borderRadius: 3, background: css(tokens.color[f][p].$value), border: '1px solid rgba(0,0,0,.08)', flexShrink: 0 }} />
-            <Nombre>{f}.{p}</Nombre>
-            <Valor>{css(tokens.color[f][p].$value)}</Valor>
-          </div>
-        )),
-      )}
-    </div>
-  </details>
-</Bloque>
+<FontWeightSamples />
 
-{/* ---------- espaciado ---------- */}
+<LineHeightSamples />
 
-<Bloque titulo="Espaciado" nota={tokens.spacing.$description}>
-  {pasos(tokens.spacing).map((paso) => (
-    <div key={paso} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 6 }}>
-      <div style={{ width: 56 }}><Nombre>{paso}</Nombre></div>
-      <div style={{ width: 80 }}><Valor>{css(tokens.spacing[paso].$value)}</Valor></div>
-      <div style={{ height: 16, borderRadius: 2, background: css(tokens.color.brand['500'].$value), width: css(tokens.spacing[paso].$value) }} />
-    </div>
-  ))}
-</Bloque>
+<ShadowSamples />
 
-{/* ---------- radios ---------- */}
-
-<Bloque titulo="Radios" nota={tokens.radius.$description}>
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-    {pasos(tokens.radius).map((paso) => (
-      <div key={paso} style={{ textAlign: 'center' }}>
-        <div style={{
-          width: 72, height: 72, borderRadius: css(tokens.radius[paso].$value),
-          background: css(tokens.color.brand['100'].$value),
-          border: `2px dashed ${css(tokens.color.brand['400'].$value)}`,
-        }} />
-        <div style={{ marginTop: 6 }}><Nombre>{paso}</Nombre></div>
-        <Valor>{css(tokens.radius[paso].$value)}</Valor>
-      </div>
-    ))}
-  </div>
-</Bloque>
-
-{/* ---------- grosores de borde ---------- */}
-
-<Bloque titulo="Grosores de borde" nota={tokens['border-width'].$description}>
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-    {pasos(tokens['border-width']).map((paso) => (
-      <div key={paso} style={{ textAlign: 'center' }}>
-        <div style={{
-          width: 72, height: 72, borderRadius: 8,
-          border: `${css(tokens['border-width'][paso].$value)} solid ${css(tokens.color.brand['600'].$value)}`,
-        }} />
-        <div style={{ marginTop: 6 }}><Nombre>{paso}</Nombre></div>
-        <Valor>{css(tokens['border-width'][paso].$value)}</Valor>
-      </div>
-    ))}
-  </div>
-</Bloque>
-
-{/* ---------- tipografia ---------- */}
-
-<Bloque titulo="Familias tipográficas" nota={tokens['font-family'].$description}>
-  {pasos(tokens['font-family']).map((nombre) => (
-    <div key={nombre} style={{ marginBottom: 16 }}>
-      <Nombre>{nombre}</Nombre>
-      <div style={{ fontFamily: css(tokens['font-family'][nombre].$value).join(', '), fontSize: 24, marginTop: 4 }}>
-        Farito DS · 0123456789
-      </div>
-      <Valor>{css(tokens['font-family'][nombre].$value).slice(0, 4).join(', ')}…</Valor>
-    </div>
-  ))}
-</Bloque>
-
-<Bloque titulo="Tamaños de texto">
-  {pasos(tokens['font-size']).map((paso) => (
-    <div key={paso} style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-      <div style={{ width: 56 }}><Nombre>{paso}</Nombre></div>
-      <div style={{ width: 80 }}><Valor>{css(tokens['font-size'][paso].$value)}</Valor></div>
-      <div style={{ fontSize: css(tokens['font-size'][paso].$value) }}>Farito DS</div>
-    </div>
-  ))}
-</Bloque>
-
-<Bloque titulo="Pesos de texto">
-  {pasos(tokens['font-weight']).map((paso) => (
-    <div key={paso} style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-      <div style={{ width: 56 }}><Nombre>{paso}</Nombre></div>
-      <div style={{ fontSize: 20, fontWeight: css(tokens['font-weight'][paso].$value) }}>Farito DS</div>
-    </div>
-  ))}
-</Bloque>
-
-<Bloque titulo="Interlineados" nota={tokens['line-height'].$description}>
-  {pasos(tokens['line-height']).map((paso) => (
-    <div key={paso} style={{ display: 'flex', alignItems: 'flex-start', gap: 16, marginBottom: 10 }}>
-      <div style={{ width: 56, paddingTop: 2 }}><Nombre>{paso}</Nombre></div>
-      <div style={{ width: 80, paddingTop: 2 }}><Valor>{css(tokens['line-height'][paso].$value)}</Valor></div>
-      <div style={{
-        maxWidth: 420, fontSize: 14,
-        lineHeight: css(tokens['line-height'][paso].$value),
-        background: `repeating-linear-gradient(to bottom, ${css(tokens.color.brand['50'].$value)} 0, ${css(tokens.color.brand['50'].$value)} ${css(tokens['line-height'][paso].$value)}, transparent ${css(tokens['line-height'][paso].$value)}, transparent calc(${css(tokens['line-height'][paso].$value)} * 2))`,
-      }}>
-        Dos renglones para ver cómo respira el texto con este interlineado y
-        cuánto se separa una línea de la siguiente.
-      </div>
-    </div>
-  ))}
-</Bloque>
-
-{/* ---------- sombra ---------- */}
-
-<Bloque titulo="Piezas de sombra" nota={tokens.shadow.$description}>
-  {['offset', 'blur'].map((pieza) => (
-    <div key={pieza} style={{ marginBottom: 24 }}>
-      <div style={{ marginBottom: 8 }}><Nombre>shadow.{pieza}</Nombre> <Valor>{tokens.shadow[pieza].$description}</Valor></div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-        {pasos(tokens.shadow[pieza]).map((paso) => (
-          <div key={paso} style={{ textAlign: 'center' }}>
-            <div style={{
-              width: 72, height: 72, borderRadius: 8, background: '#fff',
-              border: '1px solid #e5e5e5',
-              boxShadow: pieza === 'offset'
-                ? `0 ${css(tokens.shadow.offset[paso].$value)} 0 ${css(tokens.shadow.color['25'].$value)}`
-                : `0 2px ${css(tokens.shadow.blur[paso].$value)} ${css(tokens.shadow.color['25'].$value)}`,
-            }} />
-            <div style={{ marginTop: 10 }}><Nombre>{paso}</Nombre></div>
-            <Valor>{css(tokens.shadow[pieza][paso].$value)}</Valor>
-          </div>
-        ))}
-      </div>
-    </div>
-  ))}
-  <div>
-    <div style={{ marginBottom: 8 }}><Nombre>shadow.color</Nombre> <Valor>{tokens.shadow.color.$description}</Valor></div>
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-      {pasos(tokens.shadow.color).map((paso) => (
-        <div key={paso} style={{ textAlign: 'center' }}>
-          <div style={{
-            width: 72, height: 72, borderRadius: 8,
-            background: css(tokens.shadow.color[paso].$value),
-            border: '1px solid #e5e5e5',
-          }} />
-          <div style={{ marginTop: 6 }}><Nombre>{paso}</Nombre></div>
-          <Valor>{css(tokens.shadow.color[paso].$value)}</Valor>
-        </div>
-      ))}
-    </div>
-  </div>
-</Bloque>
-
-{/* ---------- breakpoints ---------- */}
-
-<Bloque titulo="Breakpoints">
-  {pasos(tokens.breakpoint).map((paso) => (
-    <div key={paso} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 6 }}>
-      <div style={{ width: 56 }}><Nombre>{paso}</Nombre></div>
-      <div style={{ width: 80 }}><Valor>{css(tokens.breakpoint[paso].$value)}</Valor></div>
-      <div style={{
-        height: 20, borderRadius: 2, background: css(tokens.color.brand['200'].$value),
-        borderRight: `3px solid ${css(tokens.color.brand['600'].$value)}`,
-        width: `calc(${css(tokens.breakpoint[paso].$value)} / 2)`, maxWidth: '100%',
-      }} />
-    </div>
-  ))}
-  <div style={{ fontSize: 13, color: '#525252', marginTop: 12 }}>
-    Las barras están a media escala para que quepan: la de 1536px mide 768px en pantalla.
-  </div>
-</Bloque>
+<BreakpointSamples />
 
 </div>
 </Unstyled>
