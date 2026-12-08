@@ -22,16 +22,16 @@ import {
  * The visible copy stays in Spanish: it is product content, not code.
  */
 
-const COLOR_FAMILIES = ['brand', 'blue', 'red', 'orange', 'green'] as const
+const COLOR_FAMILIES = ['brand', 'blue', 'red', 'orange', 'green', 'neutral'] as const
 const SHADOW_PIECES = ['offset', 'blur'] as const
 
-function NameLabel({ children }: { children: ReactNode }) {
+export function NameLabel({ children }: { children: ReactNode }) {
   return (
     <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 12, color: '#525252' }}>{children}</code>
   )
 }
 
-function ValueLabel({ children }: { children: ReactNode }) {
+export function ValueLabel({ children }: { children: ReactNode }) {
   return (
     <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: '#a3a3a3' }}>{children}</code>
   )
@@ -46,7 +46,7 @@ interface SamplesProps {
   heading?: boolean
 }
 
-function Section({ title, note, heading = true, children }: {
+export function Section({ title, note, heading = true, children }: {
   title: string
   note?: string
   heading?: boolean
@@ -97,6 +97,20 @@ export function ColorSamples({ heading = true }: SamplesProps) {
           </div>
         </div>
       ))}
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ marginBottom: 6 }}><NameLabel>color.white</NameLabel></div>
+        <div style={{ display: 'flex', gap: 4 }}>
+          <div style={{ flex: '0 0 calc((100% - 40px) / 11)', minWidth: 0 }}>
+            <div
+              title={colorToCss(tokens.color.white.$value)}
+              style={{
+                height: 56, borderRadius: 4, background: colorToCss(tokens.color.white.$value),
+                border: '1px solid rgba(0,0,0,.06)',
+              }}
+            />
+          </div>
+        </div>
+      </div>
       <div style={{ fontSize: 13, color: '#525252', marginTop: 16 }}>
         <p>
           La escala de marca comparte un único tono en todos sus escalones. La de Tailwind
@@ -116,6 +130,11 @@ export function ColorSamples({ heading = true }: SamplesProps) {
               </div>
             )),
           )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ width: 14, height: 14, borderRadius: 3, background: colorToCss(tokens.color.white.$value), border: '1px solid rgba(0,0,0,.08)', flexShrink: 0 }} />
+            <NameLabel>white</NameLabel>
+            <ValueLabel>{colorToCss(tokens.color.white.$value)}</ValueLabel>
+          </div>
         </div>
       </details>
     </Section>

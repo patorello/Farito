@@ -168,7 +168,7 @@ Es una decisión consciente de coste: automatizar el principio 1 requiere constr
 
 ### Lo que cuesta
 
-- **Hay que terminar los tokens antes de poder cumplir el principio 1.** La capa primitiva ya existe en `tokens/tokens.json`, pero esos valores no dicen para qué sirven: falta la capa que diga qué es "principal", qué es "error" o qué es un dato clínico, y que los componentes pasen a usarla. Hasta entonces, el principio está escrito pero no se puede aplicar entero.
+- **Hay que llevar los tokens a los componentes antes de poder cumplir el principio 1.** Las capas primitiva y semántica ya existen en `tokens/tokens.json`, pero los componentes siguen con los colores de Tailwind escritos a mano. Hasta que pasen a usar los semánticos, el principio está escrito pero no se cumple.
 - **Los cuatro componentes existentes no cumplen el principio 1.** Habrá que migrarlos. La auditoría ya lista qué hay que cambiar en cada uno, con archivo y línea.
 - **`before.tsx` se queda como está.** Es la foto del antes, guardada en la rama `antes`. No se migra: su valor es servir de comparación.
 - **Medir accesibilidad a mano lleva tiempo.** Cada componente nuevo exige medir contraste y recorrerlo con el teclado.
@@ -184,13 +184,13 @@ De los cinco principios:
 | 5 · Desde cero con nuestra tecnología | **Se cumple.** No hay ninguna librería de componentes en las dependencias, y el único CSS de `src/` es el que carga Tailwind |
 | 2 · El color nunca viaja solo… | **Se cumple la primera mitad.** Comprobado sobre las 18 historias en los dos modos: 178 elementos con color de estado, todos acompañados de texto o icono |
 | 2 · …y nunca significa dos cosas | **No se cumple la segunda mitad.** Hoy el mismo rojo sirve para el dato clínico, para el botón de borrar y para el error de la aplicación |
-| 1 · Todo valor sale de un token | **A medias.** La fuente única ya existe: `tokens/tokens.json`, con la capa primitiva, y es el único archivo de tokens del repositorio. Pero ningún componente la usa todavía: siguen con los colores de Tailwind escritos a mano. Y queda un valor de marca fuera del archivo: `public/favicon.svg` lleva `#155DFC` escrito, porque un SVG no puede leer tokens; según este principio, debería generarse a partir de `tokens/tokens.json` |
-| 3 · WCAG AA | **No se cumple.** El contraste del texto sí: 120 medidas, todas por encima del mínimo. Pero el borde de los campos de texto en su estado normal da 1.48 en claro y 1.91 en oscuro, cuando un control necesita 3. El borde del botón secundario, lo mismo. Se midió al escribir esta tabla: hasta entonces solo se había medido el contraste del texto |
+| 1 · Todo valor sale de un token | **A medias.** La fuente única existe: `tokens/tokens.json`, con la capa primitiva y la semántica, y es el único archivo de tokens del repositorio. Pero ningún componente la usa todavía: siguen con los colores de Tailwind escritos a mano. Y queda un valor de marca fuera del archivo: `public/favicon.svg` lleva `#155DFC` escrito, porque un SVG no puede leer tokens; según este principio, debería generarse a partir de `tokens/tokens.json` |
+| 3 · WCAG AA | **No se cumple.** El contraste del texto sí: 120 medidas, todas por encima del mínimo. Pero el borde de los campos de texto en su estado normal da 1.48 en claro y 1.91 en oscuro, cuando un control necesita 3. El borde del botón secundario, lo mismo. Se midió al escribir esta tabla: hasta entonces solo se había medido el contraste del texto. El token que lo arregla ya existe, `color.border.neutral.strong`, con 4.74; falta que los campos lo usen |
 | 4 · Lo visual vive en los componentes | **No se cumple.** `before.tsx` lleva clases de aspecto y reescribe la caja de `Card`; se deja así a propósito, como foto del antes. Y al ejecutar la comprobación apareció otro caso: la línea pequeña en mayúsculas de la cabecera está repetida en `before.tsx:157` y `tailwind.tsx:110`, así que debería ser un componente |
 
 ### Lo que este ADR deja sin decidir
 
-- **La capa semántica de los tokens**: qué valor primitivo significa "principal", "error" o "borde de un campo". Los valores en crudo ya están en `tokens/tokens.json`; lo que no está decidido es qué significa cada uno.
+- **Los tokens en modo oscuro.** La capa semántica tiene un solo valor por token, pensado para el modo claro. Los componentes tienen que funcionar en los dos modos, así que hace falta decidir cómo se expresa el modo oscuro en los tokens.
 - **Qué colores usa el lenguaje clínico.** El principio 2 dice que están separados; no dice cuáles son.
 - **El panel de datos y métricas**, entero.
 - **Cómo se distribuye el design system** si algún día lo consume más de un producto.

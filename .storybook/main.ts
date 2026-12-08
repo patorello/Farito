@@ -14,7 +14,7 @@ const config: StorybookConfig = {
       order: [
         'Estado',
         'Fundamentos',
-        ['Primitivos', ['Introducción', 'Color', 'Espaciado', 'Radios', 'Tipografía', 'Bordes', 'Sombras', 'Breakpoints']],
+        ['Primitivos', ['Introducción', 'Color', 'Espaciado', 'Radios', 'Tipografía', 'Bordes', 'Sombras', 'Breakpoints'], 'Semánticos'],
         'Components',
       ],
     },

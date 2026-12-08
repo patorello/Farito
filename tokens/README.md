@@ -10,18 +10,18 @@ Los tokens viven en un único archivo: [`tokens/tokens.json`](./tokens.json). Es
 
 | Nivel | Qué guarda | Su `$value` es | Ejemplo |
 |---|---|---|---|
-| **primitive** | Los valores en crudo. Dicen *qué valor es*, no para qué sirve | Un valor literal | `primitive.color.brand.600` |
-| **semantic** | El significado en el producto: qué es "principal", qué es "error" | Un alias a un **primitive** | `semantic.color.background.primary` |
-| **component** | Una decisión de un componente concreto | Un alias a un **semantic** | `component.button.color.background.primary` |
+| **primitive** | Los valores en crudo. Dicen *qué valor es*, no para qué sirve | Un valor literal | `color.brand.600` |
+| **semantic** | El significado en el producto: qué es "de marca", qué es "error" | Un alias a un **primitive** | `semantic.color.background.brand` |
+| **component** | Una decisión de un componente concreto | Un alias a un **semantic** | `component.button.color.background.brand` |
 
 ### Cada nivel solo apunta al de abajo
 
 ```
-primitive.color.brand.600                    = oklch(0.546 0.245 262.881)
+color.brand.600                              = oklch(0.546 0.245 262.881)
         ↑
-semantic.color.background.primary            = {primitive.color.brand.600}
+semantic.color.background.brand              = {color.brand.600}
         ↑
-component.button.color.background.primary    = {semantic.color.background.primary}
+component.button.color.background.brand      = {semantic.color.background.brand}
 ```
 
 Cuatro reglas:
@@ -35,21 +35,23 @@ Cuatro reglas:
 
 ### Dónde vive cada nivel en el archivo
 
-Cada nivel es un grupo de primer nivel del archivo:
+Los primitivos están en la raíz del archivo. Los otros dos niveles tienen su propio grupo:
 
 ```json
 {
-  "primitive": { … },
+  "color":     { … },
+  "spacing":   { … },
+  …
   "semantic":  { … },
   "component": { … }
 }
 ```
 
-Así el nivel de un token se lee en su propia ruta, y un alias deja claro hacia dónde apunta.
+Así el nivel se lee en la ruta: lo que empieza por `semantic.` es semántico, lo que empieza por `component.` es de componente, y todo lo demás es primitivo. Un alias a un primitivo es corto (`{color.brand.600}`) y uno a un semántico lo dice en la propia ruta (`{semantic.color.background.brand}`).
 
 ### Cuándo se crea un token de componente
 
-Solo cuando el componente necesita decidir algo que la capa semántica no decide. Si `Button` usa el color principal tal cual, usa `semantic.color.background.primary` y no hace falta un token propio. Un token de componente que solo copia un semántico, sin aportar nada, es un nivel más que mantener.
+Solo cuando el componente necesita decidir algo que la capa semántica no decide. Si `Button` usa el color de marca tal cual, usa `semantic.color.background.brand` y no hace falta un token propio. Un token de componente que solo copia un semántico, sin aportar nada, es un nivel más que mantener.
 
 **El código de un componente nunca usa primitivos.** Usa sus tokens de componente si los tiene y, si no, los semánticos.
 
@@ -72,18 +74,20 @@ Cada posición tiene una lista cerrada. Una palabra que no está en la lista no 
 | Posición | Obligatoria | Qué dice | Valores |
 |---|---|---|---|
 | `category` | Sí | El tipo de token | `color` |
-| `element` | Sí | Qué parte se pinta | `background` · `text` · `border` · `icon` · `focus-ring` |
-| `role` | Sí | Qué significa en la interfaz | `neutral` · `primary` · `danger` · `success` · `warning` · `info` |
-| `modifier` | No | Una variante de intensidad | `subtle` · `strong` · `inverse` |
-| `state` | No | El estado de interacción | `hover` · `active` · `focus` · `disabled` · `selected` |
+| `element` | Sí | Qué parte se pinta | `background` · `text` · `icon` · `border` |
+| `role` | Sí | Qué significa en la interfaz | `neutral` · `brand` · `info` · `success` · `warning` · `error` |
+| `modifier` | No | Una variante de intensidad | `subtle` · `strong` · `inverted` |
+| `state` | No | El estado de interacción | `hover` · `pressed` · `disabled` |
 
-Las listas no comparten ninguna palabra, así que un nombre siempre se lee de una sola forma: en `color.background.primary.hover`, `hover` solo puede ser un estado.
+Las listas no comparten ninguna palabra, así que un nombre siempre se lee de una sola forma: en `color.background.brand.hover`, `hover` solo puede ser un estado.
+
+**Una excepción, y solo una:** `color.border.focus`, el contorno de foco. No lleva rol, porque el foco se marca igual en cualquier control.
 
 **Qué quiere decir cada `modifier`:**
 
 - `subtle`: más suave que el normal. El fondo claro de una etiqueta, un borde que separa sin marcar.
 - `strong`: más contraste que el normal.
-- `inverse`: para usar encima de un relleno fuerte del mismo rol. El texto blanco del botón principal es `color.text.primary.inverse`.
+- `inverted`: para usar encima de un relleno fuerte del mismo rol, o sobre `background.neutral.inverted`. El texto blanco del botón principal es `color.text.brand.inverted`.
 
 ### El color clínico es otro lenguaje
 
@@ -93,33 +97,35 @@ El principio 2 del [ADR-001](../docs/adr/001-alcance.md) lo exige: el color clí
 
 Un token clínico y uno de interfaz nunca pueden apuntar al mismo primitivo.
 
-### Así se nombrarían colores que ya usamos
+### Colores que hoy los componentes escriben a mano
 
-Para ver la fórmula aplicada. Solo son los nombres: qué primitivo recibe cada uno se decide al construir la capa semántica.
+Los componentes todavía no usan tokens. Este es el token semántico que corresponde a algunos de los colores que hoy escriben a mano:
 
-| Dónde está hoy | Clase actual | Nombre semántico |
-|---|---|---|
-| Fondo del botón principal | `bg-blue-600` | `color.background.primary` |
-| …al pasar el ratón | `hover:bg-blue-700` | `color.background.primary.hover` |
-| Texto del botón principal | `text-white` | `color.text.primary.inverse` |
-| Borde de un campo de texto | `border-neutral-300` | `color.border.neutral` |
-| Anillo de foco de un campo | `outline-blue-600` | `color.focus-ring.primary` |
-| Anillo de foco de un campo con error | `outline-rose-600` | `color.focus-ring.danger` |
-| Fondo de la etiqueta "Al día" | `bg-emerald-50` | `color.background.success.subtle` |
-| Texto secundario de una tarjeta | `text-neutral-600` | `color.text.neutral.subtle` |
+| Dónde está hoy | Clase actual | Token semántico | Apunta a |
+|---|---|---|---|
+| Fondo del botón principal | `bg-blue-600` | `color.background.brand` | `color.brand.600` |
+| …al pasar el ratón | `hover:bg-blue-700` | `color.background.brand.hover` | `color.brand.700` |
+| Texto del botón principal | `text-white` | `color.text.brand.inverted` | `color.white` |
+| Borde de un campo de texto | `border-neutral-300` | `color.border.neutral.strong` | `color.neutral.500` |
+| Anillo de foco de un campo | `outline-blue-600` | `color.border.focus` | `color.brand.600` |
+| Borde de un campo con error | `border-rose-500` | `color.border.error` | `color.red.600` |
+| Fondo de la etiqueta "Al día" | `bg-emerald-50` | `color.background.success.subtle` | `color.green.50` |
+| Texto secundario de una tarjeta | `text-neutral-600` | `color.text.neutral.subtle` | `color.neutral.600` |
+
+El borde de los campos cambia a propósito: el de hoy da un contraste de 1.48 contra el fondo, y un control necesita 3. El token da 4.74.
 
 ### Un token que también tiene variantes: `$root`
 
-`color.background.primary` es un token, pero `color.background.primary.hover` lo convierte en grupo. En DTCG algo no puede ser token y grupo a la vez. La salida es `$root`: el valor base va dentro del grupo con ese nombre.
+`color.background.brand` es un token, pero `color.background.brand.hover` lo convierte en grupo. En DTCG algo no puede ser token y grupo a la vez. La salida es `$root`: el valor base va dentro del grupo con ese nombre.
 
 ```json
-"primary": {
-  "$root": { "$value": "{primitive.color.brand.600}", "$description": "…" },
-  "hover": { "$value": "{primitive.color.brand.700}", "$description": "…" }
+"brand": {
+  "$root": { "$value": "{color.brand.600}", "$description": "…" },
+  "hover": { "$value": "{color.brand.700}", "$description": "…" }
 }
 ```
 
-Para apuntar al valor base, el alias incluye `$root`: `{semantic.color.background.primary.$root}`.
+Para apuntar al valor base, el alias incluye `$root`: `{semantic.color.background.brand.$root}`.
 
 Si una ruta no tiene variantes, no hace falta `$root`: el token va directo.
 
@@ -128,13 +134,27 @@ Si una ruta no tiene variantes, no hace falta `$root`: el token va directo.
 Es el nombre del componente seguido de la misma fórmula, dentro del grupo `component`:
 
 ```
-component.button.color.background.primary
-component.input.color.border.neutral.focus
+component.button.color.background.brand
+component.input.color.border.neutral.strong
 ```
 
 ### Los demás tipos de token
 
-La fórmula de color es la única definida. Para el espaciado, los radios o la tipografía semánticos vale la misma idea —primero el tipo, después a qué se aplica, después la variante—, pero sus palabras se fijan aquí cuando se cree el primero, no antes.
+La fórmula de cinco posiciones es solo para el color. Los demás tokens semánticos se nombran por **talla** o por **uso**:
+
+| Grupo | Nombre | Valores |
+|---|---|---|
+| `space` | Por talla | `none` · `2xs` · `xs` · `sm` · `md` · `lg` · `xl` · `2xl` · `3xl` · `4xl` |
+| `radius` | Por talla | `none` · `sm` · `md` · `lg` · `xl` · `full` |
+| `border-width` | Por uso | `default` · `strong` · `focus` |
+| `typography` | Estilo y propiedad | `display` · `heading` · `title` · `body` · `label` · `caption`, cada uno con `font-size`, `line-height` y `font-weight` |
+| `elevation` | Por talla | `sm` · `md` · `lg` |
+
+La talla dice **cuánto**, no dónde: `space.md` son 12px se usen donde se usen.
+
+**El interlineado de un estilo de texto es siempre un alias a la escala `line-height`, nunca una proporción.** Figma solo admite el interlineado en píxeles, y una proporción como `1.5` no se puede llevar allí tal cual.
+
+**Una elevación es una sombra compuesta**, de tipo `shadow`, montada con alias a las piezas de `shadow`: desplazamiento, difuminado y color. DTCG exige también un `spread`. No hay una pieza primitiva para eso, así que apunta a `shadow.offset.0`, que vale 0px.
 
 ---
 
@@ -146,17 +166,17 @@ Todos los tokens siguen la versión estable del formato DTCG.
 |---|---|
 | `$value` | Todo token lo tiene. En un primitivo, el valor; en un semántico o de componente, un alias |
 | `$description` | **Todo token lo tiene**, no solo el grupo. En español, porque lo lee el equipo y aparece en Storybook |
-| `$type` | Va en el **grupo**, no en cada token. Todos los tokens de un grupo son del mismo tipo |
+| `$type` | Va en el **grupo**, no en cada token. Todos los tokens de un grupo son del mismo tipo. **Excepción:** un estilo de texto junta tamaño, interlineado y peso, que son de tipos distintos; ahí el `$type` va en cada token |
 | Alias | Se escriben `{ruta.del.token}`: la ruta completa desde la raíz del archivo, entre llaves |
 | Nombres | Sin puntos, sin llaves y sin empezar por `$`. El punto ya separa las partes de la ruta |
 
-**Qué dice una buena `$description`:** en un primitivo, qué valor es y de dónde sale. En un semántico, **cuándo se usa**, no qué color es: "fondo de la acción principal de una pantalla", no "azul". El color lo dice el alias; la descripción tiene que decir lo que el alias no dice.
+**Qué dice una buena `$description`:** en un primitivo, qué valor es y de dónde sale. En un semántico, **cuándo se usa**, no qué color es: "relleno de la acción principal de una pantalla", no "azul". El color lo dice el alias; la descripción tiene que decir lo que el alias no dice.
 
 **La forma de los valores literales**, que solo aparecen en los primitivos:
 
 | `$type` | `$value` |
 |---|---|
-| `color` | `{ "colorSpace": "oklch", "components": [0.546, 0.245, 262.881] }` y, si hace falta, `"alpha"` |
+| `color` | `{ "colorSpace": "oklch", "components": [0.546, 0.245, 262.881] }` y, si hace falta, `"alpha"`. Un gris no tiene tono, así que su tercer componente es `"none"` |
 | `dimension` | `{ "value": 0.25, "unit": "rem" }`. Solo `px` o `rem` |
 | `fontFamily` | Una lista: `["Google Sans", "sans-serif"]` |
 | `fontWeight` | Un número: `600` |
@@ -170,18 +190,16 @@ Los tres niveles, en un archivo que pasa el validador:
 <!-- ejemplo-dtcg:inicio -->
 ```json
 {
-  "primitive": {
-    "color": {
-      "$type": "color",
-      "brand": {
-        "600": {
-          "$value": { "colorSpace": "oklch", "components": [0.546, 0.245, 262.881] },
-          "$description": "Azul de marca, escalón 600. Es el color principal de Farito."
-        },
-        "700": {
-          "$value": { "colorSpace": "oklch", "components": [0.488, 0.243, 262.881] },
-          "$description": "Azul de marca, escalón 700."
-        }
+  "color": {
+    "$type": "color",
+    "brand": {
+      "600": {
+        "$value": { "colorSpace": "oklch", "components": [0.546, 0.245, 262.881] },
+        "$description": "Azul de marca, escalón 600. Es el color principal de Farito."
+      },
+      "700": {
+        "$value": { "colorSpace": "oklch", "components": [0.488, 0.243, 262.881] },
+        "$description": "Azul de marca, escalón 700."
       }
     }
   },
@@ -189,14 +207,14 @@ Los tres niveles, en un archivo que pasa el validador:
     "color": {
       "$type": "color",
       "background": {
-        "primary": {
+        "brand": {
           "$root": {
-            "$value": "{primitive.color.brand.600}",
-            "$description": "Fondo de la acción principal de una pantalla."
+            "$value": "{color.brand.600}",
+            "$description": "Relleno de la acción principal de una pantalla."
           },
           "hover": {
-            "$value": "{primitive.color.brand.700}",
-            "$description": "Fondo de la acción principal al pasar el puntero por encima."
+            "$value": "{color.brand.700}",
+            "$description": "Relleno de la acción principal al pasar el puntero por encima."
           }
         }
       }
@@ -207,13 +225,13 @@ Los tres niveles, en un archivo que pasa el validador:
       "color": {
         "$type": "color",
         "background": {
-          "primary": {
+          "brand": {
             "$root": {
-              "$value": "{semantic.color.background.primary.$root}",
+              "$value": "{semantic.color.background.brand.$root}",
               "$description": "Fondo del botón principal."
             },
             "hover": {
-              "$value": "{semantic.color.background.primary.hover}",
+              "$value": "{semantic.color.background.brand.hover}",
               "$description": "Fondo del botón principal al pasar el puntero por encima."
             }
           }
@@ -231,7 +249,7 @@ Los tres niveles, en un archivo que pasa el validador:
 
 Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo trae:
 
-- [ ] Está en `tokens/tokens.json`, dentro del grupo de su nivel.
+- [ ] Está en `tokens/tokens.json`: un primitivo en la raíz, un semántico dentro de `semantic`, uno de componente dentro de `component`.
 - [ ] Si es semántico o de componente, su `$value` es un alias, y apunta **solo** al nivel de abajo.
 - [ ] Tiene su propio `$description`, que dice para qué sirve.
 - [ ] Su grupo tiene `$type`, y el alias apunta a un token de ese mismo tipo.
@@ -245,13 +263,12 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 
 ## El archivo hoy
 
-`tokens/tokens.json` todavía no sigue este manual. Mientras no se migre, **no lo uses como ejemplo**: usa el de arriba.
-
 | Regla | Cómo está el archivo |
 |---|---|
-| Tres niveles en grupos `primitive`, `semantic`, `component` | Solo existe el nivel primitivo, y sus tokens están en la raíz, sin el grupo `primitive` |
-| Cada token con su `$description` | Ninguno de los 125 lo tiene: solo lo tienen los grupos |
-| `$type` en el grupo | ✅ Se cumple |
+| Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los primitivos están en la raíz y la capa semántica en `semantic`. La capa de componentes todavía no existe |
+| Los semánticos solo son alias a primitivos | ✅ Los 97 tokens semánticos |
+| Cada token con su `$description` | ✅ Los 97 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
+| `$type` en el grupo | ✅ Se cumple, con la excepción documentada de la tipografía |
 | Valores literales en forma DTCG | ✅ Se cumple |
 
-Y un hueco que la capa semántica va a necesitar cubrir: **no hay grises ni blanco entre los primitivos.** Solo están las escalas de marca, azul, rojo, naranja y verde. Sin una escala neutra no se pueden construir los textos, los bordes ni los fondos neutros, que son la mayoría de los colores de la interfaz.
+Mientras los primitivos anteriores no tengan su descripción, para un primitivo nuevo **copiá un gris o el blanco**, no una de las escalas de antes.
