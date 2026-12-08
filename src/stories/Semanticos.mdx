@@ -12,11 +12,13 @@ import {
   BorderWidthSamples,
   ElevationSamples,
 } from './semanticos/Muestras'
+import { ComponentTokenSamples } from './componentes/Muestras'
 
 {/*
   This page reads the semantic layer of tokens/tokens.json and paints each
-  token the way it is meant to be used, with the primitive it points to. It
-  holds no values of its own.
+  token the way it is meant to be used, with the primitive it points to. Its
+  last section does the same for the component layer, with the semantic token
+  each one points to. It holds no values of its own.
 */}
 
 <Meta title="Fundamentos/Semánticos" />
@@ -37,4 +39,5 @@ Los nombres de color siguen la fórmula `[category].[element].[role].[modifier].
   <RadiusSamples />
   <BorderWidthSamples />
   <ElevationSamples />
+  <ComponentTokenSamples />
 </SamplesPage>
