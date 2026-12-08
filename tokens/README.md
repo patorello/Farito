@@ -12,7 +12,7 @@ Los tokens viven en un único archivo: [`tokens/tokens.json`](./tokens.json). Es
 |---|---|---|---|
 | **primitive** | Los valores en crudo. Dicen *qué valor es*, no para qué sirve | Un valor literal | `color.brand.600` |
 | **semantic** | El significado en el producto: qué es "de marca", qué es "error" | Un alias a un **primitive** | `semantic.color.background.brand` |
-| **component** | Una decisión de un componente concreto | Un alias a un **semantic** | `component.button.color.background.brand` |
+| **component** | Qué usa cada parte de un componente concreto | Un alias a un **semantic** | `component.button.background.brand` |
 
 ### Cada nivel solo apunta al de abajo
 
@@ -21,7 +21,7 @@ color.brand.600                              = oklch(0.546 0.245 262.881)
         ↑
 semantic.color.background.brand              = {color.brand.600}
         ↑
-component.button.color.background.brand      = {semantic.color.background.brand}
+component.button.background.brand            = {semantic.color.background.brand}
 ```
 
 Cuatro reglas:
@@ -51,9 +51,13 @@ Así el nivel se lee en la ruta: lo que empieza por `semantic.` es semántico, l
 
 ### Cuándo se crea un token de componente
 
-Solo cuando el componente necesita decidir algo que la capa semántica no decide. Si `Button` usa el color de marca tal cual, usa `semantic.color.background.brand` y no hace falta un token propio. Un token de componente que solo copia un semántico, sin aportar nada, es un nivel más que mantener.
+Cada componente de `src/components` tiene un token por cada parte que lleve color, espaciado, borde, radio, tipografía o sombra, y por cada variante, tamaño o estado que cambie algo de eso (hover, disabled…). **Aunque copie un semántico tal cual.** Que `button.background.brand` valga lo mismo que `color.background.brand` es lo normal, no un nivel de más.
 
-**El código de un componente nunca usa primitivos.** Usa sus tokens de componente si los tiene y, si no, los semánticos.
+**Por qué:** así todo lo que un componente decide está en un solo sitio, con su descripción. Si mañana el botón principal tiene que usar otro azul, se cambia el alias de `button.background.brand` y no se toca ni el código del botón ni el semántico, que usan otros componentes.
+
+**El código de un componente solo lee sus tokens de componente.** Nunca los semánticos directamente y nunca los primitivos.
+
+Un estado que no cambia nada no lleva token: si la etiqueta del campo se ve igual desactivada, no hay `input.label.text.neutral.disabled`.
 
 ---
 
@@ -129,14 +133,53 @@ Para apuntar al valor base, el alias incluye `$root`: `{semantic.color.backgroun
 
 Si una ruta no tiene variantes, no hace falta `$root`: el token va directo.
 
-### Un token de componente
+### Cómo se nombra un token de componente
 
-Es el nombre del componente seguido de la misma fórmula, dentro del grupo `component`:
+Va dentro del grupo `component`. Empieza por el componente, sigue por la parte si la hay, y termina con el mismo nombre que el semántico al que apunta, **sin la categoría `color`**:
 
 ```
-component.button.color.background.brand
-component.input.color.border.neutral.strong
+[component].[part].[element].[role].[modifier].[state]
 ```
+
+| Token de componente | Apunta a |
+|---|---|
+| `button.background.brand.hover` | `color.background.brand.hover` |
+| `button.icon.brand.inverted` | `color.icon.brand.inverted` |
+| `input.border.neutral.strong` | `color.border.neutral.strong` |
+| `input.hint.text.error` | `color.text.error` |
+
+Leído al revés: el final del nombre dice a qué semántico apunta. Si `input.hint.text.error` apuntara a otra cosa que `color.text.error`, el nombre mentiría.
+
+- **`component`**: el nombre del componente en minúscula: `button`, `input`, `card`, `badge`.
+- **`part`**, opcional: la pieza del componente cuando no es la principal. Sin parte, el token es de la pieza principal: el botón entero, la caja donde se escribe, la tarjeta, la etiqueta.
+
+| Componente | Partes |
+|---|---|
+| `button` | ninguna |
+| `input` | `placeholder` · `icon` · `label` · `required` · `hint` |
+| `card` | `header` · `icon` · `title` · `description` · `body` · `footer` |
+| `badge` | `dot` |
+
+Los tokens que no son de color terminan en la **propiedad** que deciden, y después el tamaño del componente si cambia con él:
+
+```
+[component].[part].[property].[size]
+```
+
+| Propiedad | Qué decide | Apunta a |
+|---|---|---|
+| `padding` · `padding-x` · `padding-y` | Espacio interior | `space.*` |
+| `gap` | Separación entre las piezas de dentro | `space.*` |
+| `margin-top` | Separación con la pieza de arriba | `space.*` |
+| `focus-offset` | Distancia entre el componente y su contorno de foco | `space.*` |
+| `radius` | Redondeo de las esquinas | `radius.*` |
+| `border-width.default` · `border-width.focus` | Grosor del borde y del contorno de foco | `border-width.*` |
+| `font-size` · `line-height` · `font-weight` | Texto | `typography.*.*` |
+| `shadow` | Sombra | `elevation.*` |
+
+`button.padding-x.sm → {semantic.space.md}`. El tamaño (`sm`, `md`, `lg`) es la prop `size` del componente, no una talla de la escala: el botón pequeño lleva el espacio `md`. Si una propiedad es igual en todos los tamaños, no lleva tamaño: `badge.font-size`.
+
+Hoy ningún componente tiene sombra, así que no hay ningún token `shadow`.
 
 ### Los demás tipos de token
 
@@ -166,7 +209,7 @@ Todos los tokens siguen la versión estable del formato DTCG.
 |---|---|
 | `$value` | Todo token lo tiene. En un primitivo, el valor; en un semántico o de componente, un alias |
 | `$description` | **Todo token lo tiene**, no solo el grupo. En español, porque lo lee el equipo y aparece en Storybook |
-| `$type` | Va en el **grupo**, no en cada token. Todos los tokens de un grupo son del mismo tipo. **Excepción:** un estilo de texto junta tamaño, interlineado y peso, que son de tipos distintos; ahí el `$type` va en cada token |
+| `$type` | Va en el **grupo**, no en cada token. Todos los tokens de un grupo son del mismo tipo. **Excepciones:** un estilo de texto junta tamaño, interlineado y peso, que son de tipos distintos; ahí el `$type` va en cada token. Y un componente junta colores, medidas y pesos: el `$type` va en el grupo más grande de dentro del componente que tenga un solo tipo (`button.background`, `button.padding-x`), y un token suelto (`button.radius`) lleva el suyo |
 | Alias | Se escriben `{ruta.del.token}`: la ruta completa desde la raíz del archivo, entre llaves |
 | Nombres | Sin puntos, sin llaves y sin empezar por `$`. El punto ya separa las partes de la ruta |
 
@@ -222,18 +265,16 @@ Los tres niveles, en un archivo que pasa el validador:
   },
   "component": {
     "button": {
-      "color": {
+      "background": {
         "$type": "color",
-        "background": {
-          "brand": {
-            "$root": {
-              "$value": "{semantic.color.background.brand.$root}",
-              "$description": "Fondo del botón principal."
-            },
-            "hover": {
-              "$value": "{semantic.color.background.brand.hover}",
-              "$description": "Fondo del botón principal al pasar el puntero por encima."
-            }
+        "brand": {
+          "$root": {
+            "$value": "{semantic.color.background.brand.$root}",
+            "$description": "Fondo del botón principal."
+          },
+          "hover": {
+            "$value": "{semantic.color.background.brand.hover}",
+            "$description": "Fondo del botón principal al pasar el puntero por encima."
           }
         }
       }
@@ -254,6 +295,7 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 - [ ] Tiene su propio `$description`, que dice para qué sirve.
 - [ ] Su grupo tiene `$type`, y el alias apunta a un token de ese mismo tipo.
 - [ ] Si es de color, su nombre sigue la fórmula con palabras de las listas.
+- [ ] Si es de componente, su nombre termina igual que el semántico al que apunta, o en una propiedad de la tabla.
 - [ ] Si es clínico, usa un rol `clinical-` y no comparte primitivo con ningún token de interfaz.
 - [ ] El archivo pasa el validador de DTCG.
 
@@ -265,9 +307,11 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 
 | Regla | Cómo está el archivo |
 |---|---|
-| Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los primitivos están en la raíz y la capa semántica en `semantic`. La capa de componentes todavía no existe |
+| Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los tres niveles |
 | Los semánticos solo son alias a primitivos | ✅ Los 97 tokens semánticos |
-| Cada token con su `$description` | ✅ Los 97 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
+| Los de componente solo son alias a semánticos | ✅ Los 127 tokens de componente: 35 de `button`, 38 de `input`, 25 de `card` y 29 de `badge` |
+| El código de un componente solo lee sus tokens de componente | ❌ Todavía no: los componentes siguen con las clases de Tailwind escritas a mano. La capa está lista para que empiecen a usarla |
+| Cada token con su `$description` | ✅ Los 127 de componente, los 97 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
 | `$type` en el grupo | ✅ Se cumple, con la excepción documentada de la tipografía |
 | Valores literales en forma DTCG | ✅ Se cumple |
 
