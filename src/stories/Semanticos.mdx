@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { tokens } from './primitivos/tokens'
+import { SamplesPage } from './primitivos/Muestras'
+import {
+  BackgroundColorSamples,
+  TextColorSamples,
+  IconColorSamples,
+  BorderColorSamples,
+  TypographySamples,
+  SpaceSamples,
+  RadiusSamples,
+  BorderWidthSamples,
+  ElevationSamples,
+} from './semanticos/Muestras'
+
+{/*
+  This page reads the semantic layer of tokens/tokens.json and paints each
+  token the way it is meant to be used, with the primitive it points to. It
+  holds no values of its own.
+*/}
+
+<Meta title="Fundamentos/Semánticos" />
+
+# Semánticos
+
+{tokens.semantic.$description}
+
+Los nombres de color siguen la fórmula `[category].[element].[role].[modifier].[state]`, explicada en `tokens/README.md`.
+
+<SamplesPage>
+  <BackgroundColorSamples />
+  <TextColorSamples />
+  <IconColorSamples />
+  <BorderColorSamples />
+  <TypographySamples />
+  <SpaceSamples />
+  <RadiusSamples />
+  <BorderWidthSamples />
+  <ElevationSamples />
+</SamplesPage>
