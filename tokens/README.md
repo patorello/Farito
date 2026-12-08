@@ -286,6 +286,24 @@ Los tres niveles, en un archivo que pasa el validador:
 
 ---
 
+## Lo que se genera a partir de este archivo
+
+`tokens/tokens.json` no lo lee el navegador. `npm run tokens` lo convierte en tres archivos:
+
+| Archivo | Qué es |
+|---|---|
+| `src/styles/tokens.css` | Una variable CSS por token (`--farito-…`), con los alias convertidos en referencias a otras variables |
+| `src/styles/theme.css` | Lo que le dice a Tailwind qué clases crear a partir de los semánticos y los de componente |
+| `docs/tokens.md` | La tabla token → clase de Tailwind |
+
+Los tres llevan un aviso arriba: **no se editan a mano.** Se cambia `tokens.json` y se vuelve a correr `npm run tokens`, en la misma PR.
+
+`npm run tokens -- --check` no escribe nada: comprueba que los tres archivos están al día con `tokens.json` y falla si no.
+
+Cada vez que corre, el generador se niega a seguir si una clase se llamaría igual que una de Tailwind, si tocaría una de sus escalas o si no generaría CSS.
+
+---
+
 ## Antes de añadir un token
 
 Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo trae:
@@ -298,6 +316,7 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 - [ ] Si es de componente, su nombre termina igual que el semántico al que apunta, o en una propiedad de la tabla.
 - [ ] Si es clínico, usa un rol `clinical-` y no comparte primitivo con ningún token de interfaz.
 - [ ] El archivo pasa el validador de DTCG.
+- [ ] Se corrió `npm run tokens` y los archivos generados van en la misma PR.
 
 **Qué controla el validador y qué no.** Un validador de DTCG (por ejemplo, Terrazzo) avisa si un alias apunta a un token que no existe o si un valor tiene la forma equivocada. Lo comprobamos: lo hace. Pero no conoce nuestros niveles: no sabe que un semántico no puede apuntar a otro semántico, ni que un nombre usa palabras fuera de la lista. Eso se revisa a mano en la PR. Y en dos casos es más permisivo que el estándar: acepta medidas en `em` y acepta que algo sea token y grupo a la vez. Que el validador lo acepte no quiere decir que esté bien.
 
@@ -310,7 +329,7 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 | Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los tres niveles |
 | Los semánticos solo son alias a primitivos | ✅ Los 97 tokens semánticos |
 | Los de componente solo son alias a semánticos | ✅ Los 127 tokens de componente: 35 de `button`, 38 de `input`, 25 de `card` y 29 de `badge` |
-| El código de un componente solo lee sus tokens de componente | ❌ Todavía no: los componentes siguen con las clases de Tailwind escritas a mano. La capa está lista para que empiecen a usarla |
+| El código de un componente solo lee sus tokens de componente | 🟨 En modo claro, sí: los cuatro usan las clases de sus tokens. Faltan el modo oscuro, los altos, el tamaño de los iconos y algún ajuste de 1 o 2px, que no tienen token. El detalle, en [`docs/componentes.md`](../docs/componentes.md) |
 | Cada token con su `$description` | ✅ Los 127 de componente, los 97 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
 | `$type` en el grupo | ✅ Se cumple, con la excepción documentada de la tipografía |
 | Valores literales en forma DTCG | ✅ Se cumple |

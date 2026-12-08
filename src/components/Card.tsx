@@ -49,31 +49,34 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-neutral-200 bg-white',
+        // Every value comes from the card's component tokens (classes listed in
+        // docs/tokens.md). The dark: classes still use Tailwind's palette: the
+        // tokens only have light-mode values for now.
+        'rounded-card-radius border-card-border-width-default border-card-border-neutral bg-card-background-neutral',
         'dark:border-neutral-800 dark:bg-neutral-900',
         className,
       )}
       {...rest}
     >
       {hasHeader && (
-        <div className="flex items-start justify-between gap-4 p-5 pb-0">
-          <div className="flex min-w-0 items-start gap-3">
+        <div className="flex items-start justify-between gap-card-header-gap px-card-padding pt-card-padding">
+          <div className="flex min-w-0 items-start gap-card-icon-gap">
             {Icon && (
               <Icon
                 size={20}
                 stroke={2}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
+                className="mt-0.5 shrink-0 text-card-icon-brand dark:text-blue-400"
               />
             )}
             <div className="min-w-0">
               {title && (
-                <Heading className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+                <Heading className="text-card-title-font-size leading-card-title-line-height font-card-title-font-weight text-card-title-text-neutral dark:text-neutral-100">
                   {title}
                 </Heading>
               )}
               {description && (
-                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                <p className="mt-card-description-margin-top text-card-description-font-size leading-card-description-line-height font-card-description-font-weight text-card-description-text-neutral-subtle dark:text-neutral-400">
                   {description}
                 </p>
               )}
@@ -86,8 +89,9 @@ export function Card({
       {children && (
         <div
           className={cn(
-            'p-5 text-sm text-neutral-700 dark:text-neutral-300',
-            hasHeader && 'pt-4',
+            'p-card-padding text-card-body-font-size leading-card-body-line-height font-card-body-font-weight',
+            'text-card-body-text-neutral dark:text-neutral-300',
+            hasHeader && 'pt-card-gap',
           )}
         >
           {children}
@@ -97,8 +101,9 @@ export function Card({
       {footer && (
         <div
           className={cn(
-            'border-t border-neutral-200 px-5 py-4 dark:border-neutral-800',
-            !children && !hasHeader && 'border-t-0',
+            'border-card-footer-border-neutral px-card-padding py-card-footer-padding-y dark:border-neutral-800',
+            // The rule only separates the footer from something above it.
+            (Boolean(children) || hasHeader) && 'border-t-card-footer-border-width-default',
           )}
         >
           {footer}

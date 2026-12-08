@@ -4,3 +4,11 @@
    directly (var(--color-mauve-500) and friends), and Tailwind cannot detect
    that usage by scanning the source. */
 @import "tailwindcss" theme(static);
+
+/* Both files are generated from tokens/tokens.json by npm run tokens; never
+   edit them by hand.
+   tokens.css: one CSS variable per token (--farito-…).
+   theme.css: turns the semantic and component tokens into Tailwind classes
+   (bg-background-brand, px-button-padding-x-md…). */
+@import "./styles/tokens.css";
+@import "./styles/theme.css";

@@ -13,6 +13,7 @@ import {
   type TokenEntry,
   type TokenValue,
 } from '../primitivos/tokens'
+import { ClassLabel } from '../semanticos/Muestras'
 
 /**
  * The component-token section of the Fundamentos/Semánticos page. Each token of
@@ -139,7 +140,7 @@ function Row({ entry }: { entry: TokenEntry }) {
         <Preview entry={entry} target={target} />
       </div>
       <div>
-        <div><NameLabel>{entry.name}</NameLabel></div>
+        <div><NameLabel>{entry.name}</NameLabel> <ClassLabel token={entry.name} /></div>
         <div style={{ fontSize: 13, color: '#525252', marginTop: 2, lineHeight: 1.4 }}>{entry.description}</div>
       </div>
       <div style={{ whiteSpace: 'nowrap' }}><ValueLabel>→ </ValueLabel><NameLabel>{target}</NameLabel></div>

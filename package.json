@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "storybook": "storybook dev -p 6006 --exact-port",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "tokens": "node scripts/build-tokens.mjs"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.54.0",

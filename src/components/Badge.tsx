@@ -16,35 +16,39 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
   dot?: boolean
 }
 
+// Every value comes from the badge's component tokens (tokens/tokens.json,
+// classes listed in docs/tokens.md). The dark: classes still use Tailwind's
+// palette: the tokens only have light-mode values for now.
 const TONES: Record<BadgeTone, string> = {
   neutral:
-    'bg-neutral-100 text-neutral-700 ring-neutral-200 ' +
-    'dark:bg-neutral-800 dark:text-neutral-300 dark:ring-neutral-700',
+    'bg-badge-background-neutral-strong text-badge-text-neutral border-badge-border-neutral ' +
+    'dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700',
   info:
-    'bg-sky-50 text-sky-800 ring-sky-200 ' +
-    'dark:bg-sky-950 dark:text-sky-300 dark:ring-sky-900',
+    'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info ' +
+    'dark:bg-sky-950 dark:text-sky-300 dark:border-sky-900',
   success:
-    'bg-emerald-50 text-emerald-800 ring-emerald-200 ' +
-    'dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-900',
+    'bg-badge-background-success-subtle text-badge-text-success border-badge-border-success ' +
+    'dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900',
   warning:
-    'bg-amber-50 text-amber-900 ring-amber-200 ' +
-    'dark:bg-amber-950 dark:text-amber-300 dark:ring-amber-900',
+    'bg-badge-background-warning-subtle text-badge-text-warning border-badge-border-warning ' +
+    'dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900',
   danger:
-    'bg-rose-50 text-rose-800 ring-rose-200 ' +
-    'dark:bg-rose-950 dark:text-rose-300 dark:ring-rose-900',
+    'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error ' +
+    'dark:bg-rose-950 dark:text-rose-300 dark:border-rose-900',
 }
 
 const DOT_COLORS: Record<BadgeTone, string> = {
-  neutral: 'bg-neutral-500',
-  info: 'bg-sky-500',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  danger: 'bg-rose-500',
+  neutral: 'bg-badge-dot-icon-neutral-subtle',
+  info: 'bg-badge-dot-icon-info',
+  success: 'bg-badge-dot-icon-success',
+  warning: 'bg-badge-dot-icon-warning',
+  danger: 'bg-badge-dot-icon-error',
 }
 
+// Heights have no token yet, so they keep Tailwind's scale.
 const SIZES: Record<BadgeSize, string> = {
-  sm: 'h-5 gap-1 px-2 text-[11px]',
-  md: 'h-6 gap-1.5 px-2.5 text-xs',
+  sm: 'h-5 gap-badge-gap-sm px-badge-padding-x-sm',
+  md: 'h-6 gap-badge-gap-md px-badge-padding-x-md',
 }
 
 const ICON_SIZES: Record<BadgeSize, number> = { sm: 12, md: 14 }
@@ -68,7 +72,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full font-medium ring-1 ring-inset',
+        'inline-flex items-center rounded-badge-radius border-badge-border-width-default',
+        'text-badge-font-size leading-badge-line-height font-badge-font-weight',
         'whitespace-nowrap',
         TONES[tone],
         SIZES[size],
