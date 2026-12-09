@@ -18,28 +18,34 @@ export interface InputProps
   size?: InputSize
 }
 
+// Every value comes from the input's component tokens (tokens/tokens.json,
+// classes listed in docs/tokens.md). The dark: classes still use Tailwind's
+// palette: the tokens only have light-mode values for now. Heights and icon
+// sizes have no token yet, so they keep Tailwind's scale.
 const SIZES: Record<InputSize, string> = {
-  sm: 'h-8 text-sm',
-  md: 'h-10 text-sm',
-  lg: 'h-12 text-base',
+  sm: 'h-8 text-input-font-size-sm leading-input-line-height-sm',
+  md: 'h-10 text-input-font-size-md leading-input-line-height-md',
+  lg: 'h-12 text-input-font-size-lg leading-input-line-height-lg',
 }
 
 const PADDING_WITHOUT_ICON: Record<InputSize, string> = {
-  sm: 'px-2.5',
-  md: 'px-3',
-  lg: 'px-4',
+  sm: 'px-input-padding-x-sm',
+  md: 'px-input-padding-x-md',
+  lg: 'px-input-padding-x-lg',
 }
 
+// With an icon, the text starts after the side padding, the icon and the gap
+// between them. The icon size is the one in ICON_SIZES.
 const PADDING_WITH_ICON: Record<InputSize, string> = {
-  sm: 'pl-8 pr-2.5',
-  md: 'pl-10 pr-3',
-  lg: 'pl-11 pr-4',
+  sm: 'px-input-padding-x-sm pl-[calc(var(--farito-component-input-padding-x-sm)+14px+var(--farito-component-input-icon-gap))]',
+  md: 'px-input-padding-x-md pl-[calc(var(--farito-component-input-padding-x-md)+16px+var(--farito-component-input-icon-gap))]',
+  lg: 'px-input-padding-x-lg pl-[calc(var(--farito-component-input-padding-x-lg)+18px+var(--farito-component-input-icon-gap))]',
 }
 
 const ICON_OFFSETS: Record<InputSize, string> = {
-  sm: 'left-2.5',
-  md: 'left-3',
-  lg: 'left-4',
+  sm: 'left-input-padding-x-sm',
+  md: 'left-input-padding-x-md',
+  lg: 'left-input-padding-x-lg',
 }
 
 const ICON_SIZES: Record<InputSize, number> = { sm: 14, md: 16, lg: 18 }
@@ -70,19 +76,19 @@ export function Input({
   const supportText = error ?? hint
 
   return (
-    <div className="flex w-full flex-col gap-1.5">
+    <div className="flex w-full flex-col gap-input-gap">
       {label && (
         <label
           htmlFor={fieldId}
           className={cn(
-            'text-sm font-medium text-neutral-900 dark:text-neutral-100',
-            disabled && 'opacity-50',
+            'text-input-label-font-size leading-input-label-line-height font-input-label-font-weight',
+            'text-input-label-text-neutral dark:text-neutral-100',
           )}
         >
           {label}
           {required && (
             <span
-              className="ml-0.5 text-rose-600 dark:text-rose-400"
+              className="ml-0.5 text-input-required-text-neutral-subtle dark:text-neutral-400"
               aria-hidden="true"
             >
               *
@@ -98,9 +104,11 @@ export function Input({
             stroke={2}
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute top-1/2 -translate-y-1/2 text-neutral-400',
+              'pointer-events-none absolute top-1/2 -translate-y-1/2',
               ICON_OFFSETS[size],
-              disabled && 'opacity-50',
+              disabled
+                ? 'text-input-icon-neutral-disabled dark:text-neutral-600'
+                : 'text-input-icon-neutral-subtle dark:text-neutral-400',
             )}
           />
         )}
@@ -111,17 +119,19 @@ export function Input({
           aria-invalid={hasError || undefined}
           aria-describedby={supportText ? descriptionId : undefined}
           className={cn(
-            'w-full rounded-lg border bg-white text-neutral-900 transition-colors',
-            'placeholder:text-neutral-400',
-            'focus-visible:outline-2 focus-visible:outline-offset-2',
-            'disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:opacity-60',
+            'w-full rounded-input-radius border-input-border-width-default',
+            'bg-input-background-neutral font-input-font-weight text-input-text-neutral transition-colors',
+            'placeholder:text-input-placeholder-text-neutral-subtle',
+            'focus-visible:outline-input-border-width-focus focus-visible:outline-offset-input-focus-offset',
+            'focus-visible:outline-input-border-focus',
+            'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             'dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500',
-            'dark:disabled:bg-neutral-950',
+            'dark:disabled:bg-neutral-950 dark:disabled:text-neutral-500',
             SIZES[size],
             Icon ? PADDING_WITH_ICON[size] : PADDING_WITHOUT_ICON[size],
             hasError
-              ? 'border-rose-500 focus-visible:outline-rose-600 dark:border-rose-500 dark:focus-visible:outline-rose-400'
-              : 'border-neutral-300 focus-visible:outline-blue-600 dark:border-neutral-700 dark:focus-visible:outline-blue-400',
+              ? 'border-input-border-error dark:border-rose-500 dark:focus-visible:outline-rose-400'
+              : 'border-input-border-neutral-strong dark:border-neutral-700 dark:focus-visible:outline-blue-400',
             className,
           )}
           {...rest}
@@ -132,10 +142,11 @@ export function Input({
         <p
           id={descriptionId}
           className={cn(
-            'flex items-start gap-1 text-xs',
+            'flex items-start gap-input-hint-gap',
+            'text-input-hint-font-size leading-input-hint-line-height font-input-hint-font-weight',
             hasError
-              ? 'text-rose-700 dark:text-rose-400'
-              : 'text-neutral-500 dark:text-neutral-400',
+              ? 'text-input-hint-text-error dark:text-rose-400'
+              : 'text-input-hint-text-neutral-subtle dark:text-neutral-400',
           )}
         >
           {hasError && (
@@ -143,7 +154,7 @@ export function Input({
               size={14}
               stroke={2}
               aria-hidden="true"
-              className="mt-px shrink-0"
+              className="mt-px shrink-0 text-input-hint-icon-error dark:text-current"
             />
           )}
           {supportText}

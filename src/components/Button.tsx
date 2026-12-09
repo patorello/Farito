@@ -20,44 +20,61 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   fullWidth?: boolean
 }
 
+// Every value comes from the button's component tokens (tokens/tokens.json,
+// classes listed in docs/tokens.md). The dark: classes still use Tailwind's
+// palette: the tokens only have light-mode values for now.
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium ' +
+  'inline-flex items-center justify-center gap-button-gap rounded-button-radius font-button-font-weight ' +
   'transition-colors select-none ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 ' +
-  'disabled:cursor-not-allowed disabled:opacity-50'
+  'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset ' +
+  'focus-visible:outline-button-border-focus ' +
+  'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled ' +
+  'dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  // blue-600 and not blue-500: white text on blue-500 only reaches 3.76:1,
-  // below the 4.5:1 WCAG AA asks for. blue-600 reaches 5.25:1.
-  // The same scale is used in dark mode so the text stays white, as asked.
   primary:
-    'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 ' +
-    'focus-visible:outline-blue-600 ' +
+    'bg-button-background-brand text-button-text-brand-inverted ' +
+    'hover:bg-button-background-brand-hover active:bg-button-background-brand-pressed ' +
+    'disabled:bg-button-background-neutral-disabled ' +
     'dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 dark:active:bg-blue-800 ' +
     'dark:focus-visible:outline-blue-400',
   secondary:
-    'border border-neutral-300 bg-white text-neutral-900 ' +
-    'hover:bg-neutral-50 active:bg-neutral-100 ' +
-    'focus-visible:outline-neutral-500 ' +
+    'border-button-border-width-default border-button-border-neutral-strong ' +
+    'bg-button-background-neutral text-button-text-neutral ' +
+    'hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed ' +
+    'disabled:bg-button-background-neutral-disabled ' +
     'dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 ' +
     'dark:hover:bg-neutral-800 dark:active:bg-neutral-700 ' +
     'dark:focus-visible:outline-neutral-400',
+  // ghost has no background at rest, so it has none when disabled either.
   ghost:
-    'text-neutral-700 hover:bg-neutral-100 active:bg-neutral-200 ' +
-    'focus-visible:outline-neutral-500 ' +
+    'text-button-text-neutral ' +
+    'hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed ' +
+    'disabled:bg-transparent dark:disabled:bg-transparent ' +
     'dark:text-neutral-300 dark:hover:bg-neutral-800 dark:active:bg-neutral-700 ' +
     'dark:focus-visible:outline-neutral-400',
   danger:
-    'bg-rose-700 text-white hover:bg-rose-800 active:bg-rose-900 ' +
-    'focus-visible:outline-rose-700 ' +
+    'bg-button-background-error text-button-text-error-inverted ' +
+    'hover:bg-button-background-error-hover active:bg-button-background-error-pressed ' +
+    'disabled:bg-button-background-neutral-disabled ' +
     'dark:bg-rose-600 dark:text-white dark:hover:bg-rose-500 dark:active:bg-rose-400 ' +
     'dark:focus-visible:outline-rose-400',
 }
 
+// The icon has its own tokens. In dark mode it follows the text colour.
+const ICON_COLORS: Record<ButtonVariant, string> = {
+  primary: 'text-button-icon-brand-inverted',
+  secondary: 'text-button-icon-neutral',
+  ghost: 'text-button-icon-neutral',
+  danger: 'text-button-icon-error-inverted',
+}
+const ICON_STATES = 'group-disabled:text-button-icon-neutral-disabled dark:text-current dark:group-disabled:text-current'
+
+// Heights have no token yet, so they keep Tailwind's scale.
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-5 text-base',
+  sm: 'h-8 px-button-padding-x-sm text-button-font-size-sm leading-button-line-height-sm',
+  md: 'h-10 px-button-padding-x-md text-button-font-size-md leading-button-line-height-md',
+  lg: 'h-12 px-button-padding-x-lg text-button-font-size-lg leading-button-line-height-lg',
 }
 
 const ICON_SIZES: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
@@ -83,16 +100,17 @@ export function Button({
 }: ButtonProps) {
   const isBlocked = disabled || loading
   const iconSize = ICON_SIZES[size]
+  const iconClass = cn(ICON_COLORS[variant], ICON_STATES)
 
   const iconElement = loading ? (
     <IconLoader2
       size={iconSize}
       stroke={2}
-      className="animate-spin"
+      className={cn('animate-spin', iconClass)}
       aria-hidden="true"
     />
   ) : Icon ? (
-    <Icon size={iconSize} stroke={2} aria-hidden="true" />
+    <Icon size={iconSize} stroke={2} aria-hidden="true" className={iconClass} />
   ) : null
 
   return (
@@ -101,6 +119,7 @@ export function Button({
       disabled={isBlocked}
       aria-busy={loading || undefined}
       className={cn(
+        'group',
         BASE,
         VARIANTS[variant],
         SIZES[size],

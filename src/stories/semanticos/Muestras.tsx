@@ -24,6 +24,7 @@ import {
   type TokenEntry,
   type TokenValue,
 } from '../primitivos/tokens'
+import { classOf } from './tailwindClasses'
 
 /**
  * The samples of the Fundamentos/Semánticos page. Each semantic token is shown
@@ -37,6 +38,13 @@ import {
 const semantic = tokens.semantic
 const color = semantic.color
 
+/** The Tailwind class of a token, as docs/tokens.md lists it. */
+export function ClassLabel({ token }: { token: string }) {
+  return (
+    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: '#1d4ed8' }}>{classOf(token)}</code>
+  )
+}
+
 /** The primitive an alias points to, ready to show: "→ color.neutral.900" */
 function Target({ value }: { value: TokenValue }) {
   return <ValueLabel>→ {isAlias(value) ? aliasPath(value) : 'valor propio'}</ValueLabel>
@@ -46,6 +54,7 @@ function TokenCaption({ entry, extra }: { entry: TokenEntry; extra?: string }) {
   return (
     <div style={{ marginTop: 6, lineHeight: 1.35 }}>
       <div><NameLabel>{entry.name}</NameLabel></div>
+      <div><ClassLabel token={entry.name} /></div>
       <div><Target value={entry.value} />{extra && <ValueLabel> · {extra}</ValueLabel>}</div>
     </div>
   )
@@ -191,14 +200,15 @@ export function TypographySamples() {
         const weight = tokenAt(`semantic.typography.${style}.font-weight`)
         const weightValue = resolvedWeight(weight.value)
         return (
-          <div key={style} style={{ display: 'grid', gridTemplateColumns: '200px 1fr', gap: 24, padding: '16px 0', borderTop: '1px solid #f0f0f0' }}>
+          <div key={style} style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: 24, padding: '16px 0', borderTop: '1px solid #f0f0f0' }}>
             <div>
               <NameLabel>typography.{style}</NameLabel>
+              <div><ClassLabel token={`typography.${style}.font-size`} /> <ValueLabel>· tamaño, interlineado y peso</ValueLabel></div>
               <div style={{ fontSize: 12, color: '#737373', marginTop: 4 }}>{typeof group === 'object' && group !== null && '$description' in group ? String(group.$description) : ''}</div>
               <div style={{ marginTop: 8, lineHeight: 1.5 }}>
                 <div><ValueLabel>font-size → {aliasPath(String(size.value))}</ValueLabel></div>
-                <div><ValueLabel>line-height → {aliasPath(String(lineHeight.value))}</ValueLabel></div>
-                <div><ValueLabel>font-weight → {aliasPath(String(weight.value))}</ValueLabel></div>
+                <div><ValueLabel>line-height → {aliasPath(String(lineHeight.value))} · </ValueLabel><ClassLabel token={`typography.${style}.line-height`} /></div>
+                <div><ValueLabel>font-weight → {aliasPath(String(weight.value))} · </ValueLabel><ClassLabel token={`typography.${style}.font-weight`} /></div>
               </div>
             </div>
             <div style={{
@@ -231,6 +241,7 @@ export function SpaceSamples() {
           <div style={{ width: 230 }}>
             <NameLabel>{entry.name}</NameLabel> <Target value={entry.value} />
           </div>
+          <div style={{ width: 120 }}><ClassLabel token={entry.name} /></div>
           <div style={{ width: 64 }}><ValueLabel>{resolvedDimensionToCss(entry.value)}</ValueLabel></div>
           <div style={{ height: 16, borderRadius: 2, background: bar, width: resolvedDimensionToCss(entry.value) }} />
         </div>
@@ -290,6 +301,7 @@ export function ElevationSamples() {
               }} />
               <div style={{ marginTop: 10, lineHeight: 1.35 }}>
                 <div><NameLabel>{entry.name}</NameLabel></div>
+                <div><ClassLabel token={entry.name} /></div>
                 <div><ValueLabel>offsetY → {aliasPath(offsetY)}</ValueLabel></div>
                 <div><ValueLabel>blur → {aliasPath(blur)}</ValueLabel></div>
                 <div><ValueLabel>color → {aliasPath(shadowColor)}</ValueLabel></div>

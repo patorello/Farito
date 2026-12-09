@@ -23,6 +23,15 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  // Node scripts, such as the one that builds the token files.
+  {
+    files: ['scripts/**/*.mjs'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: globals.node,
+    },
+  },
   // Storybook's own rules, so the stories are written correctly.
   storybook.configs['flat/recommended'],
 ])
