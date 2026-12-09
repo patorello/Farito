@@ -235,11 +235,25 @@ const SEMANTIC_GROUPS = {
 
 const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1)
 
+/**
+ * The token a token points to, as the team names it: "color.brand.600",
+ * "color.background.brand". An elevation points to several shadow pieces.
+ */
+function targetsOf(token) {
+  const aliases = isAlias(token.value)
+    ? [token.value]
+    : ['offsetX', 'offsetY', 'blur', 'spread', 'color'].map((piece) => token.value[piece]).filter(isAlias)
+  return [...new Set(aliases)].map((alias) => alias.slice(1, -1).replace(/^semantic\./, '').replace(/\.\$root$/, ''))
+}
+
 function table(rows) {
   return [
-    '| Token | Clase de Tailwind | Variable CSS |',
+    '| Token | Clase de Tailwind | Apunta a |',
     '|---|---|---|',
-    ...rows.map(({ token, className }) => `| \`${shortName(token)}\` | \`${className}\` | \`${variableOf(token.path)}\` |`),
+    ...rows.map(({ token, className }) => {
+      const targets = targetsOf(token).map((target) => `\`${target}\``).join(' · ')
+      return `| \`${shortName(token)}\` | \`${className}\` | ${targets} |`
+    }),
   ].join('\n')
 }
 
@@ -270,6 +284,10 @@ function buildDocs(mapped, primitiveCount) {
     '| De componente | La utilidad de lo que decide + el nombre entero del token | `button.background.brand` → `bg-button-background-brand` |',
     '',
     'En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.',
+    '',
+    '"Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.',
+    '',
+    `Además, cada token tiene su variable CSS en \`${OUTPUTS.variables}\`: \`${PREFIX}\` seguido de la ruta del token con guiones. \`semantic.color.background.brand\` es \`${PREFIX}semantic-color-background-brand\`.`,
     '',
     'La tabla da una clase por token, pero las variantes de Tailwind funcionan con todas: `hover:bg-button-background-brand-hover`, `placeholder:text-input-placeholder-text-neutral-subtle`, `border-t-card-footer-border-width-default`.',
     '',

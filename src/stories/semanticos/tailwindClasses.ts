@@ -6,10 +6,11 @@ import tokenTable from '../../../docs/tokens.md?raw'
  * the only place that decides how a token becomes a class: reading its table
  * keeps this page from carrying a second copy of the rule that could drift.
  *
- * A row looks like: | `color.background.brand` | `bg-background-brand` | `--farito-…` |
+ * A row looks like: | `color.background.brand` | `bg-background-brand` | `color.brand.600` |
+ * The last column can hold several tokens joined by " · " (an elevation).
  */
 const CLASSES = new Map(
-  [...tokenTable.matchAll(/^\| `([^`]+)` \| `([^`]+)` \| `--farito-[^`]+` \|$/gm)].map(([, token, className]) => [token, className]),
+  [...tokenTable.matchAll(/^\| `([^`]+)` \| `([^`]+)` \| `[^`]+`(?: · `[^`]+`)* \|$/gm)].map(([, token, className]) => [token, className]),
 )
 
 if (CLASSES.size === 0) throw new Error('docs/tokens.md has no token table: run npm run tokens')
