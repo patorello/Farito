@@ -6,10 +6,10 @@ Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
 | Componente | Storybook | Solo tokens |
 |---|---|---|
-| Badge | ✅ | 🟨 |
-| Button | ✅ | 🟨 |
-| Card | ✅ | 🟨 |
-| Input | ✅ | 🟨 |
+| Badge | ✅ | ✅ |
+| Button | ✅ | ✅ |
+| Card | ✅ | ✅ |
+| Input | ✅ | ✅ |
 
 ## Cómo leer la tabla
 
@@ -23,14 +23,8 @@ Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
 **Storybook**: el componente tiene sus historias.
 
-**Solo tokens**: todos los valores visuales del componente salen de sus tokens de componente (`tokens/tokens.json`, clases en `docs/tokens.md`), sin colores de la paleta de Tailwind ni medidas de sus escalas. Hoy ninguno llega al ✅ por tres cosas que todavía no tienen token:
+**Solo tokens**: todos los valores visuales del componente salen de sus tokens de componente (`tokens/tokens.json`, clases en `docs/tokens.md`), en modo claro y en modo oscuro. Se comprueba buscando en el código del componente: no puede haber colores de la paleta de Tailwind (`bg-blue-600`), medidas de sus escalas (`h-10`, `p-4`, `text-sm`) ni clases `dark:`. El modo oscuro no se escribe en el componente: lo traen los propios tokens ([ADR-002](./adr/002-modo-oscuro.md)).
 
-| Qué falta | Dónde |
-|---|---|
-| **El modo oscuro.** Los tokens solo tienen valores para modo claro, así que las clases `dark:` siguen con la paleta de Tailwind | Los cuatro |
-| **Los altos** (`h-5`, `h-6`, `h-8`, `h-10`, `h-12`) y **el tamaño de los iconos** | Badge, Button, Input |
-| **Ajustes de 1 o 2 píxeles**: el icono de la tarjeta (`mt-0.5`), el asterisco de obligatorio (`ml-0.5`), el icono del error (`mt-px`) y el punto de la etiqueta (`size-1.5`, `rounded-full`) | Badge, Card, Input |
-
-En modo claro, todo lo demás ya sale de los tokens.
+Las únicas clases de Tailwind que quedan son de colocación, que no son valores de diseño: `w-full`, `min-w-0`, `flex-1`, `top-1/2`.
 
 A medida que el design system crezca se irán añadiendo otras columnas (tests, accesibilidad revisada, documentación de uso), siempre en este mismo archivo.

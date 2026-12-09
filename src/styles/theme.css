@@ -104,6 +104,14 @@
   --spacing-space-2xl: var(--farito-semantic-space-2xl);
   --spacing-space-3xl: var(--farito-semantic-space-3xl);
   --spacing-space-4xl: var(--farito-semantic-space-4xl);
+  --spacing-size-2xs: var(--farito-semantic-size-2xs);
+  --spacing-size-xs: var(--farito-semantic-size-xs);
+  --spacing-size-sm: var(--farito-semantic-size-sm);
+  --spacing-size-md: var(--farito-semantic-size-md);
+  --spacing-size-lg: var(--farito-semantic-size-lg);
+  --spacing-size-xl: var(--farito-semantic-size-xl);
+  --spacing-size-2xl: var(--farito-semantic-size-2xl);
+  --spacing-size-3xl: var(--farito-semantic-size-3xl);
   --radius-radius-none: var(--farito-semantic-radius-none);
   --radius-radius-sm: var(--farito-semantic-radius-sm);
   --radius-radius-md: var(--farito-semantic-radius-md);
@@ -136,6 +144,9 @@
   --color-button-icon-neutral: var(--farito-component-button-icon-neutral);
   --color-button-icon-neutral-disabled: var(--farito-component-button-icon-neutral-disabled);
   --color-button-icon-error-inverted: var(--farito-component-button-icon-error-inverted);
+  --spacing-button-icon-size-sm: var(--farito-component-button-icon-size-sm);
+  --spacing-button-icon-size-md: var(--farito-component-button-icon-size-md);
+  --spacing-button-icon-size-lg: var(--farito-component-button-icon-size-lg);
   --color-button-border-neutral-strong: var(--farito-component-button-border-neutral-strong);
   --color-button-border-focus: var(--farito-component-button-border-focus);
   --text-button-font-size-sm: var(--farito-component-button-font-size-sm);
@@ -150,6 +161,9 @@
   --spacing-button-padding-x-lg: var(--farito-component-button-padding-x-lg);
   --spacing-button-gap: var(--farito-component-button-gap);
   --outline-offset-button-focus-offset: var(--farito-component-button-focus-offset);
+  --spacing-button-height-sm: var(--farito-component-button-height-sm);
+  --spacing-button-height-md: var(--farito-component-button-height-md);
+  --spacing-button-height-lg: var(--farito-component-button-height-lg);
   --radius-button-radius: var(--farito-component-button-radius);
   --border-width-button-border-width-default: var(--farito-component-button-border-width-default);
   --outline-width-button-border-width-focus: var(--farito-component-button-border-width-focus);
@@ -172,6 +186,9 @@
   --spacing-input-padding-x-lg: var(--farito-component-input-padding-x-lg);
   --spacing-input-gap: var(--farito-component-input-gap);
   --outline-offset-input-focus-offset: var(--farito-component-input-focus-offset);
+  --spacing-input-height-sm: var(--farito-component-input-height-sm);
+  --spacing-input-height-md: var(--farito-component-input-height-md);
+  --spacing-input-height-lg: var(--farito-component-input-height-lg);
   --radius-input-radius: var(--farito-component-input-radius);
   --border-width-input-border-width-default: var(--farito-component-input-border-width-default);
   --outline-width-input-border-width-focus: var(--farito-component-input-border-width-focus);
@@ -179,14 +196,19 @@
   --color-input-icon-neutral-subtle: var(--farito-component-input-icon-neutral-subtle);
   --color-input-icon-neutral-disabled: var(--farito-component-input-icon-neutral-disabled);
   --spacing-input-icon-gap: var(--farito-component-input-icon-gap);
+  --spacing-input-icon-size-sm: var(--farito-component-input-icon-size-sm);
+  --spacing-input-icon-size-md: var(--farito-component-input-icon-size-md);
+  --spacing-input-icon-size-lg: var(--farito-component-input-icon-size-lg);
   --color-input-label-text-neutral: var(--farito-component-input-label-text-neutral);
   --text-input-label-font-size: var(--farito-component-input-label-font-size);
   --leading-input-label-line-height: var(--farito-component-input-label-line-height);
   --font-weight-input-label-font-weight: var(--farito-component-input-label-font-weight);
   --color-input-required-text-neutral-subtle: var(--farito-component-input-required-text-neutral-subtle);
+  --spacing-input-required-margin-left: var(--farito-component-input-required-margin-left);
   --color-input-hint-text-neutral-subtle: var(--farito-component-input-hint-text-neutral-subtle);
   --color-input-hint-text-error: var(--farito-component-input-hint-text-error);
   --color-input-hint-icon-error: var(--farito-component-input-hint-icon-error);
+  --spacing-input-hint-icon-size: var(--farito-component-input-hint-icon-size);
   --text-input-hint-font-size: var(--farito-component-input-hint-font-size);
   --leading-input-hint-line-height: var(--farito-component-input-hint-line-height);
   --font-weight-input-hint-font-weight: var(--farito-component-input-hint-font-weight);
@@ -200,6 +222,8 @@
   --spacing-card-header-gap: var(--farito-component-card-header-gap);
   --color-card-icon-brand: var(--farito-component-card-icon-brand);
   --spacing-card-icon-gap: var(--farito-component-card-icon-gap);
+  --spacing-card-icon-size: var(--farito-component-card-icon-size);
+  --spacing-card-icon-margin-top: var(--farito-component-card-icon-margin-top);
   --color-card-title-text-neutral: var(--farito-component-card-title-text-neutral);
   --text-card-title-font-size: var(--farito-component-card-title-font-size);
   --leading-card-title-line-height: var(--farito-component-card-title-line-height);
@@ -238,6 +262,9 @@
   --spacing-badge-padding-x-md: var(--farito-component-badge-padding-x-md);
   --spacing-badge-gap-sm: var(--farito-component-badge-gap-sm);
   --spacing-badge-gap-md: var(--farito-component-badge-gap-md);
+  --spacing-badge-height-sm: var(--farito-component-badge-height-sm);
+  --spacing-badge-height-md: var(--farito-component-badge-height-md);
+  --spacing-badge-icon-size: var(--farito-component-badge-icon-size);
   --radius-badge-radius: var(--farito-component-badge-radius);
   --border-width-badge-border-width-default: var(--farito-component-badge-border-width-default);
   --color-badge-dot-icon-neutral-subtle: var(--farito-component-badge-dot-icon-neutral-subtle);
@@ -245,4 +272,6 @@
   --color-badge-dot-icon-success: var(--farito-component-badge-dot-icon-success);
   --color-badge-dot-icon-warning: var(--farito-component-badge-dot-icon-warning);
   --color-badge-dot-icon-error: var(--farito-component-badge-dot-icon-error);
+  --spacing-badge-dot-size: var(--farito-component-badge-dot-size);
+  --radius-badge-dot-radius: var(--farito-component-badge-dot-radius);
 }
