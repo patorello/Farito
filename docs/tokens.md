@@ -15,14 +15,17 @@ Es la utilidad de Tailwind seguida del nombre del token, con guiones en vez de p
 | `color.border.*` | `border-` + el nombre sin `color.`; el de foco, `outline-` | `color.border.neutral` → `border-border-neutral` |
 | `typography.*` | `text-` + el estilo: pone tamaño, interlineado y peso a la vez. Por separado, `leading-` y `font-` | `typography.heading` → `text-heading` |
 | `space.*` | Cualquier utilidad de espacio + el nombre: `p-`, `px-`, `m-`, `gap-`… | `space.md` → `p-space-md`, `gap-space-md` |
+| `size.*` | `size-` (ancho y alto), `h-` o `w-` + el nombre | `size.md` → `size-size-md`, `h-size-md` |
 | `radius.*` | `rounded-` + el nombre | `radius.md` → `rounded-radius-md` |
 | `border-width.*` | `border-width-` + la talla | `border-width.default` → `border-width-default` |
 | `elevation.*` | `shadow-` + el nombre | `elevation.md` → `shadow-elevation-md` |
 | De componente | La utilidad de lo que decide + el nombre entero del token | `button.background.brand` → `bg-button-background-brand` |
 
-En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.
+En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `margin-left` → `ml-`, `height` → `h-`, `size` → `size-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.
 
 "Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.
+
+**Modo oscuro.** Los colores semánticos tienen un segundo primitivo para el modo oscuro: la columna "En modo oscuro". La clase es la misma en los dos modos; lo que cambia es el valor de la variable, según la preferencia del sistema. Los tokens de componente no tienen valor oscuro propio: apuntan a un semántico y lo siguen (ADR-002).
 
 Además, cada token tiene su variable CSS en `src/styles/tokens.css`: `--farito-` seguido de la ruta del token con guiones. `semantic.color.background.brand` es `--farito-semantic-color-background-brand`.
 
@@ -34,65 +37,65 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 
 ### Color
 
-| Token | Clase de Tailwind | Apunta a |
-|---|---|---|
-| `color.background.neutral` | `bg-background-neutral` | `color.white` |
-| `color.background.neutral.subtle` | `bg-background-neutral-subtle` | `color.neutral.50` |
-| `color.background.neutral.strong` | `bg-background-neutral-strong` | `color.neutral.100` |
-| `color.background.neutral.inverted` | `bg-background-neutral-inverted` | `color.neutral.900` |
-| `color.background.neutral.hover` | `bg-background-neutral-hover` | `color.neutral.100` |
-| `color.background.neutral.pressed` | `bg-background-neutral-pressed` | `color.neutral.200` |
-| `color.background.neutral.disabled` | `bg-background-neutral-disabled` | `color.neutral.100` |
-| `color.background.brand` | `bg-background-brand` | `color.brand.600` |
-| `color.background.brand.subtle` | `bg-background-brand-subtle` | `color.brand.50` |
-| `color.background.brand.hover` | `bg-background-brand-hover` | `color.brand.700` |
-| `color.background.brand.pressed` | `bg-background-brand-pressed` | `color.brand.800` |
-| `color.background.info` | `bg-background-info` | `color.blue.600` |
-| `color.background.info.subtle` | `bg-background-info-subtle` | `color.blue.50` |
-| `color.background.success` | `bg-background-success` | `color.green.700` |
-| `color.background.success.subtle` | `bg-background-success-subtle` | `color.green.50` |
-| `color.background.warning` | `bg-background-warning` | `color.orange.700` |
-| `color.background.warning.subtle` | `bg-background-warning-subtle` | `color.orange.50` |
-| `color.background.error` | `bg-background-error` | `color.red.600` |
-| `color.background.error.subtle` | `bg-background-error-subtle` | `color.red.50` |
-| `color.background.error.hover` | `bg-background-error-hover` | `color.red.700` |
-| `color.background.error.pressed` | `bg-background-error-pressed` | `color.red.800` |
-| `color.text.neutral` | `text-text-neutral` | `color.neutral.900` |
-| `color.text.neutral.subtle` | `text-text-neutral-subtle` | `color.neutral.600` |
-| `color.text.neutral.inverted` | `text-text-neutral-inverted` | `color.white` |
-| `color.text.neutral.disabled` | `text-text-neutral-disabled` | `color.neutral.400` |
-| `color.text.brand` | `text-text-brand` | `color.brand.700` |
-| `color.text.brand.inverted` | `text-text-brand-inverted` | `color.white` |
-| `color.text.info` | `text-text-info` | `color.blue.700` |
-| `color.text.info.inverted` | `text-text-info-inverted` | `color.white` |
-| `color.text.success` | `text-text-success` | `color.green.700` |
-| `color.text.success.inverted` | `text-text-success-inverted` | `color.white` |
-| `color.text.warning` | `text-text-warning` | `color.orange.700` |
-| `color.text.warning.inverted` | `text-text-warning-inverted` | `color.white` |
-| `color.text.error` | `text-text-error` | `color.red.700` |
-| `color.text.error.inverted` | `text-text-error-inverted` | `color.white` |
-| `color.icon.neutral` | `text-icon-neutral` | `color.neutral.900` |
-| `color.icon.neutral.subtle` | `text-icon-neutral-subtle` | `color.neutral.600` |
-| `color.icon.neutral.inverted` | `text-icon-neutral-inverted` | `color.white` |
-| `color.icon.neutral.disabled` | `text-icon-neutral-disabled` | `color.neutral.400` |
-| `color.icon.brand` | `text-icon-brand` | `color.brand.700` |
-| `color.icon.brand.inverted` | `text-icon-brand-inverted` | `color.white` |
-| `color.icon.info` | `text-icon-info` | `color.blue.700` |
-| `color.icon.info.inverted` | `text-icon-info-inverted` | `color.white` |
-| `color.icon.success` | `text-icon-success` | `color.green.700` |
-| `color.icon.success.inverted` | `text-icon-success-inverted` | `color.white` |
-| `color.icon.warning` | `text-icon-warning` | `color.orange.700` |
-| `color.icon.warning.inverted` | `text-icon-warning-inverted` | `color.white` |
-| `color.icon.error` | `text-icon-error` | `color.red.700` |
-| `color.icon.error.inverted` | `text-icon-error-inverted` | `color.white` |
-| `color.border.neutral` | `border-border-neutral` | `color.neutral.200` |
-| `color.border.neutral.strong` | `border-border-neutral-strong` | `color.neutral.500` |
-| `color.border.brand` | `border-border-brand` | `color.brand.600` |
-| `color.border.info` | `border-border-info` | `color.blue.600` |
-| `color.border.success` | `border-border-success` | `color.green.600` |
-| `color.border.warning` | `border-border-warning` | `color.orange.600` |
-| `color.border.error` | `border-border-error` | `color.red.600` |
-| `color.border.focus` | `outline-border-focus` | `color.brand.600` |
+| Token | Clase de Tailwind | Apunta a | En modo oscuro |
+|---|---|---|---|
+| `color.background.neutral` | `bg-background-neutral` | `color.white` | `color.neutral.900` |
+| `color.background.neutral.subtle` | `bg-background-neutral-subtle` | `color.neutral.50` | `color.neutral.950` |
+| `color.background.neutral.strong` | `bg-background-neutral-strong` | `color.neutral.100` | `color.neutral.800` |
+| `color.background.neutral.inverted` | `bg-background-neutral-inverted` | `color.neutral.900` | `color.neutral.100` |
+| `color.background.neutral.hover` | `bg-background-neutral-hover` | `color.neutral.100` | `color.neutral.800` |
+| `color.background.neutral.pressed` | `bg-background-neutral-pressed` | `color.neutral.200` | `color.neutral.700` |
+| `color.background.neutral.disabled` | `bg-background-neutral-disabled` | `color.neutral.100` | `color.neutral.800` |
+| `color.background.brand` | `bg-background-brand` | `color.brand.600` | `color.brand.600` |
+| `color.background.brand.subtle` | `bg-background-brand-subtle` | `color.brand.50` | `color.brand.950` |
+| `color.background.brand.hover` | `bg-background-brand-hover` | `color.brand.700` | `color.brand.700` |
+| `color.background.brand.pressed` | `bg-background-brand-pressed` | `color.brand.800` | `color.brand.800` |
+| `color.background.info` | `bg-background-info` | `color.blue.600` | `color.blue.600` |
+| `color.background.info.subtle` | `bg-background-info-subtle` | `color.blue.50` | `color.blue.950` |
+| `color.background.success` | `bg-background-success` | `color.green.700` | `color.green.700` |
+| `color.background.success.subtle` | `bg-background-success-subtle` | `color.green.50` | `color.green.950` |
+| `color.background.warning` | `bg-background-warning` | `color.orange.700` | `color.orange.700` |
+| `color.background.warning.subtle` | `bg-background-warning-subtle` | `color.orange.50` | `color.orange.950` |
+| `color.background.error` | `bg-background-error` | `color.red.600` | `color.red.600` |
+| `color.background.error.subtle` | `bg-background-error-subtle` | `color.red.50` | `color.red.950` |
+| `color.background.error.hover` | `bg-background-error-hover` | `color.red.700` | `color.red.700` |
+| `color.background.error.pressed` | `bg-background-error-pressed` | `color.red.800` | `color.red.800` |
+| `color.text.neutral` | `text-text-neutral` | `color.neutral.900` | `color.neutral.100` |
+| `color.text.neutral.subtle` | `text-text-neutral-subtle` | `color.neutral.600` | `color.neutral.400` |
+| `color.text.neutral.inverted` | `text-text-neutral-inverted` | `color.white` | `color.neutral.900` |
+| `color.text.neutral.disabled` | `text-text-neutral-disabled` | `color.neutral.400` | `color.neutral.500` |
+| `color.text.brand` | `text-text-brand` | `color.brand.700` | `color.brand.400` |
+| `color.text.brand.inverted` | `text-text-brand-inverted` | `color.white` | `color.white` |
+| `color.text.info` | `text-text-info` | `color.blue.700` | `color.blue.400` |
+| `color.text.info.inverted` | `text-text-info-inverted` | `color.white` | `color.white` |
+| `color.text.success` | `text-text-success` | `color.green.700` | `color.green.400` |
+| `color.text.success.inverted` | `text-text-success-inverted` | `color.white` | `color.white` |
+| `color.text.warning` | `text-text-warning` | `color.orange.700` | `color.orange.400` |
+| `color.text.warning.inverted` | `text-text-warning-inverted` | `color.white` | `color.white` |
+| `color.text.error` | `text-text-error` | `color.red.700` | `color.red.400` |
+| `color.text.error.inverted` | `text-text-error-inverted` | `color.white` | `color.white` |
+| `color.icon.neutral` | `text-icon-neutral` | `color.neutral.900` | `color.neutral.100` |
+| `color.icon.neutral.subtle` | `text-icon-neutral-subtle` | `color.neutral.600` | `color.neutral.400` |
+| `color.icon.neutral.inverted` | `text-icon-neutral-inverted` | `color.white` | `color.neutral.900` |
+| `color.icon.neutral.disabled` | `text-icon-neutral-disabled` | `color.neutral.400` | `color.neutral.500` |
+| `color.icon.brand` | `text-icon-brand` | `color.brand.700` | `color.brand.400` |
+| `color.icon.brand.inverted` | `text-icon-brand-inverted` | `color.white` | `color.white` |
+| `color.icon.info` | `text-icon-info` | `color.blue.700` | `color.blue.400` |
+| `color.icon.info.inverted` | `text-icon-info-inverted` | `color.white` | `color.white` |
+| `color.icon.success` | `text-icon-success` | `color.green.700` | `color.green.400` |
+| `color.icon.success.inverted` | `text-icon-success-inverted` | `color.white` | `color.white` |
+| `color.icon.warning` | `text-icon-warning` | `color.orange.700` | `color.orange.400` |
+| `color.icon.warning.inverted` | `text-icon-warning-inverted` | `color.white` | `color.white` |
+| `color.icon.error` | `text-icon-error` | `color.red.700` | `color.red.400` |
+| `color.icon.error.inverted` | `text-icon-error-inverted` | `color.white` | `color.white` |
+| `color.border.neutral` | `border-border-neutral` | `color.neutral.200` | `color.neutral.800` |
+| `color.border.neutral.strong` | `border-border-neutral-strong` | `color.neutral.500` | `color.neutral.500` |
+| `color.border.brand` | `border-border-brand` | `color.brand.600` | `color.brand.500` |
+| `color.border.info` | `border-border-info` | `color.blue.600` | `color.blue.500` |
+| `color.border.success` | `border-border-success` | `color.green.600` | `color.green.500` |
+| `color.border.warning` | `border-border-warning` | `color.orange.600` | `color.orange.500` |
+| `color.border.error` | `border-border-error` | `color.red.600` | `color.red.500` |
+| `color.border.focus` | `outline-border-focus` | `color.brand.600` | `color.brand.400` |
 
 ### Tipografía
 
@@ -131,6 +134,19 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `space.2xl` | `p-space-2xl` | `spacing.800` |
 | `space.3xl` | `p-space-3xl` | `spacing.1200` |
 | `space.4xl` | `p-space-4xl` | `spacing.1600` |
+
+### Tamaños
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `size.2xs` | `size-size-2xs` | `spacing.150` |
+| `size.xs` | `size-size-xs` | `spacing.300` |
+| `size.sm` | `size-size-sm` | `spacing.400` |
+| `size.md` | `size-size-md` | `spacing.500` |
+| `size.lg` | `size-size-lg` | `spacing.600` |
+| `size.xl` | `size-size-xl` | `spacing.800` |
+| `size.2xl` | `size-size-2xl` | `spacing.1000` |
+| `size.3xl` | `size-size-3xl` | `spacing.1200` |
 
 ### Radios
 
@@ -183,6 +199,9 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `button.icon.neutral` | `text-button-icon-neutral` | `color.icon.neutral` |
 | `button.icon.neutral.disabled` | `text-button-icon-neutral-disabled` | `color.icon.neutral.disabled` |
 | `button.icon.error.inverted` | `text-button-icon-error-inverted` | `color.icon.error.inverted` |
+| `button.icon.size.sm` | `size-button-icon-size-sm` | `size.sm` |
+| `button.icon.size.md` | `size-button-icon-size-md` | `size.sm` |
+| `button.icon.size.lg` | `size-button-icon-size-lg` | `size.md` |
 | `button.border.neutral.strong` | `border-button-border-neutral-strong` | `color.border.neutral.strong` |
 | `button.border.focus` | `outline-button-border-focus` | `color.border.focus` |
 | `button.font-size.sm` | `text-button-font-size-sm` | `typography.label.font-size` |
@@ -197,6 +216,9 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `button.padding-x.lg` | `px-button-padding-x-lg` | `space.xl` |
 | `button.gap` | `gap-button-gap` | `space.sm` |
 | `button.focus-offset` | `outline-offset-button-focus-offset` | `space.2xs` |
+| `button.height.sm` | `h-button-height-sm` | `size.xl` |
+| `button.height.md` | `h-button-height-md` | `size.2xl` |
+| `button.height.lg` | `h-button-height-lg` | `size.3xl` |
 | `button.radius` | `rounded-button-radius` | `radius.full` |
 | `button.border-width.default` | `border-button-border-width-default` | `border-width.default` |
 | `button.border-width.focus` | `outline-button-border-width-focus` | `border-width.focus` |
@@ -224,6 +246,9 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `input.padding-x.lg` | `px-input-padding-x-lg` | `space.lg` |
 | `input.gap` | `gap-input-gap` | `space.sm` |
 | `input.focus-offset` | `outline-offset-input-focus-offset` | `space.2xs` |
+| `input.height.sm` | `h-input-height-sm` | `size.xl` |
+| `input.height.md` | `h-input-height-md` | `size.2xl` |
+| `input.height.lg` | `h-input-height-lg` | `size.3xl` |
 | `input.radius` | `rounded-input-radius` | `radius.md` |
 | `input.border-width.default` | `border-input-border-width-default` | `border-width.default` |
 | `input.border-width.focus` | `outline-input-border-width-focus` | `border-width.focus` |
@@ -231,14 +256,19 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `input.icon.neutral.subtle` | `text-input-icon-neutral-subtle` | `color.icon.neutral.subtle` |
 | `input.icon.neutral.disabled` | `text-input-icon-neutral-disabled` | `color.icon.neutral.disabled` |
 | `input.icon.gap` | `gap-input-icon-gap` | `space.sm` |
+| `input.icon.size.sm` | `size-input-icon-size-sm` | `size.sm` |
+| `input.icon.size.md` | `size-input-icon-size-md` | `size.sm` |
+| `input.icon.size.lg` | `size-input-icon-size-lg` | `size.md` |
 | `input.label.text.neutral` | `text-input-label-text-neutral` | `color.text.neutral` |
 | `input.label.font-size` | `text-input-label-font-size` | `typography.label.font-size` |
 | `input.label.line-height` | `leading-input-label-line-height` | `typography.label.line-height` |
 | `input.label.font-weight` | `font-input-label-font-weight` | `typography.label.font-weight` |
 | `input.required.text.neutral.subtle` | `text-input-required-text-neutral-subtle` | `color.text.neutral.subtle` |
+| `input.required.margin-left` | `ml-input-required-margin-left` | `space.2xs` |
 | `input.hint.text.neutral.subtle` | `text-input-hint-text-neutral-subtle` | `color.text.neutral.subtle` |
 | `input.hint.text.error` | `text-input-hint-text-error` | `color.text.error` |
 | `input.hint.icon.error` | `text-input-hint-icon-error` | `color.icon.error` |
+| `input.hint.icon.size` | `size-input-hint-icon-size` | `size.sm` |
 | `input.hint.font-size` | `text-input-hint-font-size` | `typography.caption.font-size` |
 | `input.hint.line-height` | `leading-input-hint-line-height` | `typography.caption.line-height` |
 | `input.hint.font-weight` | `font-input-hint-font-weight` | `typography.caption.font-weight` |
@@ -257,6 +287,8 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `card.header.gap` | `gap-card-header-gap` | `space.lg` |
 | `card.icon.brand` | `text-card-icon-brand` | `color.icon.brand` |
 | `card.icon.gap` | `gap-card-icon-gap` | `space.md` |
+| `card.icon.size` | `size-card-icon-size` | `size.md` |
+| `card.icon.margin-top` | `mt-card-icon-margin-top` | `space.2xs` |
 | `card.title.text.neutral` | `text-card-title-text-neutral` | `color.text.neutral` |
 | `card.title.font-size` | `text-card-title-font-size` | `typography.body.font-size` |
 | `card.title.line-height` | `leading-card-title-line-height` | `typography.body.line-height` |
@@ -300,6 +332,9 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `badge.padding-x.md` | `px-badge-padding-x-md` | `space.md` |
 | `badge.gap.sm` | `gap-badge-gap-sm` | `space.xs` |
 | `badge.gap.md` | `gap-badge-gap-md` | `space.sm` |
+| `badge.height.sm` | `h-badge-height-sm` | `size.md` |
+| `badge.height.md` | `h-badge-height-md` | `size.lg` |
+| `badge.icon.size` | `size-badge-icon-size` | `size.xs` |
 | `badge.radius` | `rounded-badge-radius` | `radius.full` |
 | `badge.border-width.default` | `border-badge-border-width-default` | `border-width.default` |
 | `badge.dot.icon.neutral.subtle` | `bg-badge-dot-icon-neutral-subtle` | `color.icon.neutral.subtle` |
@@ -307,6 +342,8 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `badge.dot.icon.success` | `bg-badge-dot-icon-success` | `color.icon.success` |
 | `badge.dot.icon.warning` | `bg-badge-dot-icon-warning` | `color.icon.warning` |
 | `badge.dot.icon.error` | `bg-badge-dot-icon-error` | `color.icon.error` |
+| `badge.dot.size` | `size-badge-dot-size` | `size.2xs` |
+| `badge.dot.radius` | `rounded-badge-dot-radius` | `radius.full` |
 
 ## Primitivos
 

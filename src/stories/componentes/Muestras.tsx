@@ -97,6 +97,10 @@ function Preview({ entry, target }: { entry: TokenEntry; target: string }) {
   if (target.startsWith('space.')) {
     return <div style={{ height: 12, borderRadius: 2, background: paint('background.brand'), width: resolvedDimensionToCss(value) }} />
   }
+  if (target.startsWith('size.')) {
+    const side = resolvedDimensionToCss(value)
+    return <div style={{ width: side, height: side, borderRadius: 2, background: paint('background.brand.subtle'), border: `1px solid ${paint('border.brand')}` }} />
+  }
   if (target.startsWith('radius.')) {
     return (
       <div style={{

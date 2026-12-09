@@ -2,7 +2,8 @@
 /**
  * Builds the files that come out of tokens/tokens.json:
  *
- *   src/styles/tokens.css  one CSS variable per token, every level
+ *   src/styles/tokens.css  one CSS variable per token, every level, plus the
+ *                          dark-mode values (ADR-002)
  *   src/styles/theme.css   a Tailwind @theme block that turns the semantic and
  *                          component tokens into utility classes
  *   docs/tokens.md         the table token -> Tailwind class
@@ -51,7 +52,8 @@ function collectTokens(node, trail = [], inheritedType) {
     if (typeof child !== 'object' || child === null) return []
     const here = key === '$root' ? trail : [...trail, key]
     if ('$value' in child) {
-      return [{ path: here, value: child.$value, type: child.$type ?? type, description: child.$description ?? '' }]
+      const dark = child.$extensions?.mode?.dark
+      return [{ path: here, value: child.$value, dark, type: child.$type ?? type, description: child.$description ?? '' }]
     }
     return collectTokens(child, here, type)
   })
@@ -115,6 +117,21 @@ function buildVariables(tokens) {
     lines.push('')
   }
   lines[lines.length - 1] = '}'
+
+  // Dark mode (ADR-002): only the semantic colours change. Component tokens
+  // point to them, so they follow without a dark value of their own.
+  const dark = tokens.filter((token) => token.dark !== undefined)
+  if (dark.length) {
+    lines.push(
+      '',
+      '/* Modo oscuro: sigue la preferencia del sistema, igual que las clases dark: de Tailwind. */',
+      '@media (prefers-color-scheme: dark) {',
+      '  :root {',
+      ...dark.map((token) => `    ${variableOf(token.path)}: ${toCss(token.dark, token.type)};`),
+      '  }',
+      '}',
+    )
+  }
   return lines.join('\n') + '\n'
 }
 
@@ -154,6 +171,7 @@ function classify(token) {
       if (property === 'font-weight') return { theme: [[`--font-weight-${style}`, own]], className: `font-${style}` }
     }
     if (group === 'space') return { theme: [[`--spacing-space-${key}`, own]], className: `p-space-${key}` }
+    if (group === 'size') return { theme: [[`--spacing-size-${key}`, own]], className: `size-size-${key}` }
     if (group === 'radius') return { theme: [[`--radius-radius-${key}`, own]], className: `rounded-radius-${key}` }
     // Tailwind's border utility reads --border-width-*; the extra "width" is what
     // makes the class read border-width-default.
@@ -187,6 +205,9 @@ const PROPERTIES = {
   'padding-y': { namespace: 'spacing', utility: 'py' },
   gap: { namespace: 'spacing', utility: 'gap' },
   'margin-top': { namespace: 'spacing', utility: 'mt' },
+  'margin-left': { namespace: 'spacing', utility: 'ml' },
+  height: { namespace: 'spacing', utility: 'h' },
+  size: { namespace: 'spacing', utility: 'size' },
   'focus-offset': { namespace: 'outline-offset', utility: 'outline-offset' },
   radius: { namespace: 'radius', utility: 'rounded' },
   'border-width': { namespace: 'border-width', utility: 'border' },
@@ -228,6 +249,7 @@ const SEMANTIC_GROUPS = {
   color: 'Color',
   typography: 'Tipografía',
   space: 'Espaciado',
+  size: 'Tamaños',
   radius: 'Radios',
   'border-width': 'Grosores de borde',
   elevation: 'Elevación',
@@ -246,13 +268,17 @@ function targetsOf(token) {
   return [...new Set(aliases)].map((alias) => alias.slice(1, -1).replace(/^semantic\./, '').replace(/\.\$root$/, ''))
 }
 
+const code = (targets) => targets.map((target) => `\`${target}\``).join(' · ')
+
 function table(rows) {
+  const withDark = rows.some(({ token }) => token.dark !== undefined)
   return [
-    '| Token | Clase de Tailwind | Apunta a |',
-    '|---|---|---|',
+    withDark ? '| Token | Clase de Tailwind | Apunta a | En modo oscuro |' : '| Token | Clase de Tailwind | Apunta a |',
+    withDark ? '|---|---|---|---|' : '|---|---|---|',
     ...rows.map(({ token, className }) => {
-      const targets = targetsOf(token).map((target) => `\`${target}\``).join(' · ')
-      return `| \`${shortName(token)}\` | \`${className}\` | ${targets} |`
+      const cells = [`\`${shortName(token)}\``, `\`${className}\``, code(targetsOf(token))]
+      if (withDark) cells.push(token.dark === undefined ? '—' : code(targetsOf({ value: token.dark })))
+      return `| ${cells.join(' | ')} |`
     }),
   ].join('\n')
 }
@@ -278,14 +304,17 @@ function buildDocs(mapped, primitiveCount) {
     '| `color.border.*` | `border-` + el nombre sin `color.`; el de foco, `outline-` | `color.border.neutral` → `border-border-neutral` |',
     '| `typography.*` | `text-` + el estilo: pone tamaño, interlineado y peso a la vez. Por separado, `leading-` y `font-` | `typography.heading` → `text-heading` |',
     '| `space.*` | Cualquier utilidad de espacio + el nombre: `p-`, `px-`, `m-`, `gap-`… | `space.md` → `p-space-md`, `gap-space-md` |',
+    '| `size.*` | `size-` (ancho y alto), `h-` o `w-` + el nombre | `size.md` → `size-size-md`, `h-size-md` |',
     '| `radius.*` | `rounded-` + el nombre | `radius.md` → `rounded-radius-md` |',
     '| `border-width.*` | `border-width-` + la talla | `border-width.default` → `border-width-default` |',
     '| `elevation.*` | `shadow-` + el nombre | `elevation.md` → `shadow-elevation-md` |',
     '| De componente | La utilidad de lo que decide + el nombre entero del token | `button.background.brand` → `bg-button-background-brand` |',
     '',
-    'En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.',
+    'En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `margin-left` → `ml-`, `height` → `h-`, `size` → `size-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.',
     '',
     '"Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.',
+    '',
+    '**Modo oscuro.** Los colores semánticos tienen un segundo primitivo para el modo oscuro: la columna "En modo oscuro". La clase es la misma en los dos modos; lo que cambia es el valor de la variable, según la preferencia del sistema. Los tokens de componente no tienen valor oscuro propio: apuntan a un semántico y lo siguen (ADR-002).',
     '',
     `Además, cada token tiene su variable CSS en \`${OUTPUTS.variables}\`: \`${PREFIX}\` seguido de la ruta del token con guiones. \`semantic.color.background.brand\` es \`${PREFIX}semantic-color-background-brand\`.`,
     '',

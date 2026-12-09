@@ -51,7 +51,7 @@ Así el nivel se lee en la ruta: lo que empieza por `semantic.` es semántico, l
 
 ### Cuándo se crea un token de componente
 
-Cada componente de `src/components` tiene un token por cada parte que lleve color, espaciado, borde, radio, tipografía o sombra, y por cada variante, tamaño o estado que cambie algo de eso (hover, disabled…). **Aunque copie un semántico tal cual.** Que `button.background.brand` valga lo mismo que `color.background.brand` es lo normal, no un nivel de más.
+Cada componente de `src/components` tiene un token por cada parte que lleve color, espaciado, borde, radio, tipografía, medida o sombra, y por cada variante, tamaño o estado que cambie algo de eso (hover, disabled…). **Aunque copie un semántico tal cual.** Que `button.background.brand` valga lo mismo que `color.background.brand` es lo normal, no un nivel de más.
 
 **Por qué:** así todo lo que un componente decide está en un solo sitio, con su descripción. Si mañana el botón principal tiene que usar otro azul, se cambia el alias de `button.background.brand` y no se toca ni el código del botón ni el semántico, que usan otros componentes.
 
@@ -101,11 +101,11 @@ El principio 2 del [ADR-001](../docs/adr/001-alcance.md) lo exige: el color clí
 
 Un token clínico y uno de interfaz nunca pueden apuntar al mismo primitivo.
 
-### Colores que hoy los componentes escriben a mano
+### Los colores que antes iban a mano
 
-Los componentes todavía no usan tokens. Este es el token semántico que corresponde a algunos de los colores que hoy escriben a mano:
+Antes de tener tokens, los componentes escribían los colores con la paleta de Tailwind. La tabla queda como referencia de qué token semántico reemplazó a algunos de ellos:
 
-| Dónde está hoy | Clase actual | Token semántico | Apunta a |
+| Dónde | Clase de antes | Token semántico | Apunta a |
 |---|---|---|---|
 | Fondo del botón principal | `bg-blue-600` | `color.background.brand` | `color.brand.600` |
 | …al pasar el ratón | `hover:bg-blue-700` | `color.background.brand.hover` | `color.brand.700` |
@@ -116,7 +116,7 @@ Los componentes todavía no usan tokens. Este es el token semántico que corresp
 | Fondo de la etiqueta "Al día" | `bg-emerald-50` | `color.background.success.subtle` | `color.green.50` |
 | Texto secundario de una tarjeta | `text-neutral-600` | `color.text.neutral.subtle` | `color.neutral.600` |
 
-El borde de los campos cambia a propósito: el de hoy da un contraste de 1.48 contra el fondo, y un control necesita 3. El token da 4.74.
+El borde de los campos cambió a propósito: el de antes daba un contraste de 1.48 contra el fondo, y un control necesita 3. El token da 4.74.
 
 ### Un token que también tiene variantes: `$root`
 
@@ -155,10 +155,10 @@ Leído al revés: el final del nombre dice a qué semántico apunta. Si `input.h
 
 | Componente | Partes |
 |---|---|
-| `button` | ninguna |
+| `button` | `icon`, solo para su tamaño (`button.icon.size.sm`) |
 | `input` | `placeholder` · `icon` · `label` · `required` · `hint` |
 | `card` | `header` · `icon` · `title` · `description` · `body` · `footer` |
-| `badge` | `dot` |
+| `badge` | `dot` · `icon` |
 
 Los tokens que no son de color terminan en la **propiedad** que deciden, y después el tamaño del componente si cambia con él:
 
@@ -170,8 +170,10 @@ Los tokens que no son de color terminan en la **propiedad** que deciden, y despu
 |---|---|---|
 | `padding` · `padding-x` · `padding-y` | Espacio interior | `space.*` |
 | `gap` | Separación entre las piezas de dentro | `space.*` |
-| `margin-top` | Separación con la pieza de arriba | `space.*` |
+| `margin-top` · `margin-left` | Separación con la pieza de arriba o de la izquierda | `space.*` |
 | `focus-offset` | Distancia entre el componente y su contorno de foco | `space.*` |
+| `height` | Alto del componente | `size.*` |
+| `size` | Ancho y alto a la vez, para lo cuadrado: un icono, un punto | `size.*` |
 | `radius` | Redondeo de las esquinas | `radius.*` |
 | `border-width.default` · `border-width.focus` | Grosor del borde y del contorno de foco | `border-width.*` |
 | `font-size` · `line-height` · `font-weight` | Texto | `typography.*.*` |
@@ -188,6 +190,7 @@ La fórmula de cinco posiciones es solo para el color. Los demás tokens semánt
 | Grupo | Nombre | Valores |
 |---|---|---|
 | `space` | Por talla | `none` · `2xs` · `xs` · `sm` · `md` · `lg` · `xl` · `2xl` · `3xl` · `4xl` |
+| `size` | Por talla | `2xs` · `xs` · `sm` · `md` · `lg` · `xl` · `2xl` · `3xl` |
 | `radius` | Por talla | `none` · `sm` · `md` · `lg` · `xl` · `full` |
 | `border-width` | Por uso | `default` · `strong` · `focus` |
 | `typography` | Estilo y propiedad | `display` · `heading` · `title` · `body` · `label` · `caption`, cada uno con `font-size`, `line-height` y `font-weight` |
@@ -195,9 +198,34 @@ La fórmula de cinco posiciones es solo para el color. Los demás tokens semánt
 
 La talla dice **cuánto**, no dónde: `space.md` son 12px se usen donde se usen.
 
+**`space` es la distancia entre cosas; `size` es lo que mide una cosa:** el alto de un botón, el lado de un icono. Salen de la misma escala primitiva, pero son grupos distintos porque responden a preguntas distintas. Un botón más alto no tiene por qué separarse más de sus vecinos.
+
 **El interlineado de un estilo de texto es siempre un alias a la escala `line-height`, nunca una proporción.** Figma solo admite el interlineado en píxeles, y una proporción como `1.5` no se puede llevar allí tal cual.
 
 **Una elevación es una sombra compuesta**, de tipo `shadow`, montada con alias a las piezas de `shadow`: desplazamiento, difuminado y color. DTCG exige también un `spread`. No hay una pieza primitiva para eso, así que apunta a `shadow.offset.0`, que vale 0px.
+
+---
+
+## El modo oscuro
+
+Cada color semántico guarda dos valores: el de modo claro, en `$value`, y el de modo oscuro, en `$extensions.mode.dark`. Los dos son un alias a un primitivo. La decisión y sus alternativas están en el [ADR-002](../docs/adr/002-modo-oscuro.md).
+
+```json
+"inverted": {
+  "$value": "{color.white}",
+  "$description": "Texto sobre el relleno background.brand.",
+  "$extensions": { "mode": { "dark": "{color.white}" } }
+}
+```
+
+Cuatro reglas:
+
+- **Solo lo llevan los colores semánticos.** Los primitivos son la paleta y no cambian de un modo a otro. Los tokens de componente tampoco lo llevan: apuntan a un semántico, y el semántico ya cambia.
+- **Todo color semántico lo lleva.** Si uno no lo tuviera, en oscuro se quedaría con el color claro.
+- **El valor oscuro apunta a un primitivo**, igual que `$value`.
+- **Se mide el contraste en los dos modos.** Un par que pasa en claro puede no pasar en oscuro.
+
+En el navegador, el modo lo decide el sistema operativo de cada persona. `npm run tokens` escribe en `src/styles/tokens.css` un bloque que, cuando el sistema está en oscuro, cambia cada variable semántica a su valor oscuro. Los componentes no escriben ninguna clase `dark:`.
 
 ---
 
@@ -313,6 +341,7 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 - [ ] Tiene su propio `$description`, que dice para qué sirve.
 - [ ] Su grupo tiene `$type`, y el alias apunta a un token de ese mismo tipo.
 - [ ] Si es de color, su nombre sigue la fórmula con palabras de las listas.
+- [ ] Si es un color semántico, tiene su valor oscuro en `$extensions.mode.dark`, y el contraste se midió en los dos modos.
 - [ ] Si es de componente, su nombre termina igual que el semántico al que apunta, o en una propiedad de la tabla.
 - [ ] Si es clínico, usa un rol `clinical-` y no comparte primitivo con ningún token de interfaz.
 - [ ] El archivo pasa el validador de DTCG.
@@ -327,10 +356,11 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 | Regla | Cómo está el archivo |
 |---|---|
 | Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los tres niveles |
-| Los semánticos solo son alias a primitivos | ✅ Los 97 tokens semánticos |
-| Los de componente solo son alias a semánticos | ✅ Los 127 tokens de componente: 35 de `button`, 38 de `input`, 25 de `card` y 29 de `badge` |
-| El código de un componente solo lee sus tokens de componente | 🟨 En modo claro, sí: los cuatro usan las clases de sus tokens. Faltan el modo oscuro, los altos, el tamaño de los iconos y algún ajuste de 1 o 2px, que no tienen token. El detalle, en [`docs/componentes.md`](../docs/componentes.md) |
-| Cada token con su `$description` | ✅ Los 127 de componente, los 97 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
+| Los semánticos solo son alias a primitivos | ✅ Los 105 tokens semánticos |
+| Los de componente solo son alias a semánticos | ✅ Los 148 tokens de componente: 41 de `button`, 46 de `input`, 27 de `card` y 34 de `badge` |
+| El código de un componente solo lee sus tokens de componente | ✅ Los cuatro, en los dos modos: solo clases de sus tokens, sin paleta ni escalas de Tailwind y sin `dark:`. El detalle, en [`docs/componentes.md`](../docs/componentes.md) |
+| Cada color semántico con su valor oscuro | ✅ Los 57 |
+| Cada token con su `$description` | ✅ Los 148 de componente, los 105 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
 | `$type` en el grupo | ✅ Se cumple, con la excepción documentada de la tipografía |
 | Valores literales en forma DTCG | ✅ Se cumple |
 

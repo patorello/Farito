@@ -50,12 +50,23 @@ function Target({ value }: { value: TokenValue }) {
   return <ValueLabel>→ {isAlias(value) ? aliasPath(value) : 'valor propio'}</ValueLabel>
 }
 
+/** The dark-mode value of a colour: a small swatch and the primitive it points to. */
+function DarkTarget({ value }: { value: TokenValue }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+      <span style={{ width: 10, height: 10, borderRadius: 2, background: resolvedColorToCss(value), border: '1px solid rgba(0,0,0,.15)' }} />
+      <ValueLabel>oscuro → {isAlias(value) ? aliasPath(value) : 'valor propio'}</ValueLabel>
+    </div>
+  )
+}
+
 function TokenCaption({ entry, extra }: { entry: TokenEntry; extra?: string }) {
   return (
     <div style={{ marginTop: 6, lineHeight: 1.35 }}>
       <div><NameLabel>{entry.name}</NameLabel></div>
       <div><ClassLabel token={entry.name} /></div>
       <div><Target value={entry.value} />{extra && <ValueLabel> · {extra}</ValueLabel>}</div>
+      {entry.dark !== undefined && <DarkTarget value={entry.dark} />}
     </div>
   )
 }
@@ -246,6 +257,26 @@ export function SpaceSamples() {
           <div style={{ height: 16, borderRadius: 2, background: bar, width: resolvedDimensionToCss(entry.value) }} />
         </div>
       ))}
+    </Section>
+  )
+}
+
+export function SizeSamples() {
+  return (
+    <Section title="Tamaños" note={semantic.size.$description}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '20px 24px' }}>
+        {tokensIn(semantic.size, 'size').map((entry) => (
+          <div key={entry.name} style={{ minWidth: 110 }}>
+            <div style={{ height: 52, display: 'flex', alignItems: 'flex-end' }}>
+              <div style={{
+                width: resolvedDimensionToCss(entry.value), height: resolvedDimensionToCss(entry.value),
+                borderRadius: 2, background: paint('background.brand.subtle'), border: `1px solid ${paint('border.brand')}`,
+              }} />
+            </div>
+            <TokenCaption entry={entry} extra={resolvedDimensionToCss(entry.value)} />
+          </div>
+        ))}
+      </div>
     </Section>
   )
 }

@@ -17,24 +17,14 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
 }
 
 // Every value comes from the badge's component tokens (tokens/tokens.json,
-// classes listed in docs/tokens.md). The dark: classes still use Tailwind's
-// palette: the tokens only have light-mode values for now.
+// classes listed in docs/tokens.md). Dark mode needs no classes of its own:
+// the tokens change value with the system setting (ADR-002).
 const TONES: Record<BadgeTone, string> = {
-  neutral:
-    'bg-badge-background-neutral-strong text-badge-text-neutral border-badge-border-neutral ' +
-    'dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700',
-  info:
-    'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info ' +
-    'dark:bg-sky-950 dark:text-sky-300 dark:border-sky-900',
-  success:
-    'bg-badge-background-success-subtle text-badge-text-success border-badge-border-success ' +
-    'dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900',
-  warning:
-    'bg-badge-background-warning-subtle text-badge-text-warning border-badge-border-warning ' +
-    'dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900',
-  danger:
-    'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error ' +
-    'dark:bg-rose-950 dark:text-rose-300 dark:border-rose-900',
+  neutral: 'bg-badge-background-neutral-strong text-badge-text-neutral border-badge-border-neutral',
+  info: 'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info',
+  success: 'bg-badge-background-success-subtle text-badge-text-success border-badge-border-success',
+  warning: 'bg-badge-background-warning-subtle text-badge-text-warning border-badge-border-warning',
+  danger: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
 }
 
 const DOT_COLORS: Record<BadgeTone, string> = {
@@ -45,13 +35,10 @@ const DOT_COLORS: Record<BadgeTone, string> = {
   danger: 'bg-badge-dot-icon-error',
 }
 
-// Heights have no token yet, so they keep Tailwind's scale.
 const SIZES: Record<BadgeSize, string> = {
-  sm: 'h-5 gap-badge-gap-sm px-badge-padding-x-sm',
-  md: 'h-6 gap-badge-gap-md px-badge-padding-x-md',
+  sm: 'h-badge-height-sm gap-badge-gap-sm px-badge-padding-x-sm',
+  md: 'h-badge-height-md gap-badge-gap-md px-badge-padding-x-md',
 }
-
-const ICON_SIZES: Record<BadgeSize, number> = { sm: 12, md: 14 }
 
 /**
  * Small label that marks a state.
@@ -84,15 +71,14 @@ export function Badge({
       {dot && (
         <span
           aria-hidden="true"
-          className={cn('size-1.5 shrink-0 rounded-full', DOT_COLORS[tone])}
+          className={cn('size-badge-dot-size shrink-0 rounded-badge-dot-radius', DOT_COLORS[tone])}
         />
       )}
       {!dot && Icon && (
         <Icon
-          size={ICON_SIZES[size]}
           stroke={2}
           aria-hidden="true"
-          className="shrink-0"
+          className="size-badge-icon-size shrink-0"
         />
       )}
       {children}

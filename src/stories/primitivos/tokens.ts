@@ -42,6 +42,8 @@ export type TokenValue = ColorValue | DimensionValue | ShadowValue | number | st
 interface Token {
   $value: TokenValue
   $description?: string
+  /** The dark-mode value of a semantic colour (ADR-002). */
+  $extensions?: { mode?: { dark?: TokenValue } }
 }
 
 function isToken(node: unknown): node is Token {
@@ -165,6 +167,8 @@ export interface TokenEntry {
   name: string
   value: TokenValue
   description: string
+  /** Its dark-mode value, if it has one. */
+  dark?: TokenValue
 }
 
 /**
@@ -177,7 +181,7 @@ export function tokensIn(group: object, prefix: string): TokenEntry[] {
   return Object.entries(group).flatMap(([key, node]): TokenEntry[] => {
     if (key.startsWith('$') && key !== '$root') return []
     const name = key === '$root' ? prefix : `${prefix}.${key}`
-    if (isToken(node)) return [{ name, value: node.$value, description: node.$description ?? '' }]
+    if (isToken(node)) return [{ name, value: node.$value, description: node.$description ?? '', dark: node.$extensions?.mode?.dark }]
     return typeof node === 'object' && node !== null ? tokensIn(node, name) : []
   })
 }
@@ -195,5 +199,5 @@ export function tokenAt(path: string): TokenEntry {
     node = (node as Record<string, unknown>).$root
   }
   if (!isToken(node)) throw new Error(`No token at ${path}`)
-  return { name: path, value: node.$value, description: node.$description ?? '' }
+  return { name: path, value: node.$value, description: node.$description ?? '', dark: node.$extensions?.mode?.dark }
 }

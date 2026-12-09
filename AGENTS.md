@@ -36,6 +36,7 @@ Tres reglas:
 | ADR | Qué decide |
 |---|---|
 | [ADR-001 · Alcance y principios](./docs/adr/001-alcance.md) | Qué cubre Farito DS y qué queda fuera, la tecnología, y los cinco principios con los que se construye |
+| [ADR-002 · El modo oscuro en los tokens](./docs/adr/002-modo-oscuro.md) | Cómo se guarda el modo oscuro: cada color semántico lleva su valor oscuro en el mismo token, y los componentes lo heredan sin escribir `dark:`. **Propuesto** |
 
 ### Si este archivo y un ADR no dicen lo mismo
 
