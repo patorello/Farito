@@ -75,6 +75,8 @@ Siempre Tabler Icons. No mezcles sets de iconos ni pegues SVGs sueltos cuando Ta
 
 Como no partimos de primitivas accesibles ya hechas, la accesibilidad es responsabilidad de cada componente que escribimos: foco visible, navegación por teclado, roles y etiquetas ARIA correctos, contraste suficiente, targets táctiles de tamaño usable. No es un pulido final, es requisito para que el componente se considere terminado.
 
+Las cuatro reglas que cubre el design system, con ejemplos y checklist, están en [docs/accesibilidad.md](./docs/accesibilidad.md).
+
 ---
 
 ## Cómo trabajamos
