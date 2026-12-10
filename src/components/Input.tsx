@@ -4,10 +4,21 @@ import { cn } from './cn'
 
 export type InputSize = 'sm' | 'md' | 'lg'
 
-export interface InputProps
-  extends Omit<ComponentPropsWithRef<'input'>, 'size'> {
-  /** Text above the field saying what goes in it. */
-  label?: string
+/**
+ * Every field needs a name a screen reader can read (docs/accesibilidad.md,
+ * rule 3): its visible label or, when the design has no room for one, an
+ * aria-label or an aria-labelledby. The placeholder is not a name: it vanishes
+ * as soon as the person types. TypeScript refuses a field with none of them.
+ */
+type InputName =
+  | { label: string; 'aria-label'?: string; 'aria-labelledby'?: string }
+  | { label?: undefined; 'aria-label': string; 'aria-labelledby'?: string }
+  | { label?: undefined; 'aria-label'?: string; 'aria-labelledby': string }
+
+export type InputProps = InputOwnProps & InputName
+
+interface InputOwnProps
+  extends Omit<ComponentPropsWithRef<'input'>, 'size' | 'aria-label' | 'aria-labelledby'> {
   /** Note below the field. Hidden while there is an error. */
   hint?: string
   /** Error message. When present, the field is flagged as invalid. */

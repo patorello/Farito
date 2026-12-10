@@ -24,7 +24,10 @@ const meta = {
 } satisfies Meta<typeof Input>
 
 export default meta
-type Story = StoryObj<typeof meta>
+// Typed from the component, not from meta: Input's props are a union (a field
+// needs a label, an aria-label or an aria-labelledby), and Storybook's helper
+// that makes meta's args optional cannot split a union.
+type Story = StoryObj<typeof Input>
 
 /** Play with every prop from the controls panel. */
 export const Playground: Story = {}
@@ -82,6 +85,18 @@ export const States: Story = {
       />
     </div>
   ),
+}
+
+/**
+ * When the design has no room for a visible label, the field still needs a
+ * name: aria-label. The placeholder alone is not enough, and TypeScript does
+ * not allow a field without one or the other (docs/accesibilidad.md, rule 3).
+ */
+export const WithoutVisibleLabel: Story = {
+  render: () => <Input aria-label="Buscar receta" icon={IconSearch} placeholder="Buscar receta" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Buscar receta' })).toBeInTheDocument()
+  },
 }
 
 /**
