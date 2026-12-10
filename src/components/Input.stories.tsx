@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconMail, IconSearch } from '@tabler/icons-react'
+import { expect } from 'storybook/test'
+import { tabThrough } from '../stories/keyboard'
 import { Input } from './Input'
 
 const meta = {
@@ -80,4 +82,33 @@ export const States: Story = {
       />
     </div>
   ),
+}
+
+/**
+ * Keyboard test (docs/accesibilidad.md, rule 2). Tab goes through the fields in
+ * reading order, with or without an error, and skips the disabled one; each
+ * shows the double focus ring; what is typed goes into the field.
+ */
+export const Keyboard: Story = {
+  render: () => (
+    <div className="flex flex-col gap-space-md">
+      <Input label="Nombre" placeholder="Cómo te llamás" />
+      <Input label="Email" type="email" icon={IconMail} placeholder="tu@email.com" />
+      <Input label="Teléfono" defaultValue="11 555" error="Faltan números." />
+      <Input label="Bloqueado" disabled placeholder="No editable" />
+      <Input label="Buscar" icon={IconSearch} placeholder="Buscar receta" />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const fields = canvas.getAllByRole('textbox') as HTMLInputElement[]
+    await tabThrough(
+      fields.filter((field) => !field.disabled),
+      'input',
+    )
+
+    const name = canvas.getByLabelText('Nombre')
+    name.focus()
+    await userEvent.keyboard('Ana')
+    await expect(name).toHaveValue('Ana')
+  },
 }

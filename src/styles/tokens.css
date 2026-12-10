@@ -198,6 +198,7 @@
   --farito-semantic-color-border-warning: var(--farito-color-orange-600);
   --farito-semantic-color-border-error: var(--farito-color-red-600);
   --farito-semantic-color-border-focus: var(--farito-color-brand-600);
+  --farito-semantic-color-border-focus-inverted: var(--farito-color-white);
   --farito-semantic-typography-display-font-size: var(--farito-font-size-4xl);
   --farito-semantic-typography-display-line-height: var(--farito-line-height-1000);
   --farito-semantic-typography-display-font-weight: var(--farito-font-weight-700);
@@ -271,6 +272,7 @@
   --farito-component-button-icon-size-lg: var(--farito-semantic-size-md);
   --farito-component-button-border-neutral-strong: var(--farito-semantic-color-border-neutral-strong);
   --farito-component-button-border-focus: var(--farito-semantic-color-border-focus);
+  --farito-component-button-border-focus-inverted: var(--farito-semantic-color-border-focus-inverted);
   --farito-component-button-font-size-sm: var(--farito-semantic-typography-label-font-size);
   --farito-component-button-font-size-md: var(--farito-semantic-typography-label-font-size);
   --farito-component-button-font-size-lg: var(--farito-semantic-typography-body-font-size);
@@ -283,6 +285,7 @@
   --farito-component-button-padding-x-lg: var(--farito-semantic-space-xl);
   --farito-component-button-gap: var(--farito-semantic-space-sm);
   --farito-component-button-focus-offset: var(--farito-semantic-space-2xs);
+  --farito-component-button-focus-gap-background-neutral: var(--farito-semantic-color-background-neutral);
   --farito-component-button-height-sm: var(--farito-semantic-size-xl);
   --farito-component-button-height-md: var(--farito-semantic-size-2xl);
   --farito-component-button-height-lg: var(--farito-semantic-size-3xl);
@@ -296,6 +299,7 @@
   --farito-component-input-border-neutral-strong: var(--farito-semantic-color-border-neutral-strong);
   --farito-component-input-border-error: var(--farito-semantic-color-border-error);
   --farito-component-input-border-focus: var(--farito-semantic-color-border-focus);
+  --farito-component-input-border-focus-inverted: var(--farito-semantic-color-border-focus-inverted);
   --farito-component-input-font-size-sm: var(--farito-semantic-typography-label-font-size);
   --farito-component-input-font-size-md: var(--farito-semantic-typography-label-font-size);
   --farito-component-input-font-size-lg: var(--farito-semantic-typography-body-font-size);
@@ -308,6 +312,7 @@
   --farito-component-input-padding-x-lg: var(--farito-semantic-space-lg);
   --farito-component-input-gap: var(--farito-semantic-space-sm);
   --farito-component-input-focus-offset: var(--farito-semantic-space-2xs);
+  --farito-component-input-focus-gap-background-neutral: var(--farito-semantic-color-background-neutral);
   --farito-component-input-height-sm: var(--farito-semantic-size-xl);
   --farito-component-input-height-md: var(--farito-semantic-size-2xl);
   --farito-component-input-height-lg: var(--farito-semantic-size-3xl);
@@ -458,5 +463,6 @@
     --farito-semantic-color-border-warning: var(--farito-color-orange-500);
     --farito-semantic-color-border-error: var(--farito-color-red-500);
     --farito-semantic-color-border-focus: var(--farito-color-brand-400);
+    --farito-semantic-color-border-focus-inverted: var(--farito-color-white);
   }
 }

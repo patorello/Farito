@@ -119,6 +119,9 @@ export function Input({
             'placeholder:text-input-placeholder-text-neutral-subtle',
             'focus-visible:outline-input-border-width-focus focus-visible:outline-offset-input-focus-offset',
             'focus-visible:outline-input-border-focus',
+            // Double focus ring: the gap in the page colour and a white ring
+            // around the outline (docs/accesibilidad.md, rule 2). See Button.
+            'focus-visible:shadow-[0_0_0_var(--farito-component-input-focus-offset)_var(--farito-component-input-focus-gap-background-neutral),0_0_0_calc(var(--farito-component-input-focus-offset)_+_2_*_var(--farito-component-input-border-width-focus))_var(--farito-component-input-border-focus-inverted)]',
             'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             SIZES[size],
             Icon ? PADDING_WITH_ICON[size] : PADDING_WITHOUT_ICON[size],

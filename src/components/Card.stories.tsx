@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendarEvent, IconPill } from '@tabler/icons-react'
 import { Badge } from './Badge'
 import { Button } from './Button'
+import { tabThrough } from '../stories/keyboard'
 import { Card } from './Card'
 
 const meta = {
@@ -99,4 +100,47 @@ export const HeadingLevels: Story = {
       <Card title="Soy un h4" headingLevel={4} />
     </div>
   ),
+}
+
+/**
+ * Keyboard test (docs/accesibilidad.md, rule 2). The card itself never takes
+ * the focus; Tab goes through what it holds in reading order: the header
+ * action, then the body, then the footer.
+ */
+export const Keyboard: Story = {
+  render: () => (
+    <Card
+      title="Turno con el dentista"
+      description="Martes 14, 10:30"
+      icon={IconCalendarEvent}
+      action={
+        <Button size="sm" variant="ghost">
+          Editar
+        </Button>
+      }
+      footer={
+        <div className="flex gap-space-sm">
+          <Button size="sm">Confirmar</Button>
+          <Button size="sm" variant="secondary">
+            Cambiar fecha
+          </Button>
+        </div>
+      }
+    >
+      <div className="flex flex-col items-start gap-space-sm">
+        Llevá la orden de la obra social.
+        <Button size="sm" variant="secondary">
+          Ver la orden
+        </Button>
+      </div>
+    </Card>
+  ),
+  play: async ({ canvas }) => {
+    await tabThrough(
+      ['Editar', 'Ver la orden', 'Confirmar', 'Cambiar fecha'].map((name) =>
+        canvas.getByRole('button', { name }),
+      ),
+      'button',
+    )
+  },
 }

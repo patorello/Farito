@@ -28,27 +28,36 @@ const BASE =
   'transition-colors select-none ' +
   'focus-visible:outline-button-border-width-focus focus-visible:outline-offset-button-focus-offset ' +
   'focus-visible:outline-button-border-focus ' +
-  'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled'
+  // Double focus ring (docs/accesibilidad.md, rule 2): the outline above is
+  // the coloured ring; this shadow paints, from the inside out, the gap in the
+  // page colour and a white ring around the outline, so the focus shows on
+  // any background. Values are the button's tokens, read as CSS variables
+  // because a shadow needs several of them at once.
+  'focus-visible:shadow-[0_0_0_var(--farito-component-button-focus-offset)_var(--farito-component-button-focus-gap-background-neutral),0_0_0_calc(var(--farito-component-button-focus-offset)_+_2_*_var(--farito-component-button-border-width-focus))_var(--farito-component-button-border-focus-inverted)] ' +
+  'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled ' +
+  // While loading the button keeps its focus (aria-disabled instead of
+  // disabled), so it looks blocked through aria-disabled as well.
+  'aria-disabled:cursor-not-allowed aria-disabled:text-button-text-neutral-disabled'
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
     'bg-button-background-brand text-button-text-brand-inverted ' +
     'hover:bg-button-background-brand-hover active:bg-button-background-brand-pressed ' +
-    'disabled:bg-button-background-neutral-disabled',
+    'disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
   secondary:
     'border-button-border-width-default border-button-border-neutral-strong ' +
     'bg-button-background-neutral text-button-text-neutral ' +
     'hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed ' +
-    'disabled:bg-button-background-neutral-disabled',
+    'disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
   // ghost has no background at rest, so it has none when disabled either.
   ghost:
     'text-button-text-neutral ' +
     'hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed ' +
-    'disabled:bg-transparent',
+    'disabled:bg-transparent aria-disabled:bg-transparent',
   danger:
     'bg-button-background-error text-button-text-error-inverted ' +
     'hover:bg-button-background-error-hover active:bg-button-background-error-pressed ' +
-    'disabled:bg-button-background-neutral-disabled',
+    'disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
 }
 
 const ICON_COLORS: Record<ButtonVariant, string> = {
@@ -75,6 +84,10 @@ const ICON_SIZES: Record<ButtonSize, string> = {
  *
  * When the button holds only an icon and no label, pass aria-label so a
  * screen reader can tell what it does.
+ *
+ * While `loading`, the button ignores clicks but stays focusable: a keyboard
+ * user who pressed it keeps their place instead of being sent back to the top
+ * of the page, which is what happens when a focused button becomes disabled.
  */
 export function Button({
   variant = 'primary',
@@ -87,11 +100,17 @@ export function Button({
   className,
   children,
   type = 'button',
+  onClick,
   ...rest
 }: ButtonProps) {
-  const isBlocked = disabled || loading
+  // Loading blocks the button without disabling it, so it keeps the focus.
+  const isLoadingBlocked = loading && !disabled
   // The size comes from the class, so the icon's own size attribute is not used.
-  const iconClass = cn(ICON_SIZES[size], ICON_COLORS[variant], 'group-disabled:text-button-icon-neutral-disabled')
+  const iconClass = cn(
+    ICON_SIZES[size],
+    ICON_COLORS[variant],
+    'group-disabled:text-button-icon-neutral-disabled group-aria-disabled:text-button-icon-neutral-disabled',
+  )
 
   const iconElement = loading ? (
     <IconLoader2
@@ -106,8 +125,14 @@ export function Button({
   return (
     <button
       type={type}
-      disabled={isBlocked}
+      disabled={disabled}
+      aria-disabled={isLoadingBlocked || undefined}
       aria-busy={loading || undefined}
+      onClick={(event) => {
+        // preventDefault also stops a submit button from sending its form again.
+        if (isLoadingBlocked) event.preventDefault()
+        else onClick?.(event)
+      }}
       className={cn(
         'group',
         BASE,
