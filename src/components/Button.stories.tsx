@@ -71,12 +71,16 @@ export const WithIcon: Story = {
   ),
 }
 
-/** While loading, the button is blocked: nobody can submit twice by mistake. */
+/**
+ * While loading, the button is blocked: nobody can submit twice by mistake.
+ * It keeps its label: the spinner tells sighted people it is working, and a
+ * screen reader hears "Guardar (cargando)".
+ */
 export const States: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button>Normal</Button>
-      <Button loading>Guardando</Button>
+      <Button loading>Guardar</Button>
       <Button disabled>Bloqueado</Button>
     </div>
   ),
@@ -144,7 +148,7 @@ function SaveWithLoading({ onClick }: { onClick: () => void }) {
         setLoading(true)
       }}
     >
-      {loading ? 'Guardando' : 'Guardar'}
+      Guardar
     </Button>
   )
 }
@@ -162,6 +166,8 @@ export const KeyboardWhileLoading: Story = {
     button.focus()
     await userEvent.keyboard('{Enter}')
     await expect(button).toHaveAttribute('aria-busy', 'true')
+    // The spinner is not the only sign: the name says it too (rule 4).
+    await expect(button).toHaveAccessibleName('Guardar (cargando)')
     // The browser moves the focus away from a disabled element when it next
     // paints, so check after two frames.
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))

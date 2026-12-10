@@ -101,6 +101,10 @@ const ICON_SIZES: Record<ButtonSize, string> = {
  * While `loading`, the button ignores clicks but stays focusable: a keyboard
  * user who pressed it keeps their place instead of being sent back to the top
  * of the page, which is what happens when a focused button becomes disabled.
+ *
+ * The spinner means something, so it does not travel alone: while loading,
+ * the button's name gains "(cargando)" for screen readers
+ * (docs/accesibilidad.md, rule 4). Keep the same label while loading.
  */
 export function Button({
   variant = 'primary',
@@ -114,6 +118,7 @@ export function Button({
   children,
   type = 'button',
   onClick,
+  'aria-label': ariaLabel,
   ...rest
 }: ButtonProps) {
   // Loading blocks the button without disabling it, so it keeps the focus.
@@ -139,6 +144,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled}
+      aria-label={loading && ariaLabel ? `${ariaLabel} (cargando)` : ariaLabel}
       aria-disabled={isLoadingBlocked || undefined}
       aria-busy={loading || undefined}
       onClick={(event) => {
@@ -159,6 +165,11 @@ export function Button({
       {iconPosition === 'left' && iconElement}
       {children}
       {iconPosition === 'right' && iconElement}
+      {/* What the spinner says, for screen readers. An aria-label replaces
+          this text, so it gets the same ending above. Parentheses, not a
+          comma: browsers put a space around this hidden text, which would
+          leave the comma floating ("Guardar , cargando") on a braille line. */}
+      {loading && !ariaLabel && <span className="sr-only">{children ? '(cargando)' : 'Cargando'}</span>}
     </button>
   )
 }

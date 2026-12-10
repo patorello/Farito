@@ -186,6 +186,8 @@ De `h1` se salta a `h4`, y "Dentista" parece un título pero el lector no lo enc
 - [ ] Cada icono o imagen decorativa está oculta (`aria-hidden="true"` o `alt=""`).
 - [ ] El texto alternativo dice qué significa, no qué dibuja: "Fuera de rango", no "Triángulo amarillo".
 
+`Badge` no deja escribirse sin texto: su icono y su punto están ocultos, así que un badge sin texto no diría nada. `Button`, mientras carga, oculta el círculo que gira pero anuncia "cargando" junto a su nombre ("Guardar (cargando)").
+
 ---
 
 ## Lo que no se cubre

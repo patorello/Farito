@@ -62,15 +62,18 @@ const TEXT_SIZES = [
   { name: '9xl', value: '8rem' },
 ] as const
 
+// Each icon is a sample, the content of its section, not decoration: it gets a
+// description in Spanish for screen readers (docs/accesibilidad.md, rule 4).
+// The code name below it says which component it is, not what it shows.
 const ICONS = [
-  { name: 'IconPill', Icon: IconPill },
-  { name: 'IconStethoscope', Icon: IconStethoscope },
-  { name: 'IconCalendarEvent', Icon: IconCalendarEvent },
-  { name: 'IconMicrophone', Icon: IconMicrophone },
-  { name: 'IconNotes', Icon: IconNotes },
-  { name: 'IconChartLine', Icon: IconChartLine },
-  { name: 'IconEye', Icon: IconEye },
-  { name: 'IconDental', Icon: IconDental },
+  { name: 'IconPill', Icon: IconPill, alt: 'Pastilla' },
+  { name: 'IconStethoscope', Icon: IconStethoscope, alt: 'Estetoscopio' },
+  { name: 'IconCalendarEvent', Icon: IconCalendarEvent, alt: 'Calendario con un evento marcado' },
+  { name: 'IconMicrophone', Icon: IconMicrophone, alt: 'Micrófono' },
+  { name: 'IconNotes', Icon: IconNotes, alt: 'Notas' },
+  { name: 'IconChartLine', Icon: IconChartLine, alt: 'Gráfico de líneas' },
+  { name: 'IconEye', Icon: IconEye, alt: 'Ojo' },
+  { name: 'IconDental', Icon: IconDental, alt: 'Diente' },
 ] as const
 
 function Section({
@@ -141,7 +144,7 @@ export default function TailwindScreen() {
                         style={{ background: `var(--color-${color}-${shade})` }}
                         title={`${color}-${shade}`}
                       />
-                      <div className="mt-1 text-center font-mono text-[10px] text-neutral-400">
+                      <div className="mt-1 text-center font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
                         {shade}
                       </div>
                     </div>
@@ -162,7 +165,7 @@ export default function TailwindScreen() {
                 <div className="w-16 shrink-0">
                   <Label>{step}</Label>
                 </div>
-                <div className="w-20 shrink-0 font-mono text-xs text-neutral-400">
+                <div className="w-20 shrink-0 font-mono text-xs text-neutral-500 dark:text-neutral-400">
                   {step * 0.25}rem
                 </div>
                 <div
@@ -195,7 +198,7 @@ export default function TailwindScreen() {
                 <div className="mt-2">
                   <Label>{name}</Label>
                 </div>
-                <div className="font-mono text-[10px] text-neutral-400">
+                <div className="font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
                   {value}
                 </div>
               </div>
@@ -213,7 +216,7 @@ export default function TailwindScreen() {
                 <div className="w-16 shrink-0">
                   <Label>{name}</Label>
                 </div>
-                <div className="w-20 shrink-0 font-mono text-xs text-neutral-400">
+                <div className="w-20 shrink-0 font-mono text-xs text-neutral-500 dark:text-neutral-400">
                   {value}
                 </div>
                 <div
@@ -232,12 +235,12 @@ export default function TailwindScreen() {
           description="Ocho iconos de Tabler Icons, la librería que usamos. Tiene más de 6.600."
         >
           <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
-            {ICONS.map(({ name, Icon }) => (
+            {ICONS.map(({ name, Icon, alt }) => (
               <div
                 key={name}
                 className="flex flex-col items-center gap-2 rounded-lg border border-neutral-200 p-3 text-center dark:border-neutral-800"
               >
-                <Icon size={28} stroke={1.5} aria-hidden="true" />
+                <Icon size={28} stroke={1.5} role="img" aria-label={alt} />
                 <code className="font-mono text-[9px] leading-tight break-all text-neutral-500 dark:text-neutral-400">
                   {name}
                 </code>
