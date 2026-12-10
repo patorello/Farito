@@ -14,6 +14,9 @@
  * every token of a background group. So a new text token joins its rule by its
  * name alone, and a new background only has to be added to its group.
  *
+ * Tokens matching a pattern in `ignore` (the disabled states) are left out
+ * everywhere, as colours and as backgrounds.
+ *
  * It exits with an error when a pair is below its minimum, when a rule or a
  * group names a token that does not exist, or when a semantic colour is left
  * out of every rule and every group (so nothing new goes unmeasured by
@@ -131,12 +134,15 @@ function patternToRegExp(pattern) {
 }
 
 function buildPairs(tree, config) {
-  const colours = semanticColours(tree)
+  const ignorePatterns = (config.ignore?.tokens ?? []).map(patternToRegExp)
+  const ignored = semanticColours(tree).filter((name) => ignorePatterns.some((re) => re.test(name)))
+  const colours = semanticColours(tree).filter((name) => !ignored.includes(name))
   const problems = []
 
   for (const [group, { tokens }] of Object.entries(config.backgrounds)) {
     for (const name of tokens) {
-      if (!colours.includes(name)) problems.push(`El grupo de fondos "${group}" nombra ${name}, que no existe`)
+      if (ignored.includes(name)) problems.push(`El grupo de fondos "${group}" nombra ${name}, que está en "ignore"`)
+      else if (!colours.includes(name)) problems.push(`El grupo de fondos "${group}" nombra ${name}, que no existe`)
     }
   }
 
@@ -199,6 +205,9 @@ function renderDocs(config, pairs) {
     '',
     'Debajo de cada número, los dos primitivos que se compararon: color / fondo. Los números se cortan, no se redondean: un 4,499 se escribe 4,49 y no pasa.',
     '',
+    ...(config.ignore?.tokens?.length
+      ? [`Quedan fuera de todas las reglas: ${config.ignore.tokens.map((p) => `\`${p}\``).join(', ')}. ${config.ignore.$description}`, '']
+      : []),
     '## Resumen',
     '',
     '| Regla | Tipo | Mínimo | Parejas | Pasan | No pasan |',

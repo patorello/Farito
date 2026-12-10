@@ -146,7 +146,7 @@
   --farito-semantic-color-background-neutral-strong: var(--farito-color-neutral-100);
   --farito-semantic-color-background-neutral-inverted: var(--farito-color-neutral-900);
   --farito-semantic-color-background-neutral-hover: var(--farito-color-neutral-100);
-  --farito-semantic-color-background-neutral-pressed: var(--farito-color-neutral-200);
+  --farito-semantic-color-background-neutral-pressed: var(--farito-color-neutral-50);
   --farito-semantic-color-background-neutral-disabled: var(--farito-color-neutral-100);
   --farito-semantic-color-background-brand: var(--farito-color-brand-600);
   --farito-semantic-color-background-brand-subtle: var(--farito-color-brand-50);
@@ -194,7 +194,7 @@
   --farito-semantic-color-border-neutral-strong: var(--farito-color-neutral-500);
   --farito-semantic-color-border-brand: var(--farito-color-brand-600);
   --farito-semantic-color-border-info: var(--farito-color-blue-600);
-  --farito-semantic-color-border-success: var(--farito-color-green-600);
+  --farito-semantic-color-border-success: var(--farito-color-green-700);
   --farito-semantic-color-border-warning: var(--farito-color-orange-600);
   --farito-semantic-color-border-error: var(--farito-color-red-600);
   --farito-semantic-color-border-focus: var(--farito-color-brand-600);
@@ -404,9 +404,9 @@
     --farito-semantic-color-background-neutral: var(--farito-color-neutral-900);
     --farito-semantic-color-background-neutral-subtle: var(--farito-color-neutral-950);
     --farito-semantic-color-background-neutral-strong: var(--farito-color-neutral-800);
-    --farito-semantic-color-background-neutral-inverted: var(--farito-color-neutral-100);
+    --farito-semantic-color-background-neutral-inverted: var(--farito-color-neutral-600);
     --farito-semantic-color-background-neutral-hover: var(--farito-color-neutral-800);
-    --farito-semantic-color-background-neutral-pressed: var(--farito-color-neutral-700);
+    --farito-semantic-color-background-neutral-pressed: var(--farito-color-neutral-950);
     --farito-semantic-color-background-neutral-disabled: var(--farito-color-neutral-800);
     --farito-semantic-color-background-brand: var(--farito-color-brand-600);
     --farito-semantic-color-background-brand-subtle: var(--farito-color-brand-950);
@@ -424,7 +424,7 @@
     --farito-semantic-color-background-error-pressed: var(--farito-color-red-800);
     --farito-semantic-color-text-neutral: var(--farito-color-neutral-100);
     --farito-semantic-color-text-neutral-subtle: var(--farito-color-neutral-400);
-    --farito-semantic-color-text-neutral-inverted: var(--farito-color-neutral-900);
+    --farito-semantic-color-text-neutral-inverted: var(--farito-color-white);
     --farito-semantic-color-text-neutral-disabled: var(--farito-color-neutral-500);
     --farito-semantic-color-text-brand: var(--farito-color-brand-400);
     --farito-semantic-color-text-brand-inverted: var(--farito-color-white);
@@ -438,7 +438,7 @@
     --farito-semantic-color-text-error-inverted: var(--farito-color-white);
     --farito-semantic-color-icon-neutral: var(--farito-color-neutral-100);
     --farito-semantic-color-icon-neutral-subtle: var(--farito-color-neutral-400);
-    --farito-semantic-color-icon-neutral-inverted: var(--farito-color-neutral-900);
+    --farito-semantic-color-icon-neutral-inverted: var(--farito-color-white);
     --farito-semantic-color-icon-neutral-disabled: var(--farito-color-neutral-500);
     --farito-semantic-color-icon-brand: var(--farito-color-brand-400);
     --farito-semantic-color-icon-brand-inverted: var(--farito-color-white);

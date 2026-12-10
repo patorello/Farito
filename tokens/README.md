@@ -338,6 +338,7 @@ Cada vez que corre, el generador se niega a seguir si una clase se llamaría igu
 
 - **Un texto, icono o borde nuevo** entra solo en su regla, por su nombre.
 - **Un fondo nuevo** hay que añadirlo a su grupo en `contrast-pairs.json`.
+- **Los estados deshabilitados** (`*.disabled`) quedan fuera de todas las reglas, como color y como fondo: un control deshabilitado no se puede usar y WCAG no le pide contraste.
 
 `npm run contrast -- --check` no escribe nada: comprueba que `docs/contraste.md` está al día.
 
