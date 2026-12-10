@@ -42,9 +42,9 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `color.background.neutral` | `bg-background-neutral` | `color.white` | `color.neutral.900` |
 | `color.background.neutral.subtle` | `bg-background-neutral-subtle` | `color.neutral.50` | `color.neutral.950` |
 | `color.background.neutral.strong` | `bg-background-neutral-strong` | `color.neutral.100` | `color.neutral.800` |
-| `color.background.neutral.inverted` | `bg-background-neutral-inverted` | `color.neutral.900` | `color.neutral.100` |
+| `color.background.neutral.inverted` | `bg-background-neutral-inverted` | `color.neutral.900` | `color.neutral.600` |
 | `color.background.neutral.hover` | `bg-background-neutral-hover` | `color.neutral.100` | `color.neutral.800` |
-| `color.background.neutral.pressed` | `bg-background-neutral-pressed` | `color.neutral.200` | `color.neutral.700` |
+| `color.background.neutral.pressed` | `bg-background-neutral-pressed` | `color.neutral.50` | `color.neutral.950` |
 | `color.background.neutral.disabled` | `bg-background-neutral-disabled` | `color.neutral.100` | `color.neutral.800` |
 | `color.background.brand` | `bg-background-brand` | `color.brand.600` | `color.brand.600` |
 | `color.background.brand.subtle` | `bg-background-brand-subtle` | `color.brand.50` | `color.brand.950` |
@@ -62,7 +62,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `color.background.error.pressed` | `bg-background-error-pressed` | `color.red.800` | `color.red.800` |
 | `color.text.neutral` | `text-text-neutral` | `color.neutral.900` | `color.neutral.100` |
 | `color.text.neutral.subtle` | `text-text-neutral-subtle` | `color.neutral.600` | `color.neutral.400` |
-| `color.text.neutral.inverted` | `text-text-neutral-inverted` | `color.white` | `color.neutral.900` |
+| `color.text.neutral.inverted` | `text-text-neutral-inverted` | `color.white` | `color.white` |
 | `color.text.neutral.disabled` | `text-text-neutral-disabled` | `color.neutral.400` | `color.neutral.500` |
 | `color.text.brand` | `text-text-brand` | `color.brand.700` | `color.brand.400` |
 | `color.text.brand.inverted` | `text-text-brand-inverted` | `color.white` | `color.white` |
@@ -76,7 +76,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `color.text.error.inverted` | `text-text-error-inverted` | `color.white` | `color.white` |
 | `color.icon.neutral` | `text-icon-neutral` | `color.neutral.900` | `color.neutral.100` |
 | `color.icon.neutral.subtle` | `text-icon-neutral-subtle` | `color.neutral.600` | `color.neutral.400` |
-| `color.icon.neutral.inverted` | `text-icon-neutral-inverted` | `color.white` | `color.neutral.900` |
+| `color.icon.neutral.inverted` | `text-icon-neutral-inverted` | `color.white` | `color.white` |
 | `color.icon.neutral.disabled` | `text-icon-neutral-disabled` | `color.neutral.400` | `color.neutral.500` |
 | `color.icon.brand` | `text-icon-brand` | `color.brand.700` | `color.brand.400` |
 | `color.icon.brand.inverted` | `text-icon-brand-inverted` | `color.white` | `color.white` |
@@ -92,7 +92,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `color.border.neutral.strong` | `border-border-neutral-strong` | `color.neutral.500` | `color.neutral.500` |
 | `color.border.brand` | `border-border-brand` | `color.brand.600` | `color.brand.500` |
 | `color.border.info` | `border-border-info` | `color.blue.600` | `color.blue.500` |
-| `color.border.success` | `border-border-success` | `color.green.600` | `color.green.500` |
+| `color.border.success` | `border-border-success` | `color.green.700` | `color.green.500` |
 | `color.border.warning` | `border-border-warning` | `color.orange.600` | `color.orange.500` |
 | `color.border.error` | `border-border-error` | `color.red.600` | `color.red.500` |
 | `color.border.focus` | `outline-border-focus` | `color.brand.600` | `color.brand.400` |

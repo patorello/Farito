@@ -1,0 +1,97 @@
+{
+  "$description": "Reglas de contraste de los colores semánticos. No se listan las parejas una a una: cada regla junta un grupo de colores (por su nombre) con un grupo de fondos, y npm run contrast genera todas las parejas, las mide en modo claro y en modo oscuro y escribe el resultado en docs/contraste.md. Un token de texto, icono o borde nuevo entra solo en su regla por su nombre; un fondo nuevo hay que añadirlo a su grupo.",
+  "kinds": {
+    "text": {
+      "min": 4.5,
+      "$description": "Texto, de cualquier tamaño (docs/accesibilidad.md, regla 1)."
+    },
+    "ui": {
+      "min": 3,
+      "$description": "Lo que no es texto pero hace falta ver: iconos con significado, bordes de controles, anillo de foco (docs/accesibilidad.md, regla 1)."
+    }
+  },
+  "ignore": {
+    "$description": "Los estados deshabilitados no entran en ninguna regla, ni como color ni como fondo: un control deshabilitado no se puede usar, y WCAG no le pide contraste (docs/accesibilidad.md). Se quitan por su nombre, así que un disabled nuevo también queda fuera solo.",
+    "tokens": [
+      "*.disabled"
+    ]
+  },
+  "backgrounds": {
+    "base": {
+      "$description": "Los fondos claros: los que llevan encima texto e iconos normales (color.text.brand, color.icon.neutral…). En modo oscuro son los oscuros, pero el papel es el mismo.",
+      "tokens": [
+        "color.background.neutral",
+        "color.background.neutral.subtle",
+        "color.background.neutral.strong",
+        "color.background.neutral.hover",
+        "color.background.neutral.pressed",
+        "color.background.brand.subtle",
+        "color.background.info.subtle",
+        "color.background.success.subtle",
+        "color.background.warning.subtle",
+        "color.background.error.subtle"
+      ]
+    },
+    "strong": {
+      "$description": "Los fondos fuertes: los rellenos que llevan encima texto e iconos inverted (color.text.brand.inverted…), con sus estados.",
+      "tokens": [
+        "color.background.neutral.inverted",
+        "color.background.brand",
+        "color.background.brand.hover",
+        "color.background.brand.pressed",
+        "color.background.info",
+        "color.background.success",
+        "color.background.warning",
+        "color.background.error",
+        "color.background.error.hover",
+        "color.background.error.pressed"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "text-on-base",
+      "$description": "Todo texto que no sea inverted, sobre los fondos claros.",
+      "foreground": "color.text.*",
+      "except": [
+        "*.inverted"
+      ],
+      "background": "base",
+      "kind": "text"
+    },
+    {
+      "id": "text-inverted-on-strong",
+      "$description": "Todo texto inverted, sobre los fondos fuertes.",
+      "foreground": "color.text.*.inverted",
+      "background": "strong",
+      "kind": "text"
+    },
+    {
+      "id": "border-on-base",
+      "$description": "Los bordes que identifican un control o su estado, sobre los fondos claros: el de un campo, el de un botón con contorno, el de un error, el anillo de foco. Sin color.border.neutral: es el borde de un contenedor, como una tarjeta, y es decoración (ADR-001, principio 3).",
+      "foreground": "color.border.*",
+      "except": [
+        "color.border.neutral"
+      ],
+      "background": "base",
+      "kind": "ui"
+    },
+    {
+      "id": "icon-on-base",
+      "$description": "Todo icono que no sea inverted, sobre los fondos claros, igual que el texto.",
+      "foreground": "color.icon.*",
+      "except": [
+        "*.inverted"
+      ],
+      "background": "base",
+      "kind": "ui"
+    },
+    {
+      "id": "icon-inverted-on-strong",
+      "$description": "Todo icono inverted, sobre los fondos fuertes.",
+      "foreground": "color.icon.*.inverted",
+      "background": "strong",
+      "kind": "ui"
+    }
+  ]
+}

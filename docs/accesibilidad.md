@@ -38,6 +38,7 @@ Lo mismo con un texto secundario en `neutral.400`: **2,59 : 1** sobre blanco. El
 - [ ] El borde de cada campo y de cada botón con contorno da 3 o más contra el fondo de la página.
 - [ ] El anillo de foco da 3 o más.
 - [ ] Medido en modo claro **y** en modo oscuro.
+- [ ] Si es un color nuevo de los tokens, `npm run contrast` lo mide solo contra sus fondos (resultado en [contraste.md](./contraste.md)).
 - [ ] En todos los estados: normal, al pasar el ratón, pulsado y con error. Lo deshabilitado no cuenta, porque no se puede usar.
 
 ---

@@ -330,6 +330,18 @@ Los tres llevan un aviso arriba: **no se editan a mano.** Se cambia `tokens.json
 
 Cada vez que corre, el generador se niega a seguir si una clase se llamaría igual que una de Tailwind, si tocaría una de sus escalas o si no generaría CSS.
 
+### El contraste
+
+`tokens/contrast-pairs.json` dice qué colores semánticos tienen que contrastar con qué fondos. No lista las parejas una a una: cada regla junta los colores cuyo nombre encaja con un patrón (`color.text.*`, menos los `*.inverted`) con un grupo de fondos (`base`, los claros; `strong`, los rellenos fuertes).
+
+`npm run contrast` genera todas las parejas, las mide en modo claro y en modo oscuro y escribe el resultado en `docs/contraste.md`. Falla si alguna pareja no llega a su mínimo, y también si hay un color semántico que no entra en ninguna regla ni en ningún grupo: así nada nuevo se queda sin medir por descuido.
+
+- **Un texto, icono o borde nuevo** entra solo en su regla, por su nombre.
+- **Un fondo nuevo** hay que añadirlo a su grupo en `contrast-pairs.json`.
+- **Los estados deshabilitados** (`*.disabled`) quedan fuera de todas las reglas, como color y como fondo: un control deshabilitado no se puede usar y WCAG no le pide contraste.
+
+`npm run contrast -- --check` no escribe nada: comprueba que `docs/contraste.md` está al día.
+
 ---
 
 ## Antes de añadir un token
@@ -346,6 +358,7 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 - [ ] Si es clínico, usa un rol `clinical-` y no comparte primitivo con ningún token de interfaz.
 - [ ] El archivo pasa el validador de DTCG.
 - [ ] Se corrió `npm run tokens` y los archivos generados van en la misma PR.
+- [ ] Si es un color semántico, se corrió `npm run contrast` y todas sus parejas pasan. Si es un fondo, está en su grupo de `contrast-pairs.json`.
 
 **Qué controla el validador y qué no.** Un validador de DTCG (por ejemplo, Terrazzo) avisa si un alias apunta a un token que no existe o si un valor tiene la forma equivocada. Lo comprobamos: lo hace. Pero no conoce nuestros niveles: no sabe que un semántico no puede apuntar a otro semántico, ni que un nombre usa palabras fuera de la lista. Eso se revisa a mano en la PR. Y en dos casos es más permisivo que el estándar: acepta medidas en `em` y acepta que algo sea token y grupo a la vez. Que el validador lo acepte no quiere decir que esté bien.
 
