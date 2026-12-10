@@ -11,6 +11,9 @@ const preview: Preview = {
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
+    // Accessibility is a requirement, not a polish (AGENTS.md): every
+    // violation axe finds in a story counts as an error, not a to-do.
+    a11y: { test: 'error' },
   },
 }
 

@@ -131,6 +131,9 @@ El texto de ejemplo desaparece en cuanto se empieza a escribir y muchos lectores
 - [ ] El nombre dice qué hace el control, no cómo se ve.
 - [ ] Si hay dos controles con el mismo texto en la pantalla, el nombre los distingue ("Borrar cita del dentista", "Borrar cita del clínico").
 - [ ] Revisado con un lector de pantalla, o con el árbol de accesibilidad del navegador: ningún control se anuncia sin nombre.
+- [ ] El panel **Accessibility** de su historia en Storybook no marca ningún fallo.
+
+`Button` e `Input` no dejan escribirse sin nombre: TypeScript rechaza un botón sin texto, `aria-label` ni `aria-labelledby`, y un campo sin `label`, `aria-label` ni `aria-labelledby`.
 
 ---
 

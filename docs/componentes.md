@@ -4,12 +4,12 @@ Una fila por componente de `src/components/`. Este archivo es la **fuente única
 
 Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
-| Componente | Storybook | Solo tokens | Teclado |
-|---|---|---|---|
-| Badge | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Nombre accesible |
+|---|---|---|---|---|
+| Badge | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ |
 
 ## Cómo leer la tabla
 
@@ -28,5 +28,7 @@ Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 Las únicas clases de Tailwind que quedan son de colocación, que no son valores de diseño: `w-full`, `min-w-0`, `flex-1`, `top-1/2`.
 
 **Teclado**: el componente cumple la regla de navegación por teclado de [docs/accesibilidad.md](./accesibilidad.md): todo lo interactivo se alcanza con Tab en orden de lectura, se usa con Enter y Espacio, y muestra el anillo de foco doble. Lo comprueba su historia `Keyboard` en Storybook, que recorre el componente con Tab y falla si el foco no llega o no se ve. Un componente que no es interactivo, como Badge, cumple si Tab lo salta.
+
+**Nombre accesible**: el componente cumple la regla de nombre accesible de [docs/accesibilidad.md](./accesibilidad.md): todo lo interactivo tiene un nombre que lee un lector de pantalla. Si el componente puede quedarse sin nombre, TypeScript no lo deja escribir así, y el panel Accessibility de sus historias en Storybook no marca ningún fallo. Card y Badge no son interactivos: no necesitan nombre propio, su texto se lee tal cual.
 
 A medida que el design system crezca se irán añadiendo otras columnas (tests, accesibilidad revisada, documentación de uso), siempre en este mismo archivo.

@@ -1,11 +1,24 @@
-import type { ComponentPropsWithRef, ComponentType } from 'react'
+import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react'
 import { IconLoader2, type IconProps } from '@tabler/icons-react'
 import { cn } from './cn'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
-export interface ButtonProps extends ComponentPropsWithRef<'button'> {
+/**
+ * Every button needs a name a screen reader can read (docs/accesibilidad.md,
+ * rule 3): its visible text or, when it is only an icon, an aria-label or an
+ * aria-labelledby. TypeScript refuses a button with none of them.
+ */
+type ButtonName =
+  | { children: ReactNode; 'aria-label'?: string; 'aria-labelledby'?: string }
+  | { children?: never; 'aria-label': string; 'aria-labelledby'?: string }
+  | { children?: never; 'aria-label'?: string; 'aria-labelledby': string }
+
+export type ButtonProps = ButtonOwnProps & ButtonName
+
+interface ButtonOwnProps
+  extends Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-label' | 'aria-labelledby'> {
   /** How much visual weight the button carries on the screen. */
   variant?: ButtonVariant
   /** How big it is. */
