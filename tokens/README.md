@@ -85,7 +85,7 @@ Cada posición tiene una lista cerrada. Una palabra que no está en la lista no 
 
 Las listas no comparten ninguna palabra, así que un nombre siempre se lee de una sola forma: en `color.background.brand.hover`, `hover` solo puede ser un estado.
 
-**Una excepción, y solo una:** `color.border.focus`, el contorno de foco. No lleva rol, porque el foco se marca igual en cualquier control.
+**Una excepción, y solo una:** `color.border.focus`, el contorno de foco. No lleva rol, porque el foco se marca igual en cualquier control. Sí admite el `modifier`: `color.border.focus.inverted` es el anillo blanco que lo rodea por fuera, para que el foco se vea sobre un relleno de color ([docs/accesibilidad.md](../docs/accesibilidad.md), regla 2).
 
 **Qué quiere decir cada `modifier`:**
 
@@ -155,8 +155,8 @@ Leído al revés: el final del nombre dice a qué semántico apunta. Si `input.h
 
 | Componente | Partes |
 |---|---|
-| `button` | `icon`, solo para su tamaño (`button.icon.size.sm`) |
-| `input` | `placeholder` · `icon` · `label` · `required` · `hint` |
+| `button` | `icon`, solo para su tamaño (`button.icon.size.sm`) · `focus-gap`, la separación entre el botón y su anillo de foco |
+| `input` | `placeholder` · `icon` · `label` · `required` · `hint` · `focus-gap` |
 | `card` | `header` · `icon` · `title` · `description` · `body` · `footer` |
 | `badge` | `dot` · `icon` |
 
@@ -369,11 +369,11 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 | Regla | Cómo está el archivo |
 |---|---|
 | Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los tres niveles |
-| Los semánticos solo son alias a primitivos | ✅ Los 105 tokens semánticos |
-| Los de componente solo son alias a semánticos | ✅ Los 148 tokens de componente: 41 de `button`, 46 de `input`, 27 de `card` y 34 de `badge` |
+| Los semánticos solo son alias a primitivos | ✅ Los 106 tokens semánticos |
+| Los de componente solo son alias a semánticos | ✅ Los 152 tokens de componente: 43 de `button`, 48 de `input`, 27 de `card` y 34 de `badge` |
 | El código de un componente solo lee sus tokens de componente | ✅ Los cuatro, en los dos modos: solo clases de sus tokens, sin paleta ni escalas de Tailwind y sin `dark:`. El detalle, en [`docs/componentes.md`](../docs/componentes.md) |
-| Cada color semántico con su valor oscuro | ✅ Los 57 |
-| Cada token con su `$description` | ✅ Los 148 de componente, los 105 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
+| Cada color semántico con su valor oscuro | ✅ Los 58 |
+| Cada token con su `$description` | ✅ Los 152 de componente, los 106 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
 | `$type` en el grupo | ✅ Se cumple, con la excepción documentada de la tipografía |
 | Valores literales en forma DTCG | ✅ Se cumple |
 

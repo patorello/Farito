@@ -57,7 +57,7 @@ Lo mismo con un texto secundario en `neutral.400`: **2,59 : 1** sobre blanco. El
 Además:
 
 - **El orden tiene sentido.** El foco avanza como se lee la pantalla: de arriba abajo y de izquierda a derecha. No salta de la cabecera al pie y vuelve al medio.
-- **Siempre se ve dónde está el foco.** Con un **anillo doble**: uno de color por dentro y uno blanco por fuera. Sobre un fondo claro se ve el de color; sobre uno oscuro o de color, el blanco. Así pasa 3 : 1 sobre cualquier fondo.
+- **Siempre se ve dónde está el foco.** Con un **anillo doble**: uno de color por dentro y uno blanco por fuera. Sobre un fondo claro se ve el de color; sobre uno oscuro o de color, el blanco. Así pasa 3 : 1 sobre cualquier fondo. Entre el componente y el anillo queda una separación del color del fondo de la página, para que el anillo de color no se pegue a un botón del mismo color. Los tokens: `color.border.focus` (el de color) y `color.border.focus.inverted` (el blanco).
 
 **Por qué importa.** Hay personas que no pueden usar un ratón: por movilidad, por temblor, porque usan un lector de pantalla o un dispositivo de botones. Si un control no llega con el teclado, para ellas no existe.
 
@@ -89,6 +89,8 @@ Un anillo de un solo color, azul de marca (`brand.600`), sobre esa misma cabecer
 - [ ] Al tabular, el anillo doble se ve en cada elemento, en los dos modos.
 - [ ] El foco nunca queda atrapado: se puede salir de cualquier parte con el teclado.
 - [ ] Al cerrar algo con Esc, el foco vuelve al elemento que lo abrió.
+- [ ] Si un botón pasa a "cargando" después de pulsarlo, conserva el foco: no se deshabilita, se bloquea.
+- [ ] Su historia `Keyboard` en Storybook pasa (pestaña Interactions).
 
 ---
 

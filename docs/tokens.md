@@ -96,6 +96,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `color.border.warning` | `border-border-warning` | `color.orange.600` | `color.orange.500` |
 | `color.border.error` | `border-border-error` | `color.red.600` | `color.red.500` |
 | `color.border.focus` | `outline-border-focus` | `color.brand.600` | `color.brand.400` |
+| `color.border.focus.inverted` | `outline-border-focus-inverted` | `color.white` | `color.white` |
 
 ### Tipografía
 
@@ -204,6 +205,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `button.icon.size.lg` | `size-button-icon-size-lg` | `size.md` |
 | `button.border.neutral.strong` | `border-button-border-neutral-strong` | `color.border.neutral.strong` |
 | `button.border.focus` | `outline-button-border-focus` | `color.border.focus` |
+| `button.border.focus.inverted` | `border-button-border-focus-inverted` | `color.border.focus.inverted` |
 | `button.font-size.sm` | `text-button-font-size-sm` | `typography.label.font-size` |
 | `button.font-size.md` | `text-button-font-size-md` | `typography.label.font-size` |
 | `button.font-size.lg` | `text-button-font-size-lg` | `typography.body.font-size` |
@@ -216,6 +218,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `button.padding-x.lg` | `px-button-padding-x-lg` | `space.xl` |
 | `button.gap` | `gap-button-gap` | `space.sm` |
 | `button.focus-offset` | `outline-offset-button-focus-offset` | `space.2xs` |
+| `button.focus-gap.background.neutral` | `bg-button-focus-gap-background-neutral` | `color.background.neutral` |
 | `button.height.sm` | `h-button-height-sm` | `size.xl` |
 | `button.height.md` | `h-button-height-md` | `size.2xl` |
 | `button.height.lg` | `h-button-height-lg` | `size.3xl` |
@@ -234,6 +237,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `input.border.neutral.strong` | `border-input-border-neutral-strong` | `color.border.neutral.strong` |
 | `input.border.error` | `border-input-border-error` | `color.border.error` |
 | `input.border.focus` | `outline-input-border-focus` | `color.border.focus` |
+| `input.border.focus.inverted` | `border-input-border-focus-inverted` | `color.border.focus.inverted` |
 | `input.font-size.sm` | `text-input-font-size-sm` | `typography.label.font-size` |
 | `input.font-size.md` | `text-input-font-size-md` | `typography.label.font-size` |
 | `input.font-size.lg` | `text-input-font-size-lg` | `typography.body.font-size` |
@@ -246,6 +250,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `input.padding-x.lg` | `px-input-padding-x-lg` | `space.lg` |
 | `input.gap` | `gap-input-gap` | `space.sm` |
 | `input.focus-offset` | `outline-offset-input-focus-offset` | `space.2xs` |
+| `input.focus-gap.background.neutral` | `bg-input-focus-gap-background-neutral` | `color.background.neutral` |
 | `input.height.sm` | `h-input-height-sm` | `size.xl` |
 | `input.height.md` | `h-input-height-md` | `size.2xl` |
 | `input.height.lg` | `h-input-height-lg` | `size.3xl` |

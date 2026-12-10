@@ -71,9 +71,17 @@
       "$description": "Los bordes que identifican un control o su estado, sobre los fondos claros: el de un campo, el de un botón con contorno, el de un error, el anillo de foco. Sin color.border.neutral: es el borde de un contenedor, como una tarjeta, y es decoración (ADR-001, principio 3).",
       "foreground": "color.border.*",
       "except": [
-        "color.border.neutral"
+        "color.border.neutral",
+        "*.inverted"
       ],
       "background": "base",
+      "kind": "ui"
+    },
+    {
+      "id": "border-inverted-on-strong",
+      "$description": "Los bordes inverted, sobre los fondos fuertes: el anillo blanco que rodea al de foco es el que se tiene que ver sobre un relleno de color.",
+      "foreground": "color.border.*.inverted",
+      "background": "strong",
       "kind": "ui"
     },
     {

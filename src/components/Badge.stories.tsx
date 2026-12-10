@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendarEvent, IconCheck } from '@tabler/icons-react'
+import { tabThrough } from '../stories/keyboard'
 import { Badge } from './Badge'
+import { Button } from './Button'
 
 const meta = {
   title: 'Components/Badge',
@@ -72,4 +74,31 @@ export const WithDotAndIcon: Story = {
       </Badge>
     </div>
   ),
+}
+
+/**
+ * Keyboard test (docs/accesibilidad.md, rule 2). A badge only informs: it is
+ * not interactive, so Tab goes straight past it, from the button before to the
+ * button after.
+ */
+export const Keyboard: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-space-sm">
+      <Button variant="secondary">Antes</Button>
+      <Badge tone="success">Al día</Badge>
+      <Badge tone="warning" dot>
+        Por vencer
+      </Badge>
+      <Badge tone="info" icon={IconCalendarEvent}>
+        Turno confirmado
+      </Badge>
+      <Button variant="secondary">Después</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await tabThrough(
+      [canvas.getByRole('button', { name: 'Antes' }), canvas.getByRole('button', { name: 'Después' })],
+      'button',
+    )
+  },
 }

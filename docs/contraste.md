@@ -15,9 +15,10 @@ Quedan fuera de todas las reglas: `*.disabled`. Los estados deshabilitados no en
 | [`text-on-base`](#text-on-base) | text | 4,5 : 1 | 70 | 70 | 0 |
 | [`text-inverted-on-strong`](#text-inverted-on-strong) | text | 4,5 : 1 | 60 | 60 | 0 |
 | [`border-on-base`](#border-on-base) | ui | 3 : 1 | 70 | 70 | 0 |
+| [`border-inverted-on-strong`](#border-inverted-on-strong) | ui | 3 : 1 | 10 | 10 | 0 |
 | [`icon-on-base`](#icon-on-base) | ui | 3 : 1 | 70 | 70 | 0 |
 | [`icon-inverted-on-strong`](#icon-inverted-on-strong) | ui | 3 : 1 | 60 | 60 | 0 |
-| **Total** | | | **330** | **330** | **0** |
+| **Total** | | | **340** | **340** | **0** |
 
 ## Todas las parejas, por regla
 
@@ -173,7 +174,7 @@ Mínimo 4,5 : 1. Colores: `color.text.*.inverted`. Fondos: grupo `strong`.
 
 Los bordes que identifican un control o su estado, sobre los fondos claros: el de un campo, el de un botón con contorno, el de un error, el anillo de foco. Sin color.border.neutral: es el borde de un contenedor, como una tarjeta, y es decoración (ADR-001, principio 3).
 
-Mínimo 3 : 1. Colores: `color.border.*`, menos `color.border.neutral`. Fondos: grupo `base`.
+Mínimo 3 : 1. Colores: `color.border.*`, menos `color.border.neutral` y `*.inverted`. Fondos: grupo `base`.
 
 | Color | Fondo | Claro | Oscuro |
 |---|---|---|---|
@@ -247,6 +248,25 @@ Mínimo 3 : 1. Colores: `color.border.*`, menos `color.border.neutral`. Fondos: 
 | `color.border.focus` | `color.background.success.subtle` | ✅ 5,02 <sub>color.brand.600 / color.green.50</sub> | ✅ 5,56 <sub>color.brand.400 / color.green.950</sub> |
 | `color.border.focus` | `color.background.warning.subtle` | ✅ 4,95 <sub>color.brand.600 / color.orange.50</sub> | ✅ 5,84 <sub>color.brand.400 / color.orange.950</sub> |
 | `color.border.focus` | `color.background.error.subtle` | ✅ 4,81 <sub>color.brand.600 / color.red.50</sub> | ✅ 6,02 <sub>color.brand.400 / color.red.950</sub> |
+
+### border-inverted-on-strong
+
+Los bordes inverted, sobre los fondos fuertes: el anillo blanco que rodea al de foco es el que se tiene que ver sobre un relleno de color.
+
+Mínimo 3 : 1. Colores: `color.border.*.inverted`. Fondos: grupo `strong`.
+
+| Color | Fondo | Claro | Oscuro |
+|---|---|---|---|
+| `color.border.focus.inverted` | `color.background.neutral.inverted` | ✅ 17,91 <sub>color.white / color.neutral.900</sub> | ✅ 7,80 <sub>color.white / color.neutral.600</sub> |
+| `color.border.focus.inverted` | `color.background.brand` | ✅ 5,25 <sub>color.white / color.brand.600</sub> | ✅ 5,25 <sub>color.white / color.brand.600</sub> |
+| `color.border.focus.inverted` | `color.background.brand.hover` | ✅ 6,79 <sub>color.white / color.brand.700</sub> | ✅ 6,79 <sub>color.white / color.brand.700</sub> |
+| `color.border.focus.inverted` | `color.background.brand.pressed` | ✅ 8,78 <sub>color.white / color.brand.800</sub> | ✅ 8,78 <sub>color.white / color.brand.800</sub> |
+| `color.border.focus.inverted` | `color.background.info` | ✅ 5,25 <sub>color.white / color.blue.600</sub> | ✅ 5,25 <sub>color.white / color.blue.600</sub> |
+| `color.border.focus.inverted` | `color.background.success` | ✅ 4,94 <sub>color.white / color.green.700</sub> | ✅ 4,94 <sub>color.white / color.green.700</sub> |
+| `color.border.focus.inverted` | `color.background.warning` | ✅ 5,22 <sub>color.white / color.orange.700</sub> | ✅ 5,22 <sub>color.white / color.orange.700</sub> |
+| `color.border.focus.inverted` | `color.background.error` | ✅ 4,76 <sub>color.white / color.red.600</sub> | ✅ 4,76 <sub>color.white / color.red.600</sub> |
+| `color.border.focus.inverted` | `color.background.error.hover` | ✅ 6,42 <sub>color.white / color.red.700</sub> | ✅ 6,42 <sub>color.white / color.red.700</sub> |
+| `color.border.focus.inverted` | `color.background.error.pressed` | ✅ 8,37 <sub>color.white / color.red.800</sub> | ✅ 8,37 <sub>color.white / color.red.800</sub> |
 
 ### icon-on-base
 

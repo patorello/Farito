@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconDownload, IconPlus, IconSearch, IconTrash } from '@tabler/icons-react'
+import { useState } from 'react'
+import { expect, fn } from 'storybook/test'
+import { tabThrough } from '../stories/keyboard'
 import { Button } from './Button'
 
 const meta = {
@@ -87,4 +90,83 @@ export const FullWidth: Story = {
       </Button>
     </div>
   ),
+}
+
+/**
+ * Keyboard test (docs/accesibilidad.md, rule 2). Tab reaches every enabled
+ * button in reading order and skips the disabled one; each shows the double
+ * focus ring, also on a brand fill; Enter and Space press the button.
+ */
+export const Keyboard: Story = {
+  args: { onClick: fn() },
+  render: (args) => (
+    <div className="flex flex-col gap-space-md">
+      <div className="flex flex-wrap items-center gap-space-sm">
+        <Button onClick={args.onClick}>Guardar</Button>
+        <Button variant="secondary">Cancelar</Button>
+        <Button variant="ghost">Ver más</Button>
+        <Button variant="danger" icon={IconTrash}>
+          Eliminar
+        </Button>
+        <Button variant="secondary" icon={IconSearch} aria-label="Buscar" />
+        <Button disabled>Bloqueado</Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-space-sm rounded-radius-md bg-background-brand p-space-md">
+        <Button>Principal sobre marca</Button>
+        <Button variant="secondary">Secundario sobre marca</Button>
+      </div>
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const buttons = canvas.getAllByRole('button')
+    await tabThrough(
+      buttons.filter((button) => !(button as HTMLButtonElement).disabled),
+      'button',
+    )
+
+    const save = canvas.getByRole('button', { name: 'Guardar' })
+    save.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+    await userEvent.keyboard(' ')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}
+
+/** Saving with the keyboard: the button goes into loading and keeps the focus. */
+function SaveWithLoading({ onClick }: { onClick: () => void }) {
+  const [loading, setLoading] = useState(false)
+  return (
+    <Button
+      loading={loading}
+      onClick={() => {
+        onClick()
+        setLoading(true)
+      }}
+    >
+      {loading ? 'Guardando' : 'Guardar'}
+    </Button>
+  )
+}
+
+/**
+ * Keyboard test. While loading, the button stays focusable: whoever pressed it
+ * keeps their place, and pressing again does nothing.
+ */
+export const KeyboardWhileLoading: Story = {
+  args: { onClick: fn() },
+  render: (args) => <SaveWithLoading onClick={args.onClick as () => void} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button')
+    await tabThrough([button], 'button')
+    button.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    // The browser moves the focus away from a disabled element when it next
+    // paints, so check after two frames.
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    await expect(button).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
 }

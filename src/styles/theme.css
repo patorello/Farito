@@ -64,6 +64,7 @@
   --color-border-warning: var(--farito-semantic-color-border-warning);
   --color-border-error: var(--farito-semantic-color-border-error);
   --color-border-focus: var(--farito-semantic-color-border-focus);
+  --color-border-focus-inverted: var(--farito-semantic-color-border-focus-inverted);
   --text-display: var(--farito-semantic-typography-display-font-size);
   --text-display--line-height: var(--farito-semantic-typography-display-line-height);
   --text-display--font-weight: var(--farito-semantic-typography-display-font-weight);
@@ -149,6 +150,7 @@
   --spacing-button-icon-size-lg: var(--farito-component-button-icon-size-lg);
   --color-button-border-neutral-strong: var(--farito-component-button-border-neutral-strong);
   --color-button-border-focus: var(--farito-component-button-border-focus);
+  --color-button-border-focus-inverted: var(--farito-component-button-border-focus-inverted);
   --text-button-font-size-sm: var(--farito-component-button-font-size-sm);
   --text-button-font-size-md: var(--farito-component-button-font-size-md);
   --text-button-font-size-lg: var(--farito-component-button-font-size-lg);
@@ -161,6 +163,7 @@
   --spacing-button-padding-x-lg: var(--farito-component-button-padding-x-lg);
   --spacing-button-gap: var(--farito-component-button-gap);
   --outline-offset-button-focus-offset: var(--farito-component-button-focus-offset);
+  --color-button-focus-gap-background-neutral: var(--farito-component-button-focus-gap-background-neutral);
   --spacing-button-height-sm: var(--farito-component-button-height-sm);
   --spacing-button-height-md: var(--farito-component-button-height-md);
   --spacing-button-height-lg: var(--farito-component-button-height-lg);
@@ -174,6 +177,7 @@
   --color-input-border-neutral-strong: var(--farito-component-input-border-neutral-strong);
   --color-input-border-error: var(--farito-component-input-border-error);
   --color-input-border-focus: var(--farito-component-input-border-focus);
+  --color-input-border-focus-inverted: var(--farito-component-input-border-focus-inverted);
   --text-input-font-size-sm: var(--farito-component-input-font-size-sm);
   --text-input-font-size-md: var(--farito-component-input-font-size-md);
   --text-input-font-size-lg: var(--farito-component-input-font-size-lg);
@@ -186,6 +190,7 @@
   --spacing-input-padding-x-lg: var(--farito-component-input-padding-x-lg);
   --spacing-input-gap: var(--farito-component-input-gap);
   --outline-offset-input-focus-offset: var(--farito-component-input-focus-offset);
+  --color-input-focus-gap-background-neutral: var(--farito-component-input-focus-gap-background-neutral);
   --spacing-input-height-sm: var(--farito-component-input-height-sm);
   --spacing-input-height-md: var(--farito-component-input-height-md);
   --spacing-input-height-lg: var(--farito-component-input-height-lg);
