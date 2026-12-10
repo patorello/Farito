@@ -4,12 +4,12 @@ Una fila por componente de `src/components/`. Este archivo es la **fuente única
 
 Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
-| Componente | Storybook | Solo tokens | Teclado | Nombre accesible |
-|---|---|---|---|---|
-| Badge | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad |
+|---|---|---|---|---|---|
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Cómo leer la tabla
 
@@ -31,4 +31,11 @@ Las únicas clases de Tailwind que quedan son de colocación, que no son valores
 
 **Nombre accesible**: el componente cumple la regla de nombre accesible de [docs/accesibilidad.md](./accesibilidad.md): todo lo interactivo tiene un nombre que lee un lector de pantalla. Si el componente puede quedarse sin nombre, TypeScript no lo deja escribir así, y el panel Accessibility de sus historias en Storybook no marca ningún fallo. Card y Badge no son interactivos: no necesitan nombre propio, su texto se lee tal cual.
 
-A medida que el design system crezca se irán añadiendo otras columnas (tests, accesibilidad revisada, documentación de uso), siempre en este mismo archivo.
+**Accesibilidad**: el componente pasa las cuatro reglas de [docs/accesibilidad.md](./accesibilidad.md). Solo lleva ✅ si cumple las cuatro; si falla una, se queda en 🟨 aunque las otras tres estén bien.
+
+1. **Contraste**: sus parejas de colores pasan `npm run contrast` (resultado en [docs/contraste.md](./contraste.md)).
+2. **Teclado**: la columna Teclado de esta misma tabla.
+3. **Nombre accesible**: la columna Nombre accesible de esta misma tabla.
+4. **Lectura con lector de pantalla**: los encabezados van en orden sin saltarse niveles, los iconos con significado tienen texto alternativo y los decorativos están ocultos. Se comprueba en el panel Accessibility de sus historias en Storybook, que no marca ningún fallo, y recorriendo el árbol de accesibilidad del navegador.
+
+A medida que el design system crezca se irán añadiendo otras columnas (tests, documentación de uso), siempre en este mismo archivo.

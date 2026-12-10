@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ComponentType } from 'react'
+import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react'
 import type { IconProps } from '@tabler/icons-react'
 import { cn } from './cn'
 
@@ -14,6 +14,11 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
   icon?: ComponentType<IconProps>
   /** Coloured dot to the left of the label. An alternative to the icon. */
   dot?: boolean
+  /**
+   * The label. Required: the icon and the dot are hidden from screen readers,
+   * so without text a badge would say nothing (docs/accesibilidad.md, rule 4).
+   */
+  children: ReactNode
 }
 
 // Every value comes from the badge's component tokens (tokens/tokens.json,
