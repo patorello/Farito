@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato de componente de Farito DS",
+  "description": "Qué es un componente, cómo se usa y quién puede cambiarlo. Un contrato por componente de src/components/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "file",
+    "import",
+    "purpose",
+    "neverUseFor",
+    "props",
+    "states",
+    "anatomy",
+    "tokens",
+    "a11y",
+    "usage",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Ruta a este esquema, para que el editor valide el contrato mientras se escribe.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Nombre del componente, igual que en el código.",
+      "$ref": "#/$defs/componentName"
+    },
+    "file": {
+      "description": "Archivo donde vive el componente.",
+      "type": "string",
+      "pattern": "^src/components/[A-Z][A-Za-z0-9]*\\.tsx$"
+    },
+    "import": {
+      "description": "La línea con la que se importa, lista para copiar.",
+      "type": "string",
+      "pattern": "^import \\{ .+ \\} from '.+'$"
+    },
+    "purpose": {
+      "description": "Para qué sirve, en una o dos frases.",
+      "$ref": "#/$defs/text"
+    },
+    "neverUseFor": {
+      "description": "Casos en los que no se usa nunca, aunque parezca que encaja.",
+      "$ref": "#/$defs/textList"
+    },
+    "props": {
+      "description": "Las props que acepta.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "states": {
+      "description": "Los estados en los que puede estar.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intrinsic",
+        "authored"
+      ],
+      "properties": {
+        "intrinsic": {
+          "description": "Estados que aparecen solos por la interacción: hover, foco, pulsado.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/intrinsicState"
+          }
+        },
+        "authored": {
+          "description": "Estados que decide quien usa el componente, con una prop: cargando, error, desactivado.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authoredState"
+          }
+        }
+      }
+    },
+    "anatomy": {
+      "description": "Las partes que lo forman, en orden de lectura.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/anatomyPart"
+      }
+    },
+    "tokens": {
+      "description": "Los tokens de la capa component de tokens/tokens.json que usa.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "description": "Nombre del token como en docs/tokens.md, sin 'component.' ni '$root': button.background.brand.",
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+      }
+    },
+    "a11y": {
+      "description": "Cómo cumple las reglas de docs/accesibilidad.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "keyboard",
+        "notes"
+      ],
+      "properties": {
+        "role": {
+          "description": "Rol que anuncia el lector de pantalla (button, textbox…). null si no tiene rol propio.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "keyboard": {
+          "description": "Teclas que responde y qué hace cada una. Vacío si no es interactivo.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/keyboardBinding"
+          }
+        },
+        "notes": {
+          "description": "Lo que hay que saber para que siga siendo accesible: nombre obligatorio, qué se oculta, qué se anuncia.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "usage": {
+      "description": "Si sirve en cualquier pantalla o solo en algunas.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope"
+          ],
+          "properties": {
+            "scope": {
+              "description": "Sirve en cualquier pantalla.",
+              "const": "general"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "where"
+          ],
+          "properties": {
+            "scope": {
+              "description": "Solo sirve en las pantallas de 'where'.",
+              "const": "specific"
+            },
+            "where": {
+              "description": "Dónde tiene sentido.",
+              "$ref": "#/$defs/textList"
+            }
+          }
+        }
+      ]
+    },
+    "governance": {
+      "description": "Qué puede cambiar cada pantalla por su cuenta y qué tiene que pasar por el design system.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mayExtendLocally",
+        "mustEscalateToDS"
+      ],
+      "properties": {
+        "mayExtendLocally": {
+          "description": "Lo que una pantalla puede ajustar sin pedir permiso.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "mustEscalateToDS": {
+          "description": "Lo que solo se cambia con una PR al design system.",
+          "$ref": "#/$defs/textList"
+        }
+      }
+    },
+    "composedOf": {
+      "description": "Otros componentes de Farito DS que usa por dentro.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/componentName"
+      }
+    },
+    "exceptions": {
+      "description": "Reglas del design system que este componente no cumple, y por qué.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/exception"
+      }
+    },
+    "guidelines": {
+      "description": "Cómo se usa bien y cómo se combina con otros componentes.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "do": {
+          "description": "Buenas prácticas.",
+          "$ref": "#/$defs/textList"
+        },
+        "dont": {
+          "description": "Errores habituales que hay que evitar.",
+          "$ref": "#/$defs/textList"
+        },
+        "combinations": {
+          "description": "Cómo convive con otros componentes.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/combination"
+          }
+        }
+      }
+    },
+    "content": {
+      "description": "Cómo se escribe el texto que muestra.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "rules": {
+          "description": "Reglas de redacción: largo, tono, mayúsculas, verbos.",
+          "$ref": "#/$defs/textList"
+        },
+        "examples": {
+          "description": "Ejemplos de texto bien y mal escrito.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/contentExample"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "description": "Texto libre, no vacío.",
+      "type": "string",
+      "minLength": 1
+    },
+    "textList": {
+      "description": "Lista de textos, con al menos uno.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "componentName": {
+      "description": "Nombre de un componente, en PascalCase.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "prop": {
+      "description": "Una prop del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "default",
+        "required",
+        "description",
+        "inherited"
+      ],
+      "properties": {
+        "name": {
+          "description": "Nombre de la prop.",
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$"
+        },
+        "type": {
+          "description": "Su tipo, como está en TypeScript: 'primary' | 'secondary', boolean, ReactNode.",
+          "$ref": "#/$defs/text"
+        },
+        "default": {
+          "description": "Valor que toma si no se pasa. null si no tiene."
+        },
+        "required": {
+          "description": "true si el componente no se puede usar sin ella.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Qué hace, en una frase.",
+          "$ref": "#/$defs/text"
+        },
+        "inherited": {
+          "description": "true si viene de HTML (onClick, disabled, aria-label) y no la inventamos nosotros.",
+          "type": "boolean"
+        }
+      }
+    },
+    "intrinsicState": {
+      "description": "Un estado que aparece solo.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado: hover, focus, pressed.",
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "description": "Cuándo aparece y cómo se ve.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "authoredState": {
+      "description": "Un estado que se activa con una prop.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "prop",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado: loading, error, disabled.",
+          "$ref": "#/$defs/text"
+        },
+        "prop": {
+          "description": "La prop que lo activa.",
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "description": "Cuándo usarlo y qué cambia.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "anatomyPart": {
+      "description": "Una parte del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "element",
+        "optional",
+        "description"
+      ],
+      "properties": {
+        "part": {
+          "description": "Nombre de la parte: label, icon, hint.",
+          "$ref": "#/$defs/text"
+        },
+        "element": {
+          "description": "Elemento HTML o componente que la dibuja: button, span, svg.",
+          "$ref": "#/$defs/text"
+        },
+        "optional": {
+          "description": "true si puede no estar.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Qué es y qué muestra.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "keyboardBinding": {
+      "description": "Una tecla o combinación y lo que hace.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keys",
+        "action"
+      ],
+      "properties": {
+        "keys": {
+          "description": "Tecla o teclas: Tab, Enter, Espacio, Shift + Tab.",
+          "$ref": "#/$defs/text"
+        },
+        "action": {
+          "description": "Qué pasa al pulsarla.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "exception": {
+      "description": "Una regla que no se cumple.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "reason"
+      ],
+      "properties": {
+        "rule": {
+          "description": "Qué regla no cumple.",
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "description": "Por qué está bien que no la cumpla.",
+          "$ref": "#/$defs/text"
+        },
+        "adr": {
+          "description": "ADR que lo decide, si lo hay.",
+          "type": "string",
+          "pattern": "^docs/adr/[0-9]{3}-[a-z0-9-]+\\.md$"
+        }
+      }
+    },
+    "combination": {
+      "description": "Cómo se combina con otro componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "with",
+        "how"
+      ],
+      "properties": {
+        "with": {
+          "description": "El otro componente.",
+          "$ref": "#/$defs/componentName"
+        },
+        "how": {
+          "description": "Cómo se usan juntos.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "contentExample": {
+      "description": "Un ejemplo de texto.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "good",
+        "bad"
+      ],
+      "properties": {
+        "good": {
+          "description": "Cómo se escribe.",
+          "$ref": "#/$defs/text"
+        },
+        "bad": {
+          "description": "Cómo no.",
+          "$ref": "#/$defs/text"
+        },
+        "why": {
+          "description": "Por qué uno sí y el otro no.",
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}
