@@ -1,0 +1,196 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card } from './components'",
+  "purpose": "Caja con borde que agrupa contenido que va junto: una cita, una receta, un resultado de análisis.",
+  "neverUseFor": [
+    "Hacer clickeable la caja entera: Card no es interactiva. La acción va en un Button, en action o en footer.",
+    "Cambiarle el fondo o el borde por fuera para convertirla en otra cosa, como un aviso: eso se pide al design system.",
+    "Dividir la página en secciones: para eso están los encabezados y el layout de la pantalla."
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Encabezado de la tarjeta. No es el atributo title de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Línea de contexto debajo del encabezado.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "ComponentType<IconProps>",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler junto al encabezado.",
+      "inherited": false
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Lado derecho del encabezado: un botón, un badge.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Zona de abajo, separada por una línea.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4",
+      "default": 3,
+      "required": false,
+      "description": "Nivel del encabezado, para que siga el orden de la página.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "El contenido principal.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre la caja. Solo para colocarla, no para cambiar su aspecto.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "La caja: fondo, borde y radio."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": true,
+      "description": "Encabezado. Aparece si hay title, description o action."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler)",
+      "optional": true,
+      "description": "Icono junto al encabezado. Oculto para el lector."
+    },
+    {
+      "part": "title",
+      "element": "h2 | h3 | h4",
+      "optional": true,
+      "description": "El encabezado, en el nivel de headingLevel."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Línea de contexto debajo del encabezado."
+    },
+    {
+      "part": "action",
+      "element": "div",
+      "optional": true,
+      "description": "Lado derecho del encabezado."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "El contenido principal."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Zona de abajo. La línea de arriba solo aparece si hay algo encima."
+    }
+  ],
+  "tokens": [
+    "card.background.neutral",
+    "card.border.neutral",
+    "card.padding",
+    "card.gap",
+    "card.radius",
+    "card.border-width.default",
+    "card.header.gap",
+    "card.icon.brand",
+    "card.icon.gap",
+    "card.icon.size",
+    "card.icon.margin-top",
+    "card.title.text.neutral",
+    "card.title.font-size",
+    "card.title.line-height",
+    "card.title.font-weight",
+    "card.description.text.neutral.subtle",
+    "card.description.font-size",
+    "card.description.line-height",
+    "card.description.font-weight",
+    "card.description.margin-top",
+    "card.body.text.neutral",
+    "card.body.font-size",
+    "card.body.line-height",
+    "card.body.font-weight",
+    "card.footer.border.neutral",
+    "card.footer.padding-y",
+    "card.footer.border-width.default"
+  ],
+  "a11y": {
+    "role": null,
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "La tarjeta no recibe el foco. Tab recorre lo interactivo que lleva dentro en orden de lectura: acción del encabezado, cuerpo y pie."
+      }
+    ],
+    "notes": [
+      "Encabezados (regla 4): el título es un encabezado de verdad, h3 por defecto. Con headingLevel se elige h2, h3 o h4 para que la página no salte niveles.",
+      "Iconos (regla 4): el icono del encabezado es decorativo y está oculto con aria-hidden: el título ya dice lo mismo.",
+      "Nombre accesible (regla 3): Card no es interactiva y no necesita nombre propio. Los botones que lleva dentro tienen el suyo.",
+      "Teclado (regla 2): la historia Keyboard comprueba que Tab pasa por Editar, Ver la orden, Confirmar y Cambiar fecha en ese orden, con el anillo doble. Pasa en modo claro y oscuro.",
+      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. Título, descripción, cuerpo e icono pasan sobre el fondo de la tarjeta.",
+      "El borde de la caja y la línea del pie usan color.border.neutral, que la regla border-on-base deja fuera a propósito: es un borde decorativo y la tarjeta se reconoce por su encabezado.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir qué partes lleva: encabezado, cuerpo, pie.",
+      "Poner cualquier componente de Farito DS en action, children o footer.",
+      "Elegir headingLevel según la página.",
+      "Colocarla con className: márgenes, ancho o lugar en la grilla."
+    ],
+    "mustEscalateToDS": [
+      "Fondos, bordes o tonos distintos, por ejemplo una tarjeta de aviso.",
+      "Rellenos, radios o tipografía distintos de sus tokens.",
+      "Hacerla clickeable entera.",
+      "Iconos que no sean de Tabler."
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Button",
+  "file": "src/components/Button.tsx",
+  "import": "import { Button } from './components'",
+  "purpose": "Lanza una acción en la misma pantalla: guardar, confirmar, borrar, buscar.",
+  "neverUseFor": [
+    "Ir a otra página o abrir un enlace: eso es un enlace (<a>), que el lector de pantalla anuncia distinto.",
+    "Mostrar un estado, como «Al día» o «Por vencer»: eso es Badge.",
+    "Hacer clickeable una tarjeta entera: la acción va en un Button dentro de la Card."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "El texto del botón. Obligatorio si no hay aria-label ni aria-labelledby.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "default": "primary",
+      "required": false,
+      "description": "Cuánto peso visual tiene: primary para la acción principal, secondary y ghost para las demás, danger para lo que borra o no se puede deshacer.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño: alto, relleno, texto e icono.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "ComponentType<IconProps>",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler. Se pasa el componente, no el elemento: icon={IconPlus}.",
+      "inherited": false
+    },
+    {
+      "name": "iconPosition",
+      "type": "'left' | 'right'",
+      "default": "left",
+      "required": false,
+      "description": "De qué lado del texto va el icono.",
+      "inherited": false
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Muestra el círculo que gira y bloquea el botón mientras la acción está en curso, sin quitarle el foco.",
+      "inherited": false
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Ocupa todo el ancho disponible.",
+      "inherited": false
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Lo desactiva: no se puede pulsar y sale del recorrido con Tab.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "button",
+      "required": false,
+      "description": "Tipo de botón de HTML. Por defecto button, para que no envíe un formulario sin querer.",
+      "inherited": true
+    },
+    {
+      "name": "onClick",
+      "type": "(event: MouseEvent<HTMLButtonElement>) => void",
+      "default": null,
+      "required": false,
+      "description": "Qué hace al pulsarlo. No se llama mientras loading está activo.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre para el lector de pantalla. Obligatorio si el botón es solo un icono.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id del elemento que le da nombre, en lugar de aria-label.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre el <button>. Solo para colocarlo, no para cambiar su aspecto.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "El puntero está encima: el fondo cambia al token hover de su variante. ghost, que no tiene fondo, gana uno."
+      },
+      {
+        "name": "pressed",
+        "description": "Se está pulsando: el fondo cambia al token pressed de su variante."
+      },
+      {
+        "name": "focus-visible",
+        "description": "Tiene el foco del teclado: aparece el anillo de foco doble. Con el ratón no aparece."
+      }
+    ],
+    "authored": [
+      {
+        "name": "loading",
+        "prop": "loading",
+        "description": "Acción en curso. Cambia el icono por un círculo que gira, ignora los clics, se ve bloqueado y conserva el foco."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "No se puede usar todavía. Fondo y texto grises, sin foco."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "button",
+      "optional": false,
+      "description": "El botón en sí: fondo, borde (solo en secondary) y anillo de foco."
+    },
+    {
+      "part": "leadingIcon",
+      "element": "svg (icono de Tabler)",
+      "optional": true,
+      "description": "Icono a la izquierda del texto. Oculto para el lector."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": true,
+      "description": "Lo que dice el botón. Falta solo en los botones de icono, que llevan aria-label."
+    },
+    {
+      "part": "trailingIcon",
+      "element": "svg (icono de Tabler)",
+      "optional": true,
+      "description": "Icono a la derecha del texto, con iconPosition='right'. Oculto para el lector."
+    },
+    {
+      "part": "spinner",
+      "element": "svg (IconLoader2)",
+      "optional": true,
+      "description": "Círculo que gira mientras carga. Ocupa el lugar del icono. Oculto para el lector."
+    },
+    {
+      "part": "loadingText",
+      "element": "span.sr-only",
+      "optional": true,
+      "description": "Texto invisible «(cargando)», o «Cargando» si el botón no tiene texto, que el lector anuncia mientras carga."
+    }
+  ],
+  "tokens": [
+    "button.background.brand",
+    "button.background.brand.hover",
+    "button.background.brand.pressed",
+    "button.background.neutral",
+    "button.background.neutral.hover",
+    "button.background.neutral.pressed",
+    "button.background.neutral.disabled",
+    "button.background.error",
+    "button.background.error.hover",
+    "button.background.error.pressed",
+    "button.text.brand.inverted",
+    "button.text.neutral",
+    "button.text.neutral.disabled",
+    "button.text.error.inverted",
+    "button.icon.brand.inverted",
+    "button.icon.neutral",
+    "button.icon.neutral.disabled",
+    "button.icon.error.inverted",
+    "button.icon.size.sm",
+    "button.icon.size.md",
+    "button.icon.size.lg",
+    "button.border.neutral.strong",
+    "button.border.focus",
+    "button.border.focus.inverted",
+    "button.font-size.sm",
+    "button.font-size.md",
+    "button.font-size.lg",
+    "button.line-height.sm",
+    "button.line-height.md",
+    "button.line-height.lg",
+    "button.font-weight",
+    "button.padding-x.sm",
+    "button.padding-x.md",
+    "button.padding-x.lg",
+    "button.gap",
+    "button.focus-offset",
+    "button.focus-gap.background.neutral",
+    "button.height.sm",
+    "button.height.md",
+    "button.height.lg",
+    "button.radius",
+    "button.border-width.default",
+    "button.border-width.focus"
+  ],
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Lleva el foco al botón y muestra el anillo de foco doble. Los botones desactivados se saltan."
+      },
+      {
+        "keys": "Shift + Tab",
+        "action": "Vuelve al elemento anterior."
+      },
+      {
+        "keys": "Enter",
+        "action": "Pulsa el botón."
+      },
+      {
+        "keys": "Espacio",
+        "action": "Pulsa el botón."
+      },
+      {
+        "keys": "Enter o Espacio mientras carga",
+        "action": "No hace nada: la acción no se repite y el foco se queda en el botón."
+      }
+    ],
+    "notes": [
+      "Nombre accesible (regla 3): el texto visible o, si es solo un icono, aria-label o aria-labelledby. TypeScript no deja escribir un botón sin ninguno.",
+      "Iconos (regla 4): el icono y el círculo que gira están ocultos con aria-hidden. Mientras carga, el nombre suma «(cargando)»: «Guardar (cargando)», o «Buscar (cargando)» con aria-label.",
+      "Con aria-labelledby, el nombre no suma «(cargando)»: solo queda aria-busy, que muchos lectores no anuncian.",
+      "Cargando no es desactivado: usa aria-disabled y aria-busy en vez de disabled, para no perder el foco. Lo comprueba la historia KeyboardWhileLoading.",
+      "Teclado (regla 2): la historia Keyboard recorre todas las variantes con Tab, comprueba el anillo doble sobre fondo claro y sobre fondo de marca, y pulsa con Enter y Espacio. Pasa en modo claro y oscuro.",
+      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. El texto y el icono de primary y danger pasan sobre su fondo en reposo, hover y pressed; los de secondary y ghost, sobre fondo neutro y sobre la página. El estado desactivado queda fuera de la regla, como dice docs/accesibilidad.md.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir variante, tamaño e icono de Tabler.",
+      "Colocarlo con className: márgenes, alineación o ancho dentro del layout de la pantalla."
+    ],
+    "mustEscalateToDS": [
+      "Variantes o tamaños nuevos.",
+      "Colores, alturas, radios o tipografía distintos de sus tokens.",
+      "Cambiar el anillo de foco o el comportamiento mientras carga.",
+      "Iconos que no sean de Tabler."
+    ]
+  }
+}

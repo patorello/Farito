@@ -1,0 +1,157 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from './components'",
+  "purpose": "Etiqueta corta que marca el estado de algo: al día, por vencer, turno confirmado.",
+  "neverUseFor": [
+    "Lanzar una acción: no es interactivo. Para eso, Button.",
+    "Marcar un estado solo con color, punto o icono: siempre lleva texto.",
+    "Frases largas: el texto no salta de línea."
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "El texto. Obligatorio: el icono y el punto están ocultos para el lector.",
+      "inherited": false
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      "default": "neutral",
+      "required": false,
+      "description": "Qué tipo de estado comunica.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño: alto, relleno y separación.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "ComponentType<IconProps>",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler delante del texto. No se muestra si dot está activo.",
+      "inherited": false
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Punto de color delante del texto, en lugar del icono.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre la etiqueta. Solo para colocarla.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "span",
+      "optional": false,
+      "description": "La etiqueta: fondo, borde y radio según el tono."
+    },
+    {
+      "part": "dot",
+      "element": "span",
+      "optional": true,
+      "description": "Punto de color. Oculto para el lector."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler)",
+      "optional": true,
+      "description": "Icono delante del texto, del color del texto. Oculto para el lector."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": false,
+      "description": "Lo que dice la etiqueta."
+    }
+  ],
+  "tokens": [
+    "badge.background.neutral.strong",
+    "badge.background.info.subtle",
+    "badge.background.success.subtle",
+    "badge.background.warning.subtle",
+    "badge.background.error.subtle",
+    "badge.text.neutral",
+    "badge.text.info",
+    "badge.text.success",
+    "badge.text.warning",
+    "badge.text.error",
+    "badge.border.neutral",
+    "badge.border.info",
+    "badge.border.success",
+    "badge.border.warning",
+    "badge.border.error",
+    "badge.font-size",
+    "badge.line-height",
+    "badge.font-weight",
+    "badge.padding-x.sm",
+    "badge.padding-x.md",
+    "badge.gap.sm",
+    "badge.gap.md",
+    "badge.height.sm",
+    "badge.height.md",
+    "badge.icon.size",
+    "badge.radius",
+    "badge.border-width.default",
+    "badge.dot.icon.neutral.subtle",
+    "badge.dot.icon.info",
+    "badge.dot.icon.success",
+    "badge.dot.icon.warning",
+    "badge.dot.icon.error",
+    "badge.dot.size",
+    "badge.dot.radius"
+  ],
+  "a11y": {
+    "role": null,
+    "keyboard": [],
+    "notes": [
+      "No es interactivo: Tab lo salta. Lo comprueba la historia Keyboard, que pasa de un botón antes a un botón después sin detenerse en tres badges. Pasa en modo claro y oscuro.",
+      "Lectura (regla 4): el punto y el icono están ocultos con aria-hidden, así que el texto es obligatorio. TypeScript no deja escribir un badge sin texto.",
+      "El color nunca va solo: el texto dice el estado, para quien no distingue colores.",
+      "Si el estado cambia mientras la persona está en la pantalla, el badge no lo anuncia: hace falta una región viva (aria-live) en la pantalla.",
+      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. El texto y el punto de cada tono pasan sobre su fondo; los bordes de info, success, warning y danger, sobre la página.",
+      "El borde del tono neutral usa color.border.neutral, que la regla border-on-base deja fuera a propósito: el badge se reconoce por su fondo y su texto.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir tono, tamaño, icono de Tabler o punto.",
+      "Escribir el texto.",
+      "Colocarlo con className: márgenes o alineación."
+    ],
+    "mustEscalateToDS": [
+      "Tonos o tamaños nuevos.",
+      "Colores, alturas, radios o tipografía distintos de sus tokens.",
+      "Badges sin texto o clickeables.",
+      "Iconos que no sean de Tabler."
+    ]
+  }
+}

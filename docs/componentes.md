@@ -4,12 +4,12 @@ Una fila por componente de `src/components/`. Este archivo es la **fuente única
 
 Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
-| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad |
-|---|---|---|---|---|---|
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad | Contrato |
+|---|---|---|---|---|---|---|
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Cómo leer la tabla
 
@@ -37,5 +37,7 @@ Las únicas clases de Tailwind que quedan son de colocación, que no son valores
 2. **Teclado**: la columna Teclado de esta misma tabla.
 3. **Nombre accesible**: la columna Nombre accesible de esta misma tabla.
 4. **Lectura con lector de pantalla**: los encabezados van en orden sin saltarse niveles, los iconos con significado tienen texto alternativo y los decorativos están ocultos. Se comprueba en el panel Accessibility de sus historias en Storybook, que no marca ningún fallo, y recorriendo el árbol de accesibilidad del navegador.
+
+**Contrato**: el componente tiene su contrato en `contracts/`, con el nombre del componente en minúsculas (`contracts/button.json`). El contrato dice para qué sirve y para qué no, sus props, estados y partes, qué tokens usa, cómo cumple la accesibilidad y qué puede cambiar una pantalla por su cuenta. Lleva ✅ si cumple [`contracts/contract.schema.json`](../contracts/contract.schema.json) y todos los tokens de su campo `tokens` existen en `tokens/tokens.json`. Los campos opcionales `guidelines` y `content` todavía no están escritos en ninguno.
 
 A medida que el design system crezca se irán añadiendo otras columnas (tests, documentación de uso), siempre en este mismo archivo.
