@@ -1,0 +1,285 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Input",
+  "file": "src/components/Input.tsx",
+  "import": "import { Input } from './components'",
+  "purpose": "Campo de una línea para escribir texto, con su etiqueta, su nota de ayuda y su mensaje de error.",
+  "neverUseFor": [
+    "Texto de varias líneas, como las notas de una consulta: hace falta un área de texto.",
+    "Elegir entre opciones cerradas, como una especialidad médica: eso es una lista de opciones, no un campo libre.",
+    "Mostrar un dato que no se puede cambiar: se muestra como texto, no como un campo desactivado."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Etiqueta visible encima del campo. Obligatoria si no hay aria-label ni aria-labelledby.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nota de ayuda debajo del campo. Se oculta mientras hay error.",
+      "inherited": false
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Mensaje de error. Si está, el campo se marca como inválido y el mensaje reemplaza a la nota.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "ComponentType<IconProps>",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler dentro del campo, a la izquierda.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño: alto, relleno, texto e icono.",
+      "inherited": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id del campo. Si no se pasa, se genera uno para unir la etiqueta y los mensajes.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "default": "text",
+      "required": false,
+      "description": "Tipo de campo de HTML: text, email, tel, search…",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo de lo que se escribe. Desaparece al escribir: no reemplaza a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Campo obligatorio: muestra un asterisco y el lector lo anuncia como obligatorio.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Lo desactiva: no se puede escribir y sale del recorrido con Tab.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre para el lector de pantalla cuando no hay etiqueta visible.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id del elemento que le da nombre, en lugar de label o aria-label.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre el <input>, no sobre el bloque entero. Solo para colocarlo.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "Tiene el foco del teclado: aparece el anillo de foco doble."
+      },
+      {
+        "name": "placeholder",
+        "description": "Está vacío y tiene placeholder: se ve el ejemplo en gris."
+      }
+    ],
+    "authored": [
+      {
+        "name": "error",
+        "prop": "error",
+        "description": "Lo escrito no vale. Borde de error, mensaje con icono debajo y aria-invalid."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "No se puede escribir. Fondo, texto e icono grises."
+      },
+      {
+        "name": "required",
+        "prop": "required",
+        "description": "Hay que completarlo. Asterisco junto a la etiqueta."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "Bloque que apila etiqueta, campo y mensaje."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": true,
+      "description": "Etiqueta visible, unida al campo con for e id."
+    },
+    {
+      "part": "requiredMark",
+      "element": "span",
+      "optional": true,
+      "description": "Asterisco de obligatorio. Oculto para el lector, que ya lo sabe por required."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler)",
+      "optional": true,
+      "description": "Icono dentro del campo, a la izquierda. Oculto para el lector."
+    },
+    {
+      "part": "field",
+      "element": "input",
+      "optional": false,
+      "description": "El campo donde se escribe."
+    },
+    {
+      "part": "supportText",
+      "element": "p",
+      "optional": true,
+      "description": "Nota de ayuda o mensaje de error, unido al campo con aria-describedby."
+    },
+    {
+      "part": "errorIcon",
+      "element": "svg (IconAlertCircle)",
+      "optional": true,
+      "description": "Icono delante del mensaje de error. Oculto para el lector: el texto ya lo dice."
+    }
+  ],
+  "tokens": [
+    "input.background.neutral",
+    "input.background.neutral.disabled",
+    "input.text.neutral",
+    "input.text.neutral.disabled",
+    "input.border.neutral.strong",
+    "input.border.error",
+    "input.border.focus",
+    "input.border.focus.inverted",
+    "input.font-size.sm",
+    "input.font-size.md",
+    "input.font-size.lg",
+    "input.line-height.sm",
+    "input.line-height.md",
+    "input.line-height.lg",
+    "input.font-weight",
+    "input.padding-x.sm",
+    "input.padding-x.md",
+    "input.padding-x.lg",
+    "input.gap",
+    "input.focus-offset",
+    "input.focus-gap.background.neutral",
+    "input.height.sm",
+    "input.height.md",
+    "input.height.lg",
+    "input.radius",
+    "input.border-width.default",
+    "input.border-width.focus",
+    "input.placeholder.text.neutral.subtle",
+    "input.icon.neutral.subtle",
+    "input.icon.neutral.disabled",
+    "input.icon.gap",
+    "input.icon.size.sm",
+    "input.icon.size.md",
+    "input.icon.size.lg",
+    "input.label.text.neutral",
+    "input.label.font-size",
+    "input.label.line-height",
+    "input.label.font-weight",
+    "input.required.text.neutral.subtle",
+    "input.required.margin-left",
+    "input.hint.text.neutral.subtle",
+    "input.hint.text.error",
+    "input.hint.icon.error",
+    "input.hint.icon.size",
+    "input.hint.font-size",
+    "input.hint.line-height",
+    "input.hint.font-weight",
+    "input.hint.gap"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Lleva el foco al campo y muestra el anillo de foco doble. Los campos desactivados se saltan."
+      },
+      {
+        "keys": "Shift + Tab",
+        "action": "Vuelve al elemento anterior."
+      },
+      {
+        "keys": "Letras y números",
+        "action": "Escriben en el campo."
+      }
+    ],
+    "notes": [
+      "El rol depende de type: textbox para text, email o tel; searchbox para search; spinbutton para number.",
+      "Nombre accesible (regla 3): la etiqueta visible o, si el diseño no tiene lugar para ella, aria-label o aria-labelledby. El placeholder no cuenta como nombre. TypeScript no deja escribir un campo sin ninguno.",
+      "El error no se comunica solo con color: el mensaje cambia, aparece el icono y el campo lleva aria-invalid. El mensaje o la nota se leen al entrar al campo gracias a aria-describedby.",
+      "No pasar aria-describedby ni aria-invalid desde fuera: reemplazan los que pone el componente y el lector deja de leer la nota o el error.",
+      "Iconos (regla 4): el icono del campo, el del error y el asterisco están ocultos con aria-hidden.",
+      "Teclado (regla 2): la historia Keyboard recorre con Tab cinco campos (con icono, con error y uno desactivado que se salta), comprueba el anillo doble y escribe en uno. Pasa en modo claro y oscuro.",
+      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. Texto, placeholder, etiqueta, nota y error pasan sobre el fondo del campo o de la página; el icono y los bordes (normal, error y foco) también. El estado desactivado queda fuera de la regla.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir tamaño, icono de Tabler y type.",
+      "Escribir la etiqueta, la nota, el error y el placeholder.",
+      "Colocarlo con className: márgenes o alineación del campo."
+    ],
+    "mustEscalateToDS": [
+      "Tamaños o estados nuevos.",
+      "Colores, alturas, radios o tipografía distintos de sus tokens.",
+      "Cambiar cómo se muestra o se anuncia el error.",
+      "Cambiar el anillo de foco.",
+      "Iconos que no sean de Tabler."
+    ]
+  }
+}
