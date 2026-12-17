@@ -71,9 +71,11 @@ Si HTML ya tiene un nombre para algo, se usa ese nombre, con el mismo significad
 
 Son los dos únicos casos. Ningún otro componente usa un atributo de HTML con otro significado.
 
-### En Figma, un icono que se puede quitar lleva dos propiedades
+### En Figma, el mismo nombre
 
-En el código hay una sola prop: si se pasa un icono, aparece, y si no, no. En Figma hacen falta dos propiedades:
+Las propiedades de los componentes de Figma se llaman igual que sus props, y sus opciones igual que sus valores. Este mapa vale también para Figma: lo que está prohibido en el código también lo está como propiedad.
+
+La única diferencia es un icono que se puede quitar. En el código hay una sola prop: si se pasa un icono, aparece, y si no, no. En Figma hacen falta dos propiedades:
 
 | Propiedad en Figma | Tipo | Qué hace |
 |---|---|---|
