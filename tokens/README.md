@@ -208,7 +208,7 @@ La talla dice **cuánto**, no dónde: `space.md` son 12px se usen donde se usen.
 
 ## El modo oscuro
 
-Cada color semántico guarda dos valores: el de modo claro, en `$value`, y el de modo oscuro, en `$extensions.mode.dark`. Los dos son un alias a un primitivo. La decisión y sus alternativas están en el [ADR-002](../docs/adr/002-modo-oscuro.md).
+Cada color semántico guarda dos valores: el de modo claro, en `$value`, y el de modo oscuro, en `$extensions.mode.dark`. Los dos son un alias a un primitivo.
 
 ```json
 "inverted": {

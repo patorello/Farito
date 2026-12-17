@@ -23,7 +23,7 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
 
 // Every value comes from the badge's component tokens (tokens/tokens.json,
 // classes listed in docs/tokens.md). Dark mode needs no classes of its own:
-// the tokens change value with the system setting (ADR-002).
+// the tokens change value with the system setting (tokens/README.md).
 const TONES: Record<BadgeTone, string> = {
   neutral: 'bg-badge-background-neutral-strong text-badge-text-neutral border-badge-border-neutral',
   info: 'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info',

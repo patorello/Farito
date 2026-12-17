@@ -36,7 +36,7 @@ Tres reglas:
 | ADR | Qué decide |
 |---|---|
 | [ADR-001 · Alcance y principios](./docs/adr/001-alcance.md) | Qué cubre Farito DS y qué queda fuera, la tecnología, y los cinco principios con los que se construye |
-| [ADR-002 · El modo oscuro en los tokens](./docs/adr/002-modo-oscuro.md) | Cómo se guarda el modo oscuro: cada color semántico lleva su valor oscuro en el mismo token, y los componentes lo heredan sin escribir `dark:`. **Propuesto** |
+| [ADR-002 · Cómo se nombran las props](./docs/adr/002-api.md) | Un nombre por idea, igual en todos los componentes, según [docs/prop-map.md](./docs/prop-map.md): el que un agente escribiría por defecto. Los atributos de HTML no se renombran, y un nombre nuevo lo propone quien lo necesita y lo decide quien mantiene el design system |
 
 ### Si este archivo y un ADR no dicen lo mismo
 
