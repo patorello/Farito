@@ -31,7 +31,7 @@ interface InputOwnProps
 
 // Every value comes from the input's component tokens (tokens/tokens.json,
 // classes listed in docs/tokens.md). Dark mode needs no classes of its own:
-// the tokens change value with the system setting (ADR-002).
+// the tokens change value with the system setting (tokens/README.md).
 const SIZES: Record<InputSize, string> = {
   sm: 'h-input-height-sm text-input-font-size-sm leading-input-line-height-sm',
   md: 'h-input-height-md text-input-font-size-md leading-input-line-height-md',

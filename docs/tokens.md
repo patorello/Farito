@@ -25,7 +25,7 @@ En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `
 
 "Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.
 
-**Modo oscuro.** Los colores semánticos tienen un segundo primitivo para el modo oscuro: la columna "En modo oscuro". La clase es la misma en los dos modos; lo que cambia es el valor de la variable, según la preferencia del sistema. Los tokens de componente no tienen valor oscuro propio: apuntan a un semántico y lo siguen (ADR-002).
+**Modo oscuro.** Los colores semánticos tienen un segundo primitivo para el modo oscuro: la columna "En modo oscuro". La clase es la misma en los dos modos; lo que cambia es el valor de la variable, según la preferencia del sistema. Los tokens de componente no tienen valor oscuro propio: apuntan a un semántico y lo siguen (cómo funciona, en `tokens/README.md`).
 
 Además, cada token tiene su variable CSS en `src/styles/tokens.css`: `--farito-` seguido de la ruta del token con guiones. `semantic.color.background.brand` es `--farito-semantic-color-background-brand`.
 

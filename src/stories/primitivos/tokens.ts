@@ -42,7 +42,7 @@ export type TokenValue = ColorValue | DimensionValue | ShadowValue | number | st
 interface Token {
   $value: TokenValue
   $description?: string
-  /** The dark-mode value of a semantic colour (ADR-002). */
+  /** The dark-mode value of a semantic colour (tokens/README.md). */
   $extensions?: { mode?: { dark?: TokenValue } }
 }
 

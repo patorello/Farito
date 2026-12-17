@@ -3,7 +3,7 @@
  * Builds the files that come out of tokens/tokens.json:
  *
  *   src/styles/tokens.css  one CSS variable per token, every level, plus the
- *                          dark-mode values (ADR-002)
+ *                          dark-mode values (tokens/README.md)
  *   src/styles/theme.css   a Tailwind @theme block that turns the semantic and
  *                          component tokens into utility classes
  *   docs/tokens.md         the table token -> Tailwind class
@@ -118,7 +118,7 @@ function buildVariables(tokens) {
   }
   lines[lines.length - 1] = '}'
 
-  // Dark mode (ADR-002): only the semantic colours change. Component tokens
+  // Dark mode (tokens/README.md): only the semantic colours change. Component tokens
   // point to them, so they follow without a dark value of their own.
   const dark = tokens.filter((token) => token.dark !== undefined)
   if (dark.length) {
@@ -314,7 +314,7 @@ function buildDocs(mapped, primitiveCount) {
     '',
     '"Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.',
     '',
-    '**Modo oscuro.** Los colores semánticos tienen un segundo primitivo para el modo oscuro: la columna "En modo oscuro". La clase es la misma en los dos modos; lo que cambia es el valor de la variable, según la preferencia del sistema. Los tokens de componente no tienen valor oscuro propio: apuntan a un semántico y lo siguen (ADR-002).',
+    '**Modo oscuro.** Los colores semánticos tienen un segundo primitivo para el modo oscuro: la columna "En modo oscuro". La clase es la misma en los dos modos; lo que cambia es el valor de la variable, según la preferencia del sistema. Los tokens de componente no tienen valor oscuro propio: apuntan a un semántico y lo siguen (cómo funciona, en `tokens/README.md`).',
     '',
     `Además, cada token tiene su variable CSS en \`${OUTPUTS.variables}\`: \`${PREFIX}\` seguido de la ruta del token con guiones. \`semantic.color.background.brand\` es \`${PREFIX}semantic-color-background-brand\`.`,
     '',

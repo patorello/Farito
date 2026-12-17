@@ -23,7 +23,7 @@ Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
 **Storybook**: el componente tiene sus historias.
 
-**Solo tokens**: todos los valores visuales del componente salen de sus tokens de componente (`tokens/tokens.json`, clases en `docs/tokens.md`), en modo claro y en modo oscuro. Se comprueba buscando en el código del componente: no puede haber colores de la paleta de Tailwind (`bg-blue-600`), medidas de sus escalas (`h-10`, `p-4`, `text-sm`) ni clases `dark:`. El modo oscuro no se escribe en el componente: lo traen los propios tokens ([ADR-002](./adr/002-modo-oscuro.md)).
+**Solo tokens**: todos los valores visuales del componente salen de sus tokens de componente (`tokens/tokens.json`, clases en `docs/tokens.md`), en modo claro y en modo oscuro. Se comprueba buscando en el código del componente: no puede haber colores de la paleta de Tailwind (`bg-blue-600`), medidas de sus escalas (`h-10`, `p-4`, `text-sm`) ni clases `dark:`. El modo oscuro no se escribe en el componente: lo traen los propios tokens ([tokens/README.md](../tokens/README.md#el-modo-oscuro)).
 
 Las únicas clases de Tailwind que quedan son de colocación, que no son valores de diseño: `w-full`, `min-w-0`, `flex-1`, `top-1/2`.
 

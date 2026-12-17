@@ -51,7 +51,7 @@ export function Card({
       className={cn(
         // Every value comes from the card's component tokens (classes listed in
         // docs/tokens.md). Dark mode needs no classes of its own: the tokens
-        // change value with the system setting (ADR-002).
+        // change value with the system setting (tokens/README.md).
         'rounded-card-radius border-card-border-width-default border-card-border-neutral bg-card-background-neutral',
         className,
       )}

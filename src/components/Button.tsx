@@ -35,7 +35,7 @@ interface ButtonOwnProps
 
 // Every value comes from the button's component tokens (tokens/tokens.json,
 // classes listed in docs/tokens.md). Dark mode needs no classes of its own:
-// the tokens change value with the system setting (ADR-002).
+// the tokens change value with the system setting (tokens/README.md).
 const BASE =
   'inline-flex items-center justify-center gap-button-gap rounded-button-radius font-button-font-weight ' +
   'transition-colors select-none ' +
