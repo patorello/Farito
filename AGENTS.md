@@ -36,7 +36,7 @@ Tres reglas:
 | ADR | Qué decide |
 |---|---|
 | [ADR-001 · Alcance y principios](./docs/adr/001-alcance.md) | Qué cubre Farito DS y qué queda fuera, la tecnología, y los cinco principios con los que se construye |
-| [ADR-002 · Cómo se nombran las props](./docs/adr/002-api.md) | Un nombre por idea, igual en todos los componentes, según [docs/prop-map.md](./docs/prop-map.md): el que un agente escribiría por defecto. Los atributos de HTML no se renombran, y un nombre nuevo lo propone quien lo necesita y lo decide quien mantiene el design system |
+| [ADR-002 · Cómo se nombran las props](./docs/adr/002-api.md) | Un nombre por idea, igual en todos los componentes y en Figma, según [docs/prop-map.md](./docs/prop-map.md): el que un agente escribiría por defecto. Los atributos de HTML no se renombran, y un nombre nuevo lo propone quien lo necesita y lo decide quien mantiene el design system |
 
 ### Si este archivo y un ADR no dicen lo mismo
 
