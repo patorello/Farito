@@ -62,7 +62,14 @@ Si HTML ya tiene un nombre para algo, se usa ese nombre, con el mismo significad
 | `aria-*`, `data-*` | Ningún otro nombre: `aria-label`, nunca `ariaLabel` ni `accessibleName` |
 | `className`, `style` y los eventos de React (`onFocus`, `onBlur`, `onKeyDown`…) | Ningún otro nombre |
 
-**La excepción a la excepción: `title` en Card.** En Card, `title` es el encabezado de la tarjeta, porque es el nombre que cualquier agente le da. El `title` de HTML, el que muestra un globo al pasar el ratón, no está disponible en Card. Es el único caso. Ningún otro componente usa un atributo de HTML con otro significado.
+**Las excepciones a la excepción.** Dos atributos de HTML se usan con otro significado, porque el nombre que cualquier agente les da coincide con uno de HTML:
+
+| Atributo | Componente | Qué significa ahí | Qué se pierde |
+|---|---|---|---|
+| `title` | Card | El encabezado de la tarjeta | El `title` de HTML, el globo que aparece al pasar el ratón |
+| `size` | Input | El tamaño del design system (`sm`, `md`, `lg`), igual que en Button y Badge | El `size` de HTML, el ancho del campo medido en caracteres. El ancho se da con el layout |
+
+Son los dos únicos casos. Ningún otro componente usa un atributo de HTML con otro significado.
 
 ### En Figma, un icono que se puede quitar lleva dos propiedades
 
