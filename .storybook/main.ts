@@ -1,4 +1,6 @@
 import type { StorybookConfig } from '@storybook/react-vite'
+import { mergeConfig } from 'vite'
+import { aliases } from '../aliases'
 
 const config: StorybookConfig = {
   // Stories live next to the component they document. Status.mdx is the one
@@ -25,6 +27,10 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
+  // The same import aliases as the app (aliases.ts), so stories can write
+  // import { Button } from '@/components'. Set here as well, so Storybook does
+  // not depend on picking them up from vite.config.ts.
+  viteFinal: (config) => mergeConfig(config, { resolve: { alias: aliases } }),
 }
 
 export default config

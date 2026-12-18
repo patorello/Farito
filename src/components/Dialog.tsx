@@ -9,7 +9,7 @@ import {
   type SyntheticEvent,
 } from 'react'
 import { IconX } from '@tabler/icons-react'
-import { Button } from './Button'
+import { Button } from '@/components/Button'
 import { cn } from './cn'
 
 // 'title' is dropped from the dialog props because here it is the heading drawn

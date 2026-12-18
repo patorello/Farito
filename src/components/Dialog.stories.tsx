@@ -2,10 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, waitFor, within } from 'storybook/test'
 import { expectFocusRing } from '../stories/keyboard'
-import { Button } from './Button'
-import { Dialog } from './Dialog'
-import { Input } from './Input'
-import { Textarea } from './Textarea'
+import { Button, Dialog, Input, Textarea } from '@/components'
 
 const meta = {
   title: 'Components/Dialog',

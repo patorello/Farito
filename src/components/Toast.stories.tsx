@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendarCheck } from '@tabler/icons-react'
 import { expect, fn } from 'storybook/test'
 import { tabThrough } from '../stories/keyboard'
-import { Toast } from './Toast'
+import { Toast } from '@/components'
 
 const meta = {
   title: 'Components/Toast',

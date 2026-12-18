@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Card",
   "file": "src/components/Card.tsx",
-  "import": "import { Card } from './components'",
+  "import": "import { Card } from '@/components'",
   "purpose": "Caja con borde que agrupa contenido que va junto: una cita, una receta, un resultado de análisis.",
   "neverUseFor": [
     "Hacer clickeable la caja entera: Card no es interactiva. La acción va en un Button, en action o en footer.",

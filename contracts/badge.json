@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Badge",
   "file": "src/components/Badge.tsx",
-  "import": "import { Badge } from './components'",
+  "import": "import { Badge } from '@/components'",
   "purpose": "Etiqueta corta que marca el estado de algo: al día, por vencer, turno confirmado.",
   "neverUseFor": [
     "Lanzar una acción: no es interactivo. Para eso, Button.",
