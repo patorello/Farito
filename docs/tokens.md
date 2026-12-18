@@ -19,9 +19,10 @@ Es la utilidad de Tailwind seguida del nombre del token, con guiones en vez de p
 | `radius.*` | `rounded-` + el nombre | `radius.md` → `rounded-radius-md` |
 | `border-width.*` | `border-width-` + la talla | `border-width.default` → `border-width-default` |
 | `elevation.*` | `shadow-` + el nombre | `elevation.md` → `shadow-elevation-md` |
+| `width.*` | `max-w-` (o `w-`) + el nombre | `width.md` → `max-w-width-md` |
 | De componente | La utilidad de lo que decide + el nombre entero del token | `button.background.brand` → `bg-button-background-brand` |
 
-En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `margin-left` → `ml-`, `height` → `h-`, `size` → `size-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.
+En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `margin-left` → `ml-`, `height` → `h-`, `size` → `size-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, `shadow` → `shadow-`, `max-width` → `max-w-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-` (también el fondo de detrás de una ventana modal, con la variante `backdrop:`), texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.
 
 "Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.
 
@@ -46,6 +47,7 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `color.background.neutral.hover` | `bg-background-neutral-hover` | `color.neutral.100` | `color.neutral.800` |
 | `color.background.neutral.pressed` | `bg-background-neutral-pressed` | `color.neutral.50` | `color.neutral.950` |
 | `color.background.neutral.disabled` | `bg-background-neutral-disabled` | `color.neutral.100` | `color.neutral.800` |
+| `color.background.neutral.overlay` | `bg-background-neutral-overlay` | `color.black-alpha.50` | `color.black-alpha.70` |
 | `color.background.brand` | `bg-background-brand` | `color.brand.600` | `color.brand.600` |
 | `color.background.brand.subtle` | `bg-background-brand-subtle` | `color.brand.50` | `color.brand.950` |
 | `color.background.brand.hover` | `bg-background-brand-hover` | `color.brand.700` | `color.brand.700` |
@@ -175,6 +177,13 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `elevation.sm` | `shadow-elevation-sm` | `shadow.offset.0` · `shadow.offset.100` · `shadow.blur.200` · `shadow.color.10` |
 | `elevation.md` | `shadow-elevation-md` | `shadow.offset.0` · `shadow.offset.200` · `shadow.blur.800` · `shadow.color.10` |
 | `elevation.lg` | `shadow-elevation-lg` | `shadow.offset.0` · `shadow.offset.800` · `shadow.blur.1600` · `shadow.color.25` |
+
+### Anchos
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `width.sm` | `max-w-width-sm` | `width.100` |
+| `width.md` | `max-w-width-md` | `width.200` |
 
 ## De componente
 
@@ -350,6 +359,111 @@ La tabla da una clase por token, pero las variantes de Tailwind funcionan con to
 | `badge.dot.size` | `size-badge-dot-size` | `size.2xs` |
 | `badge.dot.radius` | `rounded-badge-dot-radius` | `radius.full` |
 
+### Textarea
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `textarea.background.neutral` | `bg-textarea-background-neutral` | `color.background.neutral` |
+| `textarea.background.neutral.disabled` | `bg-textarea-background-neutral-disabled` | `color.background.neutral.disabled` |
+| `textarea.text.neutral` | `text-textarea-text-neutral` | `color.text.neutral` |
+| `textarea.text.neutral.disabled` | `text-textarea-text-neutral-disabled` | `color.text.neutral.disabled` |
+| `textarea.border.neutral.strong` | `border-textarea-border-neutral-strong` | `color.border.neutral.strong` |
+| `textarea.border.error` | `border-textarea-border-error` | `color.border.error` |
+| `textarea.border.focus` | `outline-textarea-border-focus` | `color.border.focus` |
+| `textarea.border.focus.inverted` | `border-textarea-border-focus-inverted` | `color.border.focus.inverted` |
+| `textarea.font-size.sm` | `text-textarea-font-size-sm` | `typography.label.font-size` |
+| `textarea.font-size.md` | `text-textarea-font-size-md` | `typography.label.font-size` |
+| `textarea.font-size.lg` | `text-textarea-font-size-lg` | `typography.body.font-size` |
+| `textarea.line-height.sm` | `leading-textarea-line-height-sm` | `typography.label.line-height` |
+| `textarea.line-height.md` | `leading-textarea-line-height-md` | `typography.label.line-height` |
+| `textarea.line-height.lg` | `leading-textarea-line-height-lg` | `typography.body.line-height` |
+| `textarea.font-weight` | `font-textarea-font-weight` | `typography.body.font-weight` |
+| `textarea.padding-x.sm` | `px-textarea-padding-x-sm` | `space.sm` |
+| `textarea.padding-x.md` | `px-textarea-padding-x-md` | `space.md` |
+| `textarea.padding-x.lg` | `px-textarea-padding-x-lg` | `space.lg` |
+| `textarea.padding-y.sm` | `py-textarea-padding-y-sm` | `space.xs` |
+| `textarea.padding-y.md` | `py-textarea-padding-y-md` | `space.sm` |
+| `textarea.padding-y.lg` | `py-textarea-padding-y-lg` | `space.md` |
+| `textarea.gap` | `gap-textarea-gap` | `space.sm` |
+| `textarea.focus-offset` | `outline-offset-textarea-focus-offset` | `space.2xs` |
+| `textarea.focus-gap.background.neutral` | `bg-textarea-focus-gap-background-neutral` | `color.background.neutral` |
+| `textarea.radius` | `rounded-textarea-radius` | `radius.md` |
+| `textarea.border-width.default` | `border-textarea-border-width-default` | `border-width.default` |
+| `textarea.border-width.focus` | `outline-textarea-border-width-focus` | `border-width.focus` |
+| `textarea.placeholder.text.neutral.subtle` | `text-textarea-placeholder-text-neutral-subtle` | `color.text.neutral.subtle` |
+| `textarea.label.text.neutral` | `text-textarea-label-text-neutral` | `color.text.neutral` |
+| `textarea.label.font-size` | `text-textarea-label-font-size` | `typography.label.font-size` |
+| `textarea.label.line-height` | `leading-textarea-label-line-height` | `typography.label.line-height` |
+| `textarea.label.font-weight` | `font-textarea-label-font-weight` | `typography.label.font-weight` |
+| `textarea.required.text.neutral.subtle` | `text-textarea-required-text-neutral-subtle` | `color.text.neutral.subtle` |
+| `textarea.required.margin-left` | `ml-textarea-required-margin-left` | `space.2xs` |
+| `textarea.hint.text.neutral.subtle` | `text-textarea-hint-text-neutral-subtle` | `color.text.neutral.subtle` |
+| `textarea.hint.text.error` | `text-textarea-hint-text-error` | `color.text.error` |
+| `textarea.hint.icon.error` | `text-textarea-hint-icon-error` | `color.icon.error` |
+| `textarea.hint.icon.size` | `size-textarea-hint-icon-size` | `size.sm` |
+| `textarea.hint.font-size` | `text-textarea-hint-font-size` | `typography.caption.font-size` |
+| `textarea.hint.line-height` | `leading-textarea-hint-line-height` | `typography.caption.line-height` |
+| `textarea.hint.font-weight` | `font-textarea-hint-font-weight` | `typography.caption.font-weight` |
+| `textarea.hint.gap` | `gap-textarea-hint-gap` | `space.xs` |
+
+### Dialog
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `dialog.background.neutral` | `bg-dialog-background-neutral` | `color.background.neutral` |
+| `dialog.border.neutral` | `border-dialog-border-neutral` | `color.border.neutral` |
+| `dialog.border-width.default` | `border-dialog-border-width-default` | `border-width.default` |
+| `dialog.radius` | `rounded-dialog-radius` | `radius.lg` |
+| `dialog.padding` | `p-dialog-padding` | `space.xl` |
+| `dialog.gap` | `gap-dialog-gap` | `space.lg` |
+| `dialog.shadow` | `shadow-dialog-shadow` | `elevation.lg` |
+| `dialog.max-width` | `max-w-dialog-max-width` | `width.md` |
+| `dialog.backdrop.background.neutral.overlay` | `bg-dialog-backdrop-background-neutral-overlay` | `color.background.neutral.overlay` |
+| `dialog.header.gap` | `gap-dialog-header-gap` | `space.md` |
+| `dialog.title.text.neutral` | `text-dialog-title-text-neutral` | `color.text.neutral` |
+| `dialog.title.font-size` | `text-dialog-title-font-size` | `typography.title.font-size` |
+| `dialog.title.line-height` | `leading-dialog-title-line-height` | `typography.title.line-height` |
+| `dialog.title.font-weight` | `font-dialog-title-font-weight` | `typography.title.font-weight` |
+| `dialog.description.text.neutral.subtle` | `text-dialog-description-text-neutral-subtle` | `color.text.neutral.subtle` |
+| `dialog.description.font-size` | `text-dialog-description-font-size` | `typography.label.font-size` |
+| `dialog.description.line-height` | `leading-dialog-description-line-height` | `typography.label.line-height` |
+| `dialog.description.font-weight` | `font-dialog-description-font-weight` | `typography.body.font-weight` |
+| `dialog.description.margin-top` | `mt-dialog-description-margin-top` | `space.xs` |
+| `dialog.body.text.neutral` | `text-dialog-body-text-neutral` | `color.text.neutral` |
+| `dialog.body.font-size` | `text-dialog-body-font-size` | `typography.body.font-size` |
+| `dialog.body.line-height` | `leading-dialog-body-line-height` | `typography.body.line-height` |
+| `dialog.body.font-weight` | `font-dialog-body-font-weight` | `typography.body.font-weight` |
+| `dialog.footer.gap` | `gap-dialog-footer-gap` | `space.sm` |
+
+### Toast
+
+| Token | Clase de Tailwind | Apunta a |
+|---|---|---|
+| `toast.background.info.subtle` | `bg-toast-background-info-subtle` | `color.background.info.subtle` |
+| `toast.background.success.subtle` | `bg-toast-background-success-subtle` | `color.background.success.subtle` |
+| `toast.background.warning.subtle` | `bg-toast-background-warning-subtle` | `color.background.warning.subtle` |
+| `toast.background.error.subtle` | `bg-toast-background-error-subtle` | `color.background.error.subtle` |
+| `toast.text.neutral` | `text-toast-text-neutral` | `color.text.neutral` |
+| `toast.icon.info` | `text-toast-icon-info` | `color.icon.info` |
+| `toast.icon.success` | `text-toast-icon-success` | `color.icon.success` |
+| `toast.icon.warning` | `text-toast-icon-warning` | `color.icon.warning` |
+| `toast.icon.error` | `text-toast-icon-error` | `color.icon.error` |
+| `toast.icon.size` | `size-toast-icon-size` | `size.md` |
+| `toast.border.info` | `border-toast-border-info` | `color.border.info` |
+| `toast.border.success` | `border-toast-border-success` | `color.border.success` |
+| `toast.border.warning` | `border-toast-border-warning` | `color.border.warning` |
+| `toast.border.error` | `border-toast-border-error` | `color.border.error` |
+| `toast.border-width.default` | `border-toast-border-width-default` | `border-width.default` |
+| `toast.radius` | `rounded-toast-radius` | `radius.md` |
+| `toast.padding-x` | `px-toast-padding-x` | `space.md` |
+| `toast.padding-y` | `py-toast-padding-y` | `space.sm` |
+| `toast.gap` | `gap-toast-gap` | `space.sm` |
+| `toast.shadow` | `shadow-toast-shadow` | `elevation.md` |
+| `toast.max-width` | `max-w-toast-max-width` | `width.sm` |
+| `toast.font-size` | `text-toast-font-size` | `typography.label.font-size` |
+| `toast.line-height` | `leading-toast-line-height` | `typography.label.line-height` |
+| `toast.font-weight` | `font-toast-font-weight` | `typography.body.font-weight` |
+
 ## Primitivos
 
-Los 137 primitivos tienen su variable CSS en `src/styles/tokens.css` (`--farito-color-brand-600`, `--farito-spacing-300`…) pero **ninguna clase**, a propósito: un componente nunca usa un primitivo, y sin clase no hay forma de hacerlo sin darse cuenta.
+Los 141 primitivos tienen su variable CSS en `src/styles/tokens.css` (`--farito-color-brand-600`, `--farito-spacing-300`…) pero **ninguna clase**, a propósito: un componente nunca usa un primitivo, y sin clase no hay forma de hacerlo sin darse cuenta.

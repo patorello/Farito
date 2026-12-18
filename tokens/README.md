@@ -80,7 +80,7 @@ Cada posición tiene una lista cerrada. Una palabra que no está en la lista no 
 | `category` | Sí | El tipo de token | `color` |
 | `element` | Sí | Qué parte se pinta | `background` · `text` · `icon` · `border` |
 | `role` | Sí | Qué significa en la interfaz | `neutral` · `brand` · `info` · `success` · `warning` · `error` |
-| `modifier` | No | Una variante de intensidad | `subtle` · `strong` · `inverted` |
+| `modifier` | No | Una variante de intensidad, o un uso especial | `subtle` · `strong` · `inverted` · `overlay` |
 | `state` | No | El estado de interacción | `hover` · `pressed` · `disabled` |
 
 Las listas no comparten ninguna palabra, así que un nombre siempre se lee de una sola forma: en `color.background.brand.hover`, `hover` solo puede ser un estado.
@@ -92,6 +92,7 @@ Las listas no comparten ninguna palabra, así que un nombre siempre se lee de un
 - `subtle`: más suave que el normal. El fondo claro de una etiqueta, un borde que separa sin marcar.
 - `strong`: más contraste que el normal.
 - `inverted`: para usar encima de un relleno fuerte del mismo rol, o sobre `background.neutral.inverted`. El texto blanco del botón principal es `color.text.brand.inverted`.
+- `overlay`: translúcido, para tapar la página sin ocultarla. Hoy hay uno solo, `color.background.neutral.overlay`, el fondo que oscurece la página detrás de una ventana modal. No lleva nada encima, así que no entra en las reglas de contraste (`tokens/contrast-pairs.json`).
 
 ### El color clínico es otro lenguaje
 
@@ -159,6 +160,9 @@ Leído al revés: el final del nombre dice a qué semántico apunta. Si `input.h
 | `input` | `placeholder` · `icon` · `label` · `required` · `hint` · `focus-gap` |
 | `card` | `header` · `icon` · `title` · `description` · `body` · `footer` |
 | `badge` | `dot` · `icon` |
+| `textarea` | `placeholder` · `label` · `required` · `hint` · `focus-gap` |
+| `dialog` | `backdrop`, el fondo oscurecido de detrás · `header` · `title` · `description` · `body` · `footer` |
+| `toast` | `icon` |
 
 Los tokens que no son de color terminan en la **propiedad** que deciden, y después el tamaño del componente si cambia con él:
 
@@ -178,10 +182,11 @@ Los tokens que no son de color terminan en la **propiedad** que deciden, y despu
 | `border-width.default` · `border-width.focus` | Grosor del borde y del contorno de foco | `border-width.*` |
 | `font-size` · `line-height` · `font-weight` | Texto | `typography.*.*` |
 | `shadow` | Sombra | `elevation.*` |
+| `max-width` | Hasta dónde crece una pieza que flota: una ventana, un aviso | `width.*` |
 
 `button.padding-x.sm → {semantic.space.md}`. El tamaño (`sm`, `md`, `lg`) es la prop `size` del componente, no una talla de la escala: el botón pequeño lleva el espacio `md`. Si una propiedad es igual en todos los tamaños, no lleva tamaño: `badge.font-size`.
 
-Hoy ningún componente tiene sombra, así que no hay ningún token `shadow`.
+Hoy tienen sombra los componentes que flotan sobre la página: `dialog.shadow` y `toast.shadow`.
 
 ### Los demás tipos de token
 
@@ -195,6 +200,7 @@ La fórmula de cinco posiciones es solo para el color. Los demás tokens semánt
 | `border-width` | Por uso | `default` · `strong` · `focus` |
 | `typography` | Estilo y propiedad | `display` · `heading` · `title` · `body` · `label` · `caption`, cada uno con `font-size`, `line-height` y `font-weight` |
 | `elevation` | Por talla | `sm` · `md` · `lg` |
+| `width` | Por talla | `sm` · `md` |
 
 La talla dice **cuánto**, no dónde: `space.md` son 12px se usen donde se usen.
 
@@ -369,11 +375,11 @@ Una lista para repasar en cada token nuevo, y en la revisión de la PR que lo tr
 | Regla | Cómo está el archivo |
 |---|---|
 | Primitivos en la raíz, `semantic` y `component` en su grupo | ✅ Los tres niveles |
-| Los semánticos solo son alias a primitivos | ✅ Los 106 tokens semánticos |
-| Los de componente solo son alias a semánticos | ✅ Los 152 tokens de componente: 43 de `button`, 48 de `input`, 27 de `card` y 34 de `badge` |
-| El código de un componente solo lee sus tokens de componente | ✅ Los cuatro, en los dos modos: solo clases de sus tokens, sin paleta ni escalas de Tailwind y sin `dark:`. El detalle, en [`docs/componentes.md`](../docs/componentes.md) |
-| Cada color semántico con su valor oscuro | ✅ Los 58 |
-| Cada token con su `$description` | ✅ Los 152 de componente, los 106 semánticos y los 12 primitivos nuevos (los grises y el blanco). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
+| Los semánticos solo son alias a primitivos | ✅ Los 109 tokens semánticos |
+| Los de componente solo son alias a semánticos | ✅ Los 242 tokens de componente: 43 de `button`, 48 de `input`, 27 de `card`, 34 de `badge`, 42 de `textarea`, 24 de `dialog` y 24 de `toast` |
+| El código de un componente solo lee sus tokens de componente | ✅ Los siete, en los dos modos: solo clases de sus tokens, sin paleta ni escalas de Tailwind y sin `dark:`. El detalle, en [`docs/componentes.md`](../docs/componentes.md) |
+| Cada color semántico con su valor oscuro | ✅ Los 59 |
+| Cada token con su `$description` | ✅ Los 242 de componente, los 109 semánticos y los 16 primitivos nuevos (los grises, el blanco, el negro translúcido y los anchos). ❌ Los 125 primitivos anteriores no la tienen: solo la tiene su grupo |
 | `$type` en el grupo | ✅ Se cumple, con la excepción documentada de la tipografía |
 | Valores literales en forma DTCG | ✅ Se cumple |
 

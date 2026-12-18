@@ -1,0 +1,240 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Dialog",
+  "file": "src/components/Dialog.tsx",
+  "import": "import { Dialog } from './components'",
+  "purpose": "Ventana modal: pide una decisión o un dato sin salir de la pantalla, como confirmar que se cancela un turno o agregar una nota, y bloquea el resto hasta que se cierra.",
+  "neverUseFor": [
+    "Avisar de algo que ya pasó, como un turno guardado: eso es un Toast, que no interrumpe.",
+    "Contenido largo que se lee con calma, como el detalle de un análisis: va en su propia pantalla.",
+    "Un error de un campo de un formulario: se muestra en el campo, con invalid y errorMessage.",
+    "Ventanas que se abren solas, sin que la persona haya pedido nada."
+  ],
+  "composedOf": [
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Muestra la ventana como modal mientras es true. El componente la abre con showModal(), nunca con el atributo open de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "(event: SyntheticEvent<HTMLDialogElement>) => void",
+      "default": null,
+      "required": true,
+      "description": "La ventana se cerró: con Esc, con el botón de cerrar o con un formulario method=\"dialog\". Acá la pantalla pone open en false.",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Encabezado de la ventana (un h2). Es también su nombre accesible (ADR-003).",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Una línea de contexto debajo del encabezado. El lector la lee después del nombre.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Zona de abajo, para los botones de la ventana, alineados a la derecha.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido principal: un texto, unos campos.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre el <dialog>. Solo para colocarlo.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "El foco del teclado está en un botón de la ventana: ese botón muestra el anillo de foco doble."
+      }
+    ],
+    "authored": [
+      {
+        "name": "open",
+        "prop": "open",
+        "description": "La ventana está abierta como modal: fondo oscurecido detrás, la página no se puede usar y el foco queda dentro."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "dialog",
+      "optional": false,
+      "description": "La ventana. Elemento <dialog> de HTML abierto con showModal()."
+    },
+    {
+      "part": "backdrop",
+      "element": "::backdrop",
+      "optional": false,
+      "description": "Fondo translúcido que oscurece la página detrás de la ventana."
+    },
+    {
+      "part": "header",
+      "element": "div",
+      "optional": false,
+      "description": "Encabezado: el título, la descripción y el botón de cerrar."
+    },
+    {
+      "part": "title",
+      "element": "h2",
+      "optional": false,
+      "description": "El título. Da nombre a la ventana con aria-labelledby."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Contexto debajo del título, unido a la ventana con aria-describedby."
+    },
+    {
+      "part": "closeButton",
+      "element": "Button (ghost, IconX)",
+      "optional": false,
+      "description": "Botón de cerrar, con aria-label \"Cerrar\". Siempre está: la ventana nunca se queda sin salida."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "El contenido principal."
+    },
+    {
+      "part": "footer",
+      "element": "div",
+      "optional": true,
+      "description": "Los botones de la ventana, a la derecha."
+    }
+  ],
+  "tokens": [
+    "dialog.background.neutral",
+    "dialog.border.neutral",
+    "dialog.border-width.default",
+    "dialog.radius",
+    "dialog.padding",
+    "dialog.gap",
+    "dialog.shadow",
+    "dialog.max-width",
+    "dialog.backdrop.background.neutral.overlay",
+    "dialog.header.gap",
+    "dialog.title.text.neutral",
+    "dialog.title.font-size",
+    "dialog.title.line-height",
+    "dialog.title.font-weight",
+    "dialog.description.text.neutral.subtle",
+    "dialog.description.font-size",
+    "dialog.description.line-height",
+    "dialog.description.font-weight",
+    "dialog.description.margin-top",
+    "dialog.body.text.neutral",
+    "dialog.body.font-size",
+    "dialog.body.line-height",
+    "dialog.body.font-weight",
+    "dialog.footer.gap"
+  ],
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      {
+        "keys": "Enter o Espacio (en el botón que la abre)",
+        "action": "Abre la ventana y lleva el foco a su primer elemento: el botón de cerrar."
+      },
+      {
+        "keys": "Tab",
+        "action": "Recorre los elementos de la ventana en orden, con el anillo de foco doble. El foco no pasa a la página de atrás: al llegar al final vuelve al principio."
+      },
+      {
+        "keys": "Shift + Tab",
+        "action": "Recorre la ventana hacia atrás, sin salir de ella."
+      },
+      {
+        "keys": "Esc",
+        "action": "Cierra la ventana y llama a onClose."
+      },
+      {
+        "keys": "Al cerrarse",
+        "action": "El foco vuelve al elemento que la abrió, para que la persona no pierda su lugar."
+      }
+    ],
+    "notes": [
+      "Usa el elemento <dialog> de HTML abierto con showModal(): el navegador lleva el foco adentro, lo mantiene ahí, cierra con Esc, deja la página de atrás sin poder usarse (también para el lector de pantalla) y devuelve el foco al cerrar. No hay código propio para nada de eso.",
+      "Nombre accesible (regla 3): el título, unido con aria-labelledby. Por eso title es obligatorio. La descripción se lee después, con aria-describedby.",
+      "El botón de cerrar es un Button con aria-label \"Cerrar\": su icono está oculto para el lector.",
+      "Lectura (regla 4): el título es un h2, porque la ventana es un contexto nuevo encima de la página.",
+      "Teclado (regla 2): la historia Keyboard abre la ventana con Enter, comprueba que el foco entra al botón de cerrar, recorre con Tab los botones del pie con su anillo doble, la cierra desde el teclado y comprueba que el foco vuelve al botón que la abrió. Pasa en modo claro y oscuro.",
+      "Esc y el recorrido circular de Tab son del navegador, y el teclado simulado de una historia no los puede pulsar. Se comprobaron con un teclado real (Playwright) en modo claro y oscuro: Esc la cierra y devuelve el foco; Tab no sale nunca a la página de atrás.",
+      "Contraste (regla 1): el texto y los bordes son los semánticos neutros, que pasan en docs/contraste.md. El fondo oscurecido de detrás (color.background.neutral.overlay) no lleva nada encima y queda fuera de las reglas.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete), con la ventana cerrada y abierta, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Escribir el título, la descripción y el contenido.",
+      "Poner en el pie los botones que hagan falta, de Farito DS.",
+      "Decidir cuándo se abre y qué pasa al cerrarse."
+    ],
+    "mustEscalateToDS": [
+      "Quitar el botón de cerrar o que Esc no la cierre.",
+      "Cerrarla al pulsar fuera de la ventana.",
+      "Ventanas que no son modales, o de otro ancho.",
+      "Colores, rellenos, radios, sombra o tipografía distintos de sus tokens.",
+      "Cambiar cómo se lleva o se devuelve el foco."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Usarla para lo que necesita una respuesta antes de seguir, como confirmar algo que no se puede deshacer.",
+      "Poner la acción principal al final del pie, a la derecha, y la de volver antes."
+    ],
+    "dont": [
+      "Abrir una ventana encima de otra."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "how": "En el pie: secondary para volver y primary o error para la acción. El botón de cerrar ya viene dentro."
+      },
+      {
+        "with": "Input",
+        "how": "En el contenido, para pedir un dato corto sin salir de la pantalla."
+      },
+      {
+        "with": "Textarea",
+        "how": "En el contenido, para pedir un texto largo, como una nota."
+      }
+    ]
+  }
+}

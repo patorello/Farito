@@ -1,0 +1,191 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from './components'",
+  "purpose": "Aviso breve sobre algo que acaba de pasar, como un turno guardado o un análisis que no se pudo subir. Lo anuncia el lector de pantalla sin mover el foco.",
+  "neverUseFor": [
+    "Pedir una decisión antes de seguir: eso es un Dialog.",
+    "El error de un campo: va en el campo, con invalid y errorMessage.",
+    "Un dato clínico, como un resultado fuera de rango: no es una notificación de la interfaz, y su color es el clínico (ADR-001, principio 2).",
+    "Información que hay que conservar: el aviso se cierra y se pierde."
+  ],
+  "composedOf": [
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'info' | 'success' | 'warning' | 'error'",
+      "default": "info",
+      "required": false,
+      "description": "Qué tipo de noticia es. Elige el color del icono, del fondo y del borde, y el icono por defecto.",
+      "inherited": false
+    },
+    {
+      "name": "iconStart",
+      "type": "ComponentType<IconProps>",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler delante del mensaje. Si no se pasa, cada variante trae el suyo.",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Muestra un botón de cerrar y se llama al pulsarlo. Sin onClose no hay botón.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "El mensaje. Tiene que decir con palabras qué pasó: el color y el icono no se leen.",
+      "inherited": false
+    },
+    {
+      "name": "role",
+      "type": "'status' | 'alert'",
+      "default": "status",
+      "required": false,
+      "description": "Cómo lo anuncia el lector. Por defecto status, y alert en la variante error.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre el aviso. Solo para colocarlo.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "El foco del teclado está en el botón de cerrar: muestra el anillo de foco doble."
+      }
+    ],
+    "authored": [
+      {
+        "name": "closable",
+        "prop": "onClose",
+        "description": "Tiene botón de cerrar."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "El aviso, con role status o alert."
+    },
+    {
+      "part": "icon",
+      "element": "svg (icono de Tabler)",
+      "optional": false,
+      "description": "Icono de la variante, con una forma distinta en cada una. Oculto para el lector."
+    },
+    {
+      "part": "message",
+      "element": "div",
+      "optional": false,
+      "description": "El mensaje."
+    },
+    {
+      "part": "closeButton",
+      "element": "Button (ghost, IconX)",
+      "optional": true,
+      "description": "Botón de cerrar, con aria-label \"Cerrar aviso\". Solo con onClose."
+    }
+  ],
+  "tokens": [
+    "toast.background.info.subtle",
+    "toast.background.success.subtle",
+    "toast.background.warning.subtle",
+    "toast.background.error.subtle",
+    "toast.text.neutral",
+    "toast.icon.info",
+    "toast.icon.success",
+    "toast.icon.warning",
+    "toast.icon.error",
+    "toast.icon.size",
+    "toast.border.info",
+    "toast.border.success",
+    "toast.border.warning",
+    "toast.border.error",
+    "toast.border-width.default",
+    "toast.radius",
+    "toast.padding-x",
+    "toast.padding-y",
+    "toast.gap",
+    "toast.shadow",
+    "toast.max-width",
+    "toast.font-size",
+    "toast.line-height",
+    "toast.font-weight"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Llega al botón de cerrar, si lo hay, con el anillo de foco doble. El aviso no se lleva el foco al aparecer."
+      },
+      {
+        "keys": "Enter o Espacio",
+        "action": "En el botón de cerrar, cierra el aviso."
+      }
+    ],
+    "notes": [
+      "Es una región viva: role=\"status\" para info, success y warning, que el lector anuncia en la próxima pausa, y role=\"alert\" para error, que interrumpe.",
+      "Nunca se cierra solo: quien lee despacio o usa un lector necesita el tiempo que necesita (WCAG 2.2.1). Lo cierra la persona o la pantalla.",
+      "El color no va solo: cada variante tiene un icono de forma distinta, y el mensaje lo dice con palabras. El texto es neutro en las cuatro: el color lo llevan el icono y el borde, para informar sin asustar.",
+      "Nombre accesible (regla 3): el botón de cerrar lleva aria-label \"Cerrar aviso\". El aviso no es interactivo y se lee por su texto.",
+      "Iconos (regla 4): el icono de la variante está oculto con aria-hidden.",
+      "Teclado (regla 2): la historia Keyboard recorre con Tab los botones de cerrar de dos avisos, comprueba el anillo doble y cierra uno con Enter. Pasa en modo claro y oscuro.",
+      "Contraste (regla 1): el texto neutro, los iconos y los bordes de cada rol pasan sobre su fondo subtle en docs/contraste.md, en modo claro y oscuro.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir la variante y, si hace falta, otro icono de Tabler.",
+      "Escribir el mensaje.",
+      "Decidir dónde aparece en la pantalla, cuántos se apilan y cuándo se quitan."
+    ],
+    "mustEscalateToDS": [
+      "Que se cierre solo después de un tiempo.",
+      "Variantes nuevas o colores distintos de sus tokens.",
+      "Botones de acción dentro del aviso, como \"Deshacer\".",
+      "Iconos que no sean de Tabler."
+    ]
+  },
+  "content": {
+    "rules": [
+      "Decir qué pasó, en una o dos frases cortas.",
+      "Si algo falló, decir qué puede hacer la persona.",
+      "Sin dramatismo: informar, no asustar."
+    ],
+    "examples": [
+      {
+        "good": "No pudimos subir el análisis. Probá de nuevo en un rato.",
+        "bad": "¡Error! Falló la carga.",
+        "why": "El bueno dice qué falló y qué hacer; el malo alarma y no ayuda."
+      },
+      {
+        "good": "Guardamos tu turno del jueves 12 a las 10:30.",
+        "bad": "Operación exitosa.",
+        "why": "El bueno dice qué se guardó; el malo obliga a adivinar."
+      }
+    ]
+  }
+}

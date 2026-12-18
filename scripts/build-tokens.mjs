@@ -177,6 +177,8 @@ function classify(token) {
     // makes the class read border-width-default.
     if (group === 'border-width') return { theme: [[`--border-width-width-${key}`, own]], className: `border-width-${key}` }
     if (group === 'elevation') return { theme: [[`--shadow-elevation-${key}`, own]], className: `shadow-elevation-${key}` }
+    // Tailwind's max-w-* and w-* read --container-*.
+    if (group === 'width') return { theme: [[`--container-width-${key}`, own]], className: `max-w-width-${key}` }
   }
 
   if (level === 'component') {
@@ -215,6 +217,7 @@ const PROPERTIES = {
   'line-height': { namespace: 'leading', utility: 'leading' },
   'font-weight': { namespace: 'font-weight', utility: 'font' },
   shadow: { namespace: 'shadow', utility: 'shadow' },
+  'max-width': { namespace: 'container', utility: 'max-w' },
 }
 
 function buildTheme(mapped) {
@@ -253,6 +256,7 @@ const SEMANTIC_GROUPS = {
   radius: 'Radios',
   'border-width': 'Grosores de borde',
   elevation: 'Elevación',
+  width: 'Anchos',
 }
 
 const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1)
@@ -308,9 +312,10 @@ function buildDocs(mapped, primitiveCount) {
     '| `radius.*` | `rounded-` + el nombre | `radius.md` → `rounded-radius-md` |',
     '| `border-width.*` | `border-width-` + la talla | `border-width.default` → `border-width-default` |',
     '| `elevation.*` | `shadow-` + el nombre | `elevation.md` → `shadow-elevation-md` |',
+    '| `width.*` | `max-w-` (o `w-`) + el nombre | `width.md` → `max-w-width-md` |',
     '| De componente | La utilidad de lo que decide + el nombre entero del token | `button.background.brand` → `bg-button-background-brand` |',
     '',
-    'En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `margin-left` → `ml-`, `height` → `h-`, `size` → `size-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-`, texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.',
+    'En los de componente, la utilidad sale de la propiedad: `padding-x` → `px-`, `gap` → `gap-`, `margin-left` → `ml-`, `height` → `h-`, `size` → `size-`, `radius` → `rounded-`, `focus-offset` → `outline-offset-`, `font-size` → `text-`, `line-height` → `leading-`, `font-weight` → `font-`, `shadow` → `shadow-`, `max-width` → `max-w-`, el grosor de borde → `border-` y el del contorno de foco → `outline-`. Los colores, por el elemento: fondo → `bg-` (también el fondo de detrás de una ventana modal, con la variante `backdrop:`), texto e icono → `text-`, borde → `border-` y foco → `outline-`. El punto de la etiqueta es un círculo relleno, así que usa `bg-`.',
     '',
     '"Apunta a" es el token del nivel de abajo: un semántico apunta a un primitivo y uno de componente, a un semántico. Una elevación junta varias piezas de sombra, así que apunta a todas.',
     '',

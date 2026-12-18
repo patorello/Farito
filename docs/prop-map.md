@@ -24,7 +24,11 @@ Cómo se llaman las props de los componentes de Farito DS. Una idea, un nombre, 
 | `onSubmit` | `onSend`, `onSave`, `onConfirm`, `handleSubmit` | Envío de un formulario. Va en el formulario, no en el botón: el botón lleva `type="submit"`. |
 | `onChange` | `onValueChange`, `onUpdate`, `onInput`, `handleChange` | El evento de React, con el evento original. `onInput` es otro evento de HTML y no se usa en su lugar. |
 | `label` | `title`, `caption`, `text`, `name` | La etiqueta visible de un campo. En un botón o un badge, el texto no es `label`: es `children`. |
-| `children` | `text`, `content`, `label`, `value` | El texto de Button y Badge, y el contenido de Card. |
+| `children` | `text`, `content`, `label`, `value`, `message`, `body` | El texto de Button y Badge, el mensaje de Toast, y el contenido de Card y Dialog. |
+| `hint` | `helperText`, `helpText`, `supportText`, `caption`, `note` | La nota de ayuda debajo de un campo (Input, Textarea). Mientras el campo es `invalid`, la reemplaza `errorMessage`. |
+| `description` | `subtitle`, `subheading`, `summary`, `text` | El texto corto debajo del `title` de un componente con encabezado (Card, Dialog). |
+| `footer` | `actions`, `buttons`, `bottom` | La zona de abajo de un bloque, normalmente con sus botones (Card, Dialog). |
+| `onClose` | `onDismiss`, `onHide`, `onCancel`, `onRequestClose` | Algo se cerró: la ventana o el aviso. En Dialog es el evento `close` del elemento `<dialog>`, con el evento original. `onCancel` es otro evento de `<dialog>` (solo la tecla Esc) y no se usa en su lugar. |
 | `iconStart` | `icon`, `iconPosition`, `leftIcon`, `iconLeft`, `startIcon`, `leadingIcon`, `prefixIcon` | Icono delante del texto. Se pasa el componente de Tabler: `iconStart={IconPlus}`. Se dice "start" y no "left" porque sigue el sentido de lectura. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `iconRight`, `endIcon`, `trailingIcon`, `suffixIcon` | Icono detrás del texto. Si un componente admite los dos, son dos props: no hay una prop que diga de qué lado va un único icono. |
 
@@ -46,6 +50,8 @@ Cómo se llaman las props de los componentes de Farito DS. Una idea, un nombre, 
 
 `brand` y `neutral` siguen siendo nombres de tokens. Lo que no pueden ser es valores de `variant`: la prop dice para qué sirve el componente, y el token dice de qué color se pinta.
 
+Toast usa los mismos cuatro valores de estado, `info`, `success`, `warning` y `error`, con los tokens de su rol: `toast.background.info.subtle`, `toast.icon.info`, `toast.border.info`.
+
 `error`, `info`, `success` y `warning` se llaman igual que su rol de tokens, porque nombran un estado y no un peso visual. `primary`, `secondary` y `ghost` dicen cuánto pesa el componente, y por eso no se llaman como sus tokens.
 
 ---
@@ -61,7 +67,8 @@ Si HTML ya tiene un nombre para algo, se usa ese nombre, con el mismo significad
 | `type` | `buttonType`, `inputType`, `htmlType` |
 | `name` | `fieldName`, `inputName` |
 | `title` | `tooltip`, `tooltipText` |
-| `id`, `value`, `defaultValue`, `placeholder`, `required`, `readOnly`, `autoComplete`, `htmlFor`, `href`, `target`, `tabIndex` | Ningún otro nombre |
+| `id`, `value`, `defaultValue`, `placeholder`, `required`, `readOnly`, `autoComplete`, `htmlFor`, `href`, `target`, `tabIndex`, `rows` | Ningún otro nombre |
+| `open` | `isOpen`, `visible`, `show`, `shown` | Ningún otro nombre: es el atributo de `<dialog>`. En Dialog, `open` abre la ventana como modal. |
 | `aria-*`, `data-*` | Ningún otro nombre: `aria-label`, nunca `ariaLabel` ni `accessibleName` |
 | `className`, `style` y los eventos de React (`onFocus`, `onBlur`, `onKeyDown`…) | Ningún otro nombre |
 
@@ -69,10 +76,10 @@ Si HTML ya tiene un nombre para algo, se usa ese nombre, con el mismo significad
 
 | Atributo | Componente | Qué significa ahí | Qué se pierde |
 |---|---|---|---|
-| `title` | Card | El encabezado de la tarjeta | El `title` de HTML, el globo que aparece al pasar el ratón |
+| `title` | Card, Dialog y todo componente con encabezado visible ([ADR-003](./adr/003-title-encabezado.md)) | El encabezado del componente | El `title` de HTML, el globo que aparece al pasar el ratón |
 | `size` | Input | El tamaño del design system (`sm`, `md`, `lg`), igual que en Button y Badge | El `size` de HTML, el ancho del campo medido en caracteres. El ancho se da con el layout |
 
-Son los dos únicos casos. Ningún otro componente usa un atributo de HTML con otro significado.
+Son los dos únicos casos. Ningún otro atributo de HTML se usa con otro significado. Un componente nuevo con encabezado visible usa `title` sin otro ADR, y se apunta en la tabla de arriba.
 
 ### En Figma, el mismo nombre
 
