@@ -8,8 +8,8 @@
  */
 import { expect, userEvent } from 'storybook/test'
 
-/** Which component's tokens draw the ring: the button's or the input's. */
-export type RingOwner = 'button' | 'input'
+/** Which component's tokens draw the ring. */
+export type RingOwner = 'button' | 'input' | 'textarea'
 
 /** Minimum contrast for something that is not text, like a focus ring. */
 const MIN_CONTRAST = 3

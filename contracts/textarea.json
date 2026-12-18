@@ -1,0 +1,277 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from './components'",
+  "purpose": "Campo de varias líneas para escribir texto libre, con su etiqueta, su nota de ayuda y su mensaje de error: las notas de una consulta, cómo se sintió alguien esta semana.",
+  "neverUseFor": [
+    "Un dato corto de una línea, como un nombre o un email: eso es un Input.",
+    "Elegir entre opciones cerradas, como una especialidad médica: eso es una lista de opciones, no un campo libre.",
+    "Mostrar un texto que no se puede cambiar, como lo que escribió el médico: se muestra como texto, no como un área desactivada."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Etiqueta visible encima del área. Obligatoria si no hay aria-label ni aria-labelledby.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nota de ayuda debajo del área. Se oculta mientras el área es inválida.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Lo escrito no vale: borde de error y aria-invalid. Siempre va con errorMessage.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Qué está mal y cómo arreglarlo. Se muestra debajo mientras invalid es true, en lugar de la nota.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño del texto y del relleno. El alto lo da rows.",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Cuántas líneas se ven sin desplazarse. La persona puede agrandarla hacia abajo.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id del área. Si no se pasa, se genera uno para unir la etiqueta y los mensajes.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo de lo que se escribe. Desaparece al escribir: no reemplaza a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Campo obligatorio: muestra un asterisco y el lector lo anuncia como obligatorio.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Lo desactiva: no se puede escribir ni agrandar, y sale del recorrido con Tab.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre para el lector de pantalla cuando no hay etiqueta visible.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Id del elemento que le da nombre, en lugar de label o aria-label.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Clases extra sobre el <textarea>, no sobre el bloque entero. Solo para colocarlo.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "focus-visible",
+        "description": "Tiene el foco del teclado: aparece el anillo de foco doble."
+      },
+      {
+        "name": "placeholder",
+        "description": "Está vacía y tiene placeholder: se ve el ejemplo en gris."
+      }
+    ],
+    "authored": [
+      {
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Lo escrito no vale. Borde de error, aria-invalid y, debajo, errorMessage con su icono."
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "No se puede escribir ni agrandar. Fondo y texto grises."
+      },
+      {
+        "name": "required",
+        "prop": "required",
+        "description": "Hay que completarla. Asterisco junto a la etiqueta."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "Bloque que apila etiqueta, área y mensaje."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": true,
+      "description": "Etiqueta visible, unida al área con for e id."
+    },
+    {
+      "part": "requiredMark",
+      "element": "span",
+      "optional": true,
+      "description": "Asterisco de obligatorio. Oculto para el lector, que ya lo sabe por required."
+    },
+    {
+      "part": "field",
+      "element": "textarea",
+      "optional": false,
+      "description": "El área donde se escribe. Se puede agrandar hacia abajo."
+    },
+    {
+      "part": "supportText",
+      "element": "p",
+      "optional": true,
+      "description": "Nota de ayuda o mensaje de error, unido al área con aria-describedby."
+    },
+    {
+      "part": "errorIcon",
+      "element": "svg (IconAlertCircle)",
+      "optional": true,
+      "description": "Icono delante del mensaje de error. Oculto para el lector: el texto ya lo dice."
+    }
+  ],
+  "tokens": [
+    "textarea.background.neutral",
+    "textarea.background.neutral.disabled",
+    "textarea.text.neutral",
+    "textarea.text.neutral.disabled",
+    "textarea.border.neutral.strong",
+    "textarea.border.error",
+    "textarea.border.focus",
+    "textarea.border.focus.inverted",
+    "textarea.font-size.sm",
+    "textarea.font-size.md",
+    "textarea.font-size.lg",
+    "textarea.line-height.sm",
+    "textarea.line-height.md",
+    "textarea.line-height.lg",
+    "textarea.font-weight",
+    "textarea.padding-x.sm",
+    "textarea.padding-x.md",
+    "textarea.padding-x.lg",
+    "textarea.padding-y.sm",
+    "textarea.padding-y.md",
+    "textarea.padding-y.lg",
+    "textarea.gap",
+    "textarea.focus-offset",
+    "textarea.focus-gap.background.neutral",
+    "textarea.radius",
+    "textarea.border-width.default",
+    "textarea.border-width.focus",
+    "textarea.placeholder.text.neutral.subtle",
+    "textarea.label.text.neutral",
+    "textarea.label.font-size",
+    "textarea.label.line-height",
+    "textarea.label.font-weight",
+    "textarea.required.text.neutral.subtle",
+    "textarea.required.margin-left",
+    "textarea.hint.text.neutral.subtle",
+    "textarea.hint.text.error",
+    "textarea.hint.icon.error",
+    "textarea.hint.icon.size",
+    "textarea.hint.font-size",
+    "textarea.hint.line-height",
+    "textarea.hint.font-weight",
+    "textarea.hint.gap"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Lleva el foco al área y muestra el anillo de foco doble. Las áreas desactivadas se saltan."
+      },
+      {
+        "keys": "Shift + Tab",
+        "action": "Vuelve al elemento anterior."
+      },
+      {
+        "keys": "Enter",
+        "action": "Empieza una línea nueva. No envía el formulario ni saca el foco del área."
+      },
+      {
+        "keys": "Letras y números",
+        "action": "Escriben en el área."
+      }
+    ],
+    "notes": [
+      "El lector la anuncia como un campo de texto de varias líneas (aria-multiline lo pone el navegador).",
+      "Nombre accesible (regla 3): la etiqueta visible o, si el diseño no tiene lugar para ella, aria-label o aria-labelledby. El placeholder no cuenta como nombre. TypeScript no deja escribir un área sin ninguno.",
+      "El error no se comunica solo con color: con invalid, el área lleva aria-invalid y errorMessage aparece debajo con su icono. El mensaje o la nota se leen al entrar al área gracias a aria-describedby.",
+      "El error se marca con invalid y se explica con errorMessage, nunca con aria-invalid ni aria-describedby desde fuera: reemplazarían los que pone el componente y el lector dejaría de leer la nota o el error.",
+      "Iconos (regla 4): el icono del error y el asterisco están ocultos con aria-hidden.",
+      "Teclado (regla 2): la historia Keyboard recorre con Tab tres áreas (una con error) y salta la desactivada, comprueba el anillo doble y escribe dos líneas con Enter sin perder el foco. Pasa en modo claro y oscuro.",
+      "Contraste (regla 1): usa los mismos colores semánticos que Input, y todas sus parejas pasan en docs/contraste.md, en modo claro y oscuro. El estado desactivado queda fuera de la regla.",
+      "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Elegir tamaño y cuántas filas se ven (rows).",
+      "Escribir la etiqueta, la nota, el mensaje de error y el placeholder.",
+      "Colocarla con className: márgenes o alineación del área."
+    ],
+    "mustEscalateToDS": [
+      "Tamaños o estados nuevos.",
+      "Colores, rellenos, radios o tipografía distintos de sus tokens.",
+      "Que crezca sola con el texto, o que no se pueda agrandar.",
+      "Cambiar cómo se muestra o se anuncia el error.",
+      "Cambiar el anillo de foco."
+    ]
+  }
+}

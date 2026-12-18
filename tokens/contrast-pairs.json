@@ -11,9 +11,10 @@
     }
   },
   "ignore": {
-    "$description": "Los estados deshabilitados no entran en ninguna regla, ni como color ni como fondo: un control deshabilitado no se puede usar, y WCAG no le pide contraste (docs/accesibilidad.md). Se quitan por su nombre, así que un disabled nuevo también queda fuera solo.",
+    "$description": "Los estados deshabilitados no entran en ninguna regla, ni como color ni como fondo: un control deshabilitado no se puede usar, y WCAG no le pide contraste (docs/accesibilidad.md). Se quitan por su nombre, así que un disabled nuevo también queda fuera solo. También queda fuera color.background.neutral.overlay, el fondo translúcido de detrás de una ventana modal: nunca lleva texto ni iconos encima, porque la ventana tiene su propio fondo.",
     "tokens": [
-      "*.disabled"
+      "*.disabled",
+      "color.background.neutral.overlay"
     ]
   },
   "backgrounds": {

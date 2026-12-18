@@ -6,7 +6,7 @@ Cada pareja de color y fondo que piden las reglas de [`tokens/contrast-pairs.jso
 
 Debajo de cada número, los dos primitivos que se compararon: color / fondo. Los números se cortan, no se redondean: un 4,499 se escribe 4,49 y no pasa.
 
-Quedan fuera de todas las reglas: `*.disabled`. Los estados deshabilitados no entran en ninguna regla, ni como color ni como fondo: un control deshabilitado no se puede usar, y WCAG no le pide contraste (docs/accesibilidad.md). Se quitan por su nombre, así que un disabled nuevo también queda fuera solo.
+Quedan fuera de todas las reglas: `*.disabled`, `color.background.neutral.overlay`. Los estados deshabilitados no entran en ninguna regla, ni como color ni como fondo: un control deshabilitado no se puede usar, y WCAG no le pide contraste (docs/accesibilidad.md). Se quitan por su nombre, así que un disabled nuevo también queda fuera solo. También queda fuera color.background.neutral.overlay, el fondo translúcido de detrás de una ventana modal: nunca lleva texto ni iconos encima, porque la ventana tiene su propio fondo.
 
 ## Resumen
 
