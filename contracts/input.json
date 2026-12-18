@@ -23,23 +23,31 @@
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Nota de ayuda debajo del campo. Se oculta mientras hay error.",
+      "description": "Nota de ayuda debajo del campo. Se oculta mientras el campo es inválido.",
       "inherited": false
     },
     {
-      "name": "error",
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Lo escrito no vale: borde de error y aria-invalid. Siempre va con errorMessage.",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Mensaje de error. Si está, el campo se marca como inválido y el mensaje reemplaza a la nota.",
+      "description": "Qué está mal y cómo arreglarlo. Se muestra debajo del campo mientras invalid es true, en lugar de la nota.",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "ComponentType<IconProps>",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler dentro del campo, a la izquierda.",
+      "description": "Icono de Tabler dentro del campo, delante del texto.",
       "inherited": false
     },
     {
@@ -128,9 +136,9 @@
     ],
     "authored": [
       {
-        "name": "error",
-        "prop": "error",
-        "description": "Lo escrito no vale. Borde de error, mensaje con icono debajo y aria-invalid."
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Lo escrito no vale. Borde de error, aria-invalid y, debajo, errorMessage con su icono."
       },
       {
         "name": "disabled",
@@ -257,8 +265,8 @@
     "notes": [
       "El rol depende de type: textbox para text, email o tel; searchbox para search; spinbutton para number.",
       "Nombre accesible (regla 3): la etiqueta visible o, si el diseño no tiene lugar para ella, aria-label o aria-labelledby. El placeholder no cuenta como nombre. TypeScript no deja escribir un campo sin ninguno.",
-      "El error no se comunica solo con color: el mensaje cambia, aparece el icono y el campo lleva aria-invalid. El mensaje o la nota se leen al entrar al campo gracias a aria-describedby.",
-      "No pasar aria-describedby ni aria-invalid desde fuera: reemplazan los que pone el componente y el lector deja de leer la nota o el error.",
+      "El error no se comunica solo con color: con invalid, el campo lleva aria-invalid y errorMessage aparece debajo con su icono. El mensaje o la nota se leen al entrar al campo gracias a aria-describedby.",
+      "El error se marca con invalid y se explica con errorMessage, nunca con aria-invalid ni aria-describedby desde fuera: reemplazarían los que pone el componente y el lector dejaría de leer la nota o el error. Un campo invalid sin errorMessage se ve en rojo pero no dice por qué.",
       "Iconos (regla 4): el icono del campo, el del error y el asterisco están ocultos con aria-hidden.",
       "Teclado (regla 2): la historia Keyboard recorre con Tab cinco campos (con icono, con error y uno desactivado que se salta), comprueba el anillo doble y escribe en uno. Pasa en modo claro y oscuro.",
       "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. Texto, placeholder, etiqueta, nota y error pasan sobre el fondo del campo o de la página; el icono y los bordes (normal, error y foco) también. El estado desactivado queda fuera de la regla.",
@@ -271,7 +279,7 @@
   "governance": {
     "mayExtendLocally": [
       "Elegir tamaño, icono de Tabler y type.",
-      "Escribir la etiqueta, la nota, el error y el placeholder.",
+      "Escribir la etiqueta, la nota, el mensaje de error y el placeholder.",
       "Colocarlo con className: márgenes o alineación del campo."
     ],
     "mustEscalateToDS": [

@@ -10,8 +10,8 @@ export interface CardProps extends Omit<ComponentPropsWithRef<'div'>, 'title'> {
   title?: ReactNode
   /** A line of context below the heading. */
   description?: ReactNode
-  /** Tabler icon shown next to the heading. */
-  icon?: ComponentType<IconProps>
+  /** Tabler icon before the heading. */
+  iconStart?: ComponentType<IconProps>
   /** Right-hand side of the header: a button, a badge, whatever is needed. */
   action?: ReactNode
   /** Bottom area, separated by a rule. */
@@ -35,7 +35,7 @@ export interface CardProps extends Omit<ComponentPropsWithRef<'div'>, 'title'> {
 export function Card({
   title,
   description,
-  icon: Icon,
+  iconStart: IconStart,
   action,
   footer,
   headingLevel = 3,
@@ -60,8 +60,8 @@ export function Card({
       {hasHeader && (
         <div className="flex items-start justify-between gap-card-header-gap px-card-padding pt-card-padding">
           <div className="flex min-w-0 items-start gap-card-icon-gap">
-            {Icon && (
-              <Icon
+            {IconStart && (
+              <IconStart
                 stroke={2}
                 aria-hidden="true"
                 className="mt-card-icon-margin-top size-card-icon-size shrink-0 text-card-icon-brand"

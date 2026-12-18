@@ -11,7 +11,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    icon: { control: false },
+    iconStart: { control: false },
   },
   args: { label: 'Nombre', placeholder: 'Cómo te llamás' },
   decorators: [
@@ -45,8 +45,8 @@ export const Sizes: Story = {
 export const WithIcon: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      <Input label="Email" type="email" icon={IconMail} placeholder="tu@email.com" />
-      <Input label="Buscar" icon={IconSearch} placeholder="Buscar receta" />
+      <Input label="Email" type="email" iconStart={IconMail} placeholder="tu@email.com" />
+      <Input label="Buscar" iconStart={IconSearch} placeholder="Buscar receta" />
     </div>
   ),
 }
@@ -68,9 +68,10 @@ export const States: Story = {
       <Input
         label="Con error"
         type="email"
-        icon={IconMail}
+        iconStart={IconMail}
         defaultValue="pato@"
-        error="Falta lo que va después de la arroba."
+        invalid
+        errorMessage="Falta lo que va después de la arroba."
       />
       <Input
         label="Obligatorio"
@@ -93,7 +94,7 @@ export const States: Story = {
  * not allow a field without one or the other (docs/accesibilidad.md, rule 3).
  */
 export const WithoutVisibleLabel: Story = {
-  render: () => <Input aria-label="Buscar receta" icon={IconSearch} placeholder="Buscar receta" />,
+  render: () => <Input aria-label="Buscar receta" iconStart={IconSearch} placeholder="Buscar receta" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Buscar receta' })).toBeInTheDocument()
   },
@@ -108,10 +109,10 @@ export const Keyboard: Story = {
   render: () => (
     <div className="flex flex-col gap-space-md">
       <Input label="Nombre" placeholder="Cómo te llamás" />
-      <Input label="Email" type="email" icon={IconMail} placeholder="tu@email.com" />
-      <Input label="Teléfono" defaultValue="11 555" error="Faltan números." />
+      <Input label="Email" type="email" iconStart={IconMail} placeholder="tu@email.com" />
+      <Input label="Teléfono" defaultValue="11 555" invalid errorMessage="Faltan números." />
       <Input label="Bloqueado" disabled placeholder="No editable" />
-      <Input label="Buscar" icon={IconSearch} placeholder="Buscar receta" />
+      <Input label="Buscar" iconStart={IconSearch} placeholder="Buscar receta" />
     </div>
   ),
   play: async ({ canvas, userEvent }) => {

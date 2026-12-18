@@ -102,7 +102,7 @@ Un anillo de un solo color, azul de marca (`brand.600`), sobre esa misma cabecer
 |---|---|---|
 | **Su texto** | Siempre que tenga texto visible | `<Button>Guardar</Button>` → "Guardar, botón" |
 | **Su `label`** | En los campos de un formulario | `<Input label="Nombre" />` → "Nombre, campo de texto" |
-| **Un `aria-label`** | Solo cuando no hay texto visible, como un botón que es solo un icono | `<Button icon={IconSearch} aria-label="Buscar" />` → "Buscar, botón" |
+| **Un `aria-label`** | Solo cuando no hay texto visible, como un botón que es solo un icono | `<Button iconStart={IconSearch} aria-label="Buscar" />` → "Buscar, botón" |
 
 El nombre dice **qué hace**, no cómo se ve: "Buscar", no "Lupa".
 
@@ -112,14 +112,14 @@ El nombre dice **qué hace**, no cómo se ve: "Buscar", no "Lupa".
 
 ```tsx
 <Input label="Medicamento" placeholder="Por ejemplo, ibuprofeno" />
-<Button icon={IconTrash} variant="danger" aria-label="Borrar recordatorio" />
+<Button iconStart={IconTrash} variant="error" aria-label="Borrar recordatorio" />
 ```
 
 **❌ Mal**
 
 ```tsx
 <Input placeholder="Medicamento" />
-<Button icon={IconTrash} variant="danger" />
+<Button iconStart={IconTrash} variant="error" />
 ```
 
 El texto de ejemplo desaparece en cuanto se empieza a escribir y muchos lectores no lo leen como nombre. El botón de la papelera se anuncia como "botón", sin más: ¿borra el recordatorio, la cita o la receta?
@@ -157,9 +157,9 @@ El texto de ejemplo desaparece en cuanto se empieza a escribir y muchos lectores
 ```tsx
 <h1>Mi salud</h1>
 <h2>Próximas citas</h2>
-<Card title="Dentista" headingLevel={3} icon={IconCalendar}>…</Card>
+<Card title="Dentista" headingLevel={3} iconStart={IconCalendar}>…</Card>
 
-<Badge tone="warning" icon={IconAlertTriangle}>Vence pronto</Badge>
+<Badge variant="warning" iconStart={IconAlertTriangle}>Vence pronto</Badge>
 ```
 
 Los encabezados bajan de uno en uno. El icono del calendario y el del triángulo son decorativos, porque el texto de al lado ya dice lo mismo: los componentes los ocultan solos con `aria-hidden`.

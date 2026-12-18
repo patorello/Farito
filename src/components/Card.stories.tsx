@@ -12,7 +12,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     headingLevel: { control: 'inline-radio', options: [2, 3, 4] },
-    icon: { control: false },
+    iconStart: { control: false },
     action: { control: false },
     footer: { control: false },
   },
@@ -42,9 +42,9 @@ export const Complete: Story = {
     <Card
       title="Enalapril 10 mg"
       description="1 comprimido por la mañana"
-      icon={IconPill}
+      iconStart={IconPill}
       action={
-        <Badge tone="success" dot>
+        <Badge variant="success" dot>
           Activa
         </Badge>
       }
@@ -73,7 +73,7 @@ export const Parts: Story = {
       <Card
         title="Título con icono"
         description="Y una descripción debajo"
-        icon={IconCalendarEvent}
+        iconStart={IconCalendarEvent}
       />
       <Card
         title="Con pie, sin cuerpo"
@@ -112,7 +112,7 @@ export const Keyboard: Story = {
     <Card
       title="Turno con el dentista"
       description="Martes 14, 10:30"
-      icon={IconCalendarEvent}
+      iconStart={IconCalendarEvent}
       action={
         <Button size="sm" variant="ghost">
           Editar

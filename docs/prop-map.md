@@ -37,13 +37,16 @@ Cómo se llaman las props de los componentes de Farito DS. Una idea, un nombre, 
 | Correcto | Prohibido | Notas |
 |---|---|---|
 | `primary` | `brand`, `main`, `default`, `solid` | La acción principal de la pantalla. Usa los tokens del rol **brand**: `button.background.brand`, `button.text.brand.inverted`. |
-| `secondary` | `neutral`, `outline`, `outlined` | Acciones de apoyo. Usa los tokens del rol **neutral** con borde: `button.background.neutral`, `button.border.neutral.strong`, `button.text.neutral`. |
+| `secondary` | `neutral`, `outline`, `outlined` | Acciones de apoyo. Usa los tokens del rol **neutral** con borde: `button.background.neutral`, `button.border.neutral.strong`, `button.text.neutral`. En Badge es la etiqueta gris, sin estado: `badge.background.neutral.strong`, `badge.text.neutral`. |
 | `ghost` | `tertiary`, `text`, `link`, `subtle`, `plain` | Acciones de poco peso. Usa los tokens del rol **neutral** sin fondo en reposo: solo `button.background.neutral.hover` y `.pressed`. |
-| `error` | `danger`, `destructive`, `critical`, `negative` | Lo que borra o no se puede deshacer, o un estado de error. Usa los tokens del rol **error**: `button.background.error`, `button.text.error.inverted`. |
+| `error` | `danger`, `destructive`, `critical`, `negative` | Lo que borra o no se puede deshacer, o un estado de error. Usa los tokens del rol **error**: `button.background.error`, `button.text.error.inverted`; en Badge, `badge.background.error.subtle`, `badge.text.error`. |
+| `info` | `notice`, `informative`, `note` | Un dato a tener en cuenta, sin urgencia: un turno programado. Usa los tokens del rol **info**: `badge.background.info.subtle`, `badge.text.info`. |
+| `success` | `positive`, `ok`, `valid`, `done` | Algo que está bien o al día. Usa los tokens del rol **success**: `badge.background.success.subtle`, `badge.text.success`. |
+| `warning` | `caution`, `alert`, `attention` | Algo que pide atención pronto, como un control por vencer. Usa los tokens del rol **warning**: `badge.background.warning.subtle`, `badge.text.warning`. |
 
 `brand` y `neutral` siguen siendo nombres de tokens. Lo que no pueden ser es valores de `variant`: la prop dice para qué sirve el componente, y el token dice de qué color se pinta.
 
-`error` es el único valor que se llama igual que su rol de tokens, porque nombra un estado y no un peso visual. Los otros valores de estado (`info`, `success`, `warning`) todavía no están en esta tabla. Cuando un componente los use como `variant`, siguen esta misma regla y se suman acá.
+`error`, `info`, `success` y `warning` se llaman igual que su rol de tokens, porque nombran un estado y no un peso visual. `primary`, `secondary` y `ghost` dicen cuánto pesa el componente, y por eso no se llaman como sus tokens.
 
 ---
 

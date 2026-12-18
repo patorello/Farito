@@ -19,12 +19,14 @@ export type InputProps = InputOwnProps & InputName
 
 interface InputOwnProps
   extends Omit<ComponentPropsWithRef<'input'>, 'size' | 'aria-label' | 'aria-labelledby'> {
-  /** Note below the field. Hidden while there is an error. */
+  /** Note below the field. Hidden while the field is invalid. */
   hint?: string
-  /** Error message. When present, the field is flagged as invalid. */
-  error?: string
-  /** Tabler icon drawn inside the field, on the left. */
-  icon?: ComponentType<IconProps>
+  /** The value is not valid: red border and aria-invalid. Always pair it with errorMessage. */
+  invalid?: boolean
+  /** What is wrong and how to fix it. Shown below the field while it is invalid. */
+  errorMessage?: string
+  /** Tabler icon drawn inside the field, before the text. */
+  iconStart?: ComponentType<IconProps>
   /** How big the field is. */
   size?: InputSize
 }
@@ -69,8 +71,9 @@ const ICON_PLACEMENT: Record<InputSize, string> = {
 export function Input({
   label,
   hint,
-  error,
-  icon: Icon,
+  invalid = false,
+  errorMessage,
+  iconStart: IconStart,
   size = 'md',
   id,
   className,
@@ -81,8 +84,9 @@ export function Input({
   const generatedId = useId()
   const fieldId = id ?? generatedId
   const descriptionId = `${fieldId}-description`
-  const hasError = Boolean(error)
-  const supportText = error ?? hint
+  const hasError = invalid
+  // While invalid, the error message replaces the hint.
+  const supportText = invalid ? errorMessage : hint
 
   return (
     <div className="flex w-full flex-col gap-input-gap">
@@ -107,8 +111,8 @@ export function Input({
       )}
 
       <div className="relative">
-        {Icon && (
-          <Icon
+        {IconStart && (
+          <IconStart
             stroke={2}
             aria-hidden="true"
             className={cn(
@@ -135,7 +139,7 @@ export function Input({
             'focus-visible:shadow-[0_0_0_var(--farito-component-input-focus-offset)_var(--farito-component-input-focus-gap-background-neutral),0_0_0_calc(var(--farito-component-input-focus-offset)_+_2_*_var(--farito-component-input-border-width-focus))_var(--farito-component-input-border-focus-inverted)]',
             'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             SIZES[size],
-            Icon ? PADDING_WITH_ICON[size] : PADDING_WITHOUT_ICON[size],
+            IconStart ? PADDING_WITH_ICON[size] : PADDING_WITHOUT_ICON[size],
             hasError
               ? 'border-input-border-error'
               : 'border-input-border-neutral-strong',

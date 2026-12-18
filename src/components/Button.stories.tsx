@@ -13,11 +13,11 @@ const meta = {
   argTypes: {
     variant: {
       control: 'inline-radio',
-      options: ['primary', 'secondary', 'ghost', 'danger'],
+      options: ['primary', 'secondary', 'ghost', 'error'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    iconPosition: { control: 'inline-radio', options: ['left', 'right'] },
-    icon: { control: false },
+    iconStart: { control: false },
+    iconEnd: { control: false },
   },
   args: { children: 'Guardar' },
 } satisfies Meta<typeof Button>
@@ -28,14 +28,14 @@ type Story = StoryObj<typeof meta>
 /** Play with every prop from the controls panel. */
 export const Playground: Story = {}
 
-/** The four weights. Primary is the main action, danger is destructive. */
+/** The four weights. Primary is the main action, error is destructive. */
 export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button variant="primary">Guardar</Button>
       <Button variant="secondary">Cancelar</Button>
       <Button variant="ghost">Ver más</Button>
-      <Button variant="danger" icon={IconTrash}>
+      <Button variant="error" iconStart={IconTrash}>
         Eliminar
       </Button>
     </div>
@@ -45,13 +45,13 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm" icon={IconPlus}>
+      <Button size="sm" iconStart={IconPlus}>
         Pequeño
       </Button>
-      <Button size="md" icon={IconPlus}>
+      <Button size="md" iconStart={IconPlus}>
         Mediano
       </Button>
-      <Button size="lg" icon={IconPlus}>
+      <Button size="lg" iconStart={IconPlus}>
         Grande
       </Button>
     </div>
@@ -62,11 +62,11 @@ export const Sizes: Story = {
 export const WithIcon: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button icon={IconDownload}>Icono a la izquierda</Button>
-      <Button icon={IconDownload} iconPosition="right" variant="secondary">
-        Icono a la derecha
+      <Button iconStart={IconDownload}>Icono delante</Button>
+      <Button iconEnd={IconDownload} variant="secondary">
+        Icono detrás
       </Button>
-      <Button variant="secondary" icon={IconSearch} aria-label="Buscar" />
+      <Button variant="secondary" iconStart={IconSearch} aria-label="Buscar" />
     </div>
   ),
 }
@@ -80,7 +80,7 @@ export const States: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button>Normal</Button>
-      <Button loading>Guardar</Button>
+      <Button isLoading>Guardar</Button>
       <Button disabled>Bloqueado</Button>
     </div>
   ),
@@ -89,7 +89,7 @@ export const States: Story = {
 export const FullWidth: Story = {
   render: () => (
     <div className="w-80">
-      <Button fullWidth icon={IconPlus}>
+      <Button fullWidth iconStart={IconPlus}>
         Ocupa todo el ancho
       </Button>
     </div>
@@ -109,10 +109,10 @@ export const Keyboard: Story = {
         <Button onClick={args.onClick}>Guardar</Button>
         <Button variant="secondary">Cancelar</Button>
         <Button variant="ghost">Ver más</Button>
-        <Button variant="danger" icon={IconTrash}>
+        <Button variant="error" iconStart={IconTrash}>
           Eliminar
         </Button>
-        <Button variant="secondary" icon={IconSearch} aria-label="Buscar" />
+        <Button variant="secondary" iconStart={IconSearch} aria-label="Buscar" />
         <Button disabled>Bloqueado</Button>
       </div>
       <div className="flex flex-wrap items-center gap-space-sm rounded-radius-md bg-background-brand p-space-md">
@@ -142,7 +142,7 @@ function SaveWithLoading({ onClick }: { onClick: () => void }) {
   const [loading, setLoading] = useState(false)
   return (
     <Button
-      loading={loading}
+      isLoading={loading}
       onClick={() => {
         onClick()
         setLoading(true)
