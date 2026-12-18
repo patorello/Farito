@@ -4,15 +4,15 @@ Una fila por componente de `src/components/`. Este archivo es la **fuente única
 
 Cuando se crea un componente nuevo, se añade su fila aquí en la misma PR.
 
-| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad | Contrato |
-|---|---|---|---|---|---|---|
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Nombre accesible | Accesibilidad | Contrato | Tests |
+|---|---|---|---|---|---|---|---|
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Cómo leer la tabla
 
@@ -43,4 +43,6 @@ Las únicas clases de Tailwind que quedan son de colocación, que no son valores
 
 **Contrato**: el componente tiene su contrato en `contracts/`, con el nombre del componente en minúsculas (`contracts/button.json`). El contrato dice para qué sirve y para qué no, sus props, estados y partes, qué tokens usa, cómo cumple la accesibilidad y qué puede cambiar una pantalla por su cuenta. Lleva ✅ si cumple [`contracts/contract.schema.json`](../contracts/contract.schema.json) y todos los tokens de su campo `tokens` existen en `tokens/tokens.json`. Los campos opcionales `guidelines` y `content` solo están escritos en Dialog (`guidelines`) y Toast (`content`).
 
-A medida que el design system crezca se irán añadiendo otras columnas (tests, documentación de uso), siempre en este mismo archivo.
+**Tests**: el componente tiene su test de lógica junto a él, con el mismo nombre (`Button.test.tsx`), y pasa con `npm test`. Prueba lo que hace cada prop y cada estado de su contrato: que `isLoading` bloquea el botón, que `invalid` une el mensaje de error al campo, que Dialog se abre con `open`. No repite lo que ya prueba Storybook: el teclado, el anillo de foco y el panel Accessibility se quedan en sus historias, en un navegador real.
+
+A medida que el design system crezca se irán añadiendo otras columnas (documentación de uso), siempre en este mismo archivo.
