@@ -10,14 +10,14 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    tone: {
+    variant: {
       control: 'inline-radio',
-      options: ['neutral', 'info', 'success', 'warning', 'danger'],
+      options: ['secondary', 'info', 'success', 'warning', 'error'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
-    icon: { control: false },
+    iconStart: { control: false },
   },
-  args: { children: 'Al día', tone: 'success' },
+  args: { children: 'Al día', variant: 'success' },
 } satisfies Meta<typeof Badge>
 
 export default meta
@@ -34,11 +34,11 @@ export const Playground: Story = {}
 export const Tones: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge tone="neutral">Borrador</Badge>
-      <Badge tone="info">Programado</Badge>
-      <Badge tone="success">Al día</Badge>
-      <Badge tone="warning">Por vencer</Badge>
-      <Badge tone="danger">Vencido</Badge>
+      <Badge variant="secondary">Borrador</Badge>
+      <Badge variant="info">Programado</Badge>
+      <Badge variant="success">Al día</Badge>
+      <Badge variant="warning">Por vencer</Badge>
+      <Badge variant="error">Vencido</Badge>
     </div>
   ),
 }
@@ -46,10 +46,10 @@ export const Tones: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge size="sm" tone="info">
+      <Badge size="sm" variant="info">
         Pequeña
       </Badge>
-      <Badge size="md" tone="info">
+      <Badge size="md" variant="info">
         Mediana
       </Badge>
     </div>
@@ -60,16 +60,16 @@ export const Sizes: Story = {
 export const WithDotAndIcon: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge tone="success" dot>
+      <Badge variant="success" dot>
         Activa
       </Badge>
-      <Badge tone="warning" dot>
+      <Badge variant="warning" dot>
         Pendiente
       </Badge>
-      <Badge tone="info" icon={IconCalendarEvent}>
+      <Badge variant="info" iconStart={IconCalendarEvent}>
         Turno confirmado
       </Badge>
-      <Badge tone="success" icon={IconCheck} size="sm">
+      <Badge variant="success" iconStart={IconCheck} size="sm">
         Hecho
       </Badge>
     </div>
@@ -85,11 +85,11 @@ export const Keyboard: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-space-sm">
       <Button variant="secondary">Antes</Button>
-      <Badge tone="success">Al día</Badge>
-      <Badge tone="warning" dot>
+      <Badge variant="success">Al día</Badge>
+      <Badge variant="warning" dot>
         Por vencer
       </Badge>
-      <Badge tone="info" icon={IconCalendarEvent}>
+      <Badge variant="info" iconStart={IconCalendarEvent}>
         Turno confirmado
       </Badge>
       <Button variant="secondary">Después</Button>

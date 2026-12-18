@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react'
 import { IconLoader2, type IconProps } from '@tabler/icons-react'
 import { cn } from './cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'error'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 /**
@@ -23,12 +23,12 @@ interface ButtonOwnProps
   variant?: ButtonVariant
   /** How big it is. */
   size?: ButtonSize
-  /** Optional Tabler icon. Pass the component, not the element: icon={IconPlus} */
-  icon?: ComponentType<IconProps>
-  /** Which side of the label the icon sits on. */
-  iconPosition?: 'left' | 'right'
+  /** Tabler icon before the label. Pass the component, not the element: iconStart={IconPlus} */
+  iconStart?: ComponentType<IconProps>
+  /** Tabler icon after the label. */
+  iconEnd?: ComponentType<IconProps>
   /** Shows a spinner and blocks the button while the action is running. */
-  loading?: boolean
+  isLoading?: boolean
   /** Takes up the full available width. Useful on mobile or inside a form. */
   fullWidth?: boolean
 }
@@ -55,29 +55,33 @@ const BASE =
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
     'bg-button-background-brand text-button-text-brand-inverted ' +
-    'hover:bg-button-background-brand-hover active:bg-button-background-brand-pressed ' +
     'disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
   secondary:
     'border-button-border-width-default border-button-border-neutral-strong ' +
     'bg-button-background-neutral text-button-text-neutral ' +
-    'hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed ' +
     'disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
-  // ghost has no background at rest, so it has none when disabled either.
-  ghost:
-    'text-button-text-neutral ' +
-    'hover:bg-button-background-neutral-hover active:bg-button-background-neutral-pressed ' +
-    'disabled:bg-transparent aria-disabled:bg-transparent',
-  danger:
+  // ghost has no background at rest, and keeps none when blocked: its hover
+  // and pressed backgrounds below only apply while the button can be used.
+  ghost: 'text-button-text-neutral',
+  error:
     'bg-button-background-error text-button-text-error-inverted ' +
-    'hover:bg-button-background-error-hover active:bg-button-background-error-pressed ' +
     'disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
+}
+
+// Hover and pressed backgrounds, only while the button can be used: `enabled:`
+// leaves out a disabled button, and they are not added at all while loading.
+const INTERACTIVE: Record<ButtonVariant, string> = {
+  primary: 'enabled:hover:bg-button-background-brand-hover enabled:active:bg-button-background-brand-pressed',
+  secondary: 'enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
+  ghost: 'enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
+  error: 'enabled:hover:bg-button-background-error-hover enabled:active:bg-button-background-error-pressed',
 }
 
 const ICON_COLORS: Record<ButtonVariant, string> = {
   primary: 'text-button-icon-brand-inverted',
   secondary: 'text-button-icon-neutral',
   ghost: 'text-button-icon-neutral',
-  danger: 'text-button-icon-error-inverted',
+  error: 'text-button-icon-error-inverted',
 }
 
 const SIZES: Record<ButtonSize, string> = {
@@ -98,7 +102,7 @@ const ICON_SIZES: Record<ButtonSize, string> = {
  * When the button holds only an icon and no label, pass aria-label so a
  * screen reader can tell what it does.
  *
- * While `loading`, the button ignores clicks but stays focusable: a keyboard
+ * While `isLoading`, the button ignores clicks but stays focusable: a keyboard
  * user who pressed it keeps their place instead of being sent back to the top
  * of the page, which is what happens when a focused button becomes disabled.
  *
@@ -109,9 +113,9 @@ const ICON_SIZES: Record<ButtonSize, string> = {
 export function Button({
   variant = 'primary',
   size = 'md',
-  icon: Icon,
-  iconPosition = 'left',
-  loading = false,
+  iconStart: IconStart,
+  iconEnd: IconEnd,
+  isLoading = false,
   fullWidth = false,
   disabled,
   className,
@@ -122,7 +126,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   // Loading blocks the button without disabling it, so it keeps the focus.
-  const isLoadingBlocked = loading && !disabled
+  const isLoadingBlocked = isLoading && !disabled
   // The size comes from the class, so the icon's own size attribute is not used.
   const iconClass = cn(
     ICON_SIZES[size],
@@ -130,23 +134,28 @@ export function Button({
     'group-disabled:text-button-icon-neutral-disabled group-aria-disabled:text-button-icon-neutral-disabled',
   )
 
-  const iconElement = loading ? (
-    <IconLoader2
-      stroke={2}
-      className={cn('animate-spin', iconClass)}
-      aria-hidden="true"
-    />
-  ) : Icon ? (
-    <Icon stroke={2} aria-hidden="true" className={iconClass} />
-  ) : null
+  const spinner = (
+    <IconLoader2 stroke={2} className={cn('animate-spin', iconClass)} aria-hidden="true" />
+  )
+  // While loading, the spinner takes the place of the start icon, or of the
+  // end icon when that is the only one, so the label does not jump.
+  const spinnerAtEnd = isLoading && !IconStart && Boolean(IconEnd)
+
+  let startElement = null
+  if (isLoading && !spinnerAtEnd) startElement = spinner
+  else if (IconStart) startElement = <IconStart stroke={2} aria-hidden="true" className={iconClass} />
+
+  let endElement = null
+  if (spinnerAtEnd) endElement = spinner
+  else if (IconEnd) endElement = <IconEnd stroke={2} aria-hidden="true" className={iconClass} />
 
   return (
     <button
       type={type}
       disabled={disabled}
-      aria-label={loading && ariaLabel ? `${ariaLabel} (cargando)` : ariaLabel}
+      aria-label={isLoading && ariaLabel ? `${ariaLabel} (cargando)` : ariaLabel}
       aria-disabled={isLoadingBlocked || undefined}
-      aria-busy={loading || undefined}
+      aria-busy={isLoading || undefined}
       onClick={(event) => {
         // preventDefault also stops a submit button from sending its form again.
         if (isLoadingBlocked) event.preventDefault()
@@ -156,20 +165,21 @@ export function Button({
         'group',
         BASE,
         VARIANTS[variant],
+        !isLoadingBlocked && INTERACTIVE[variant],
         SIZES[size],
         fullWidth && 'w-full',
         className,
       )}
       {...rest}
     >
-      {iconPosition === 'left' && iconElement}
+      {startElement}
       {children}
-      {iconPosition === 'right' && iconElement}
+      {endElement}
       {/* What the spinner says, for screen readers. An aria-label replaces
           this text, so it gets the same ending above. Parentheses, not a
           comma: browsers put a space around this hidden text, which would
           leave the comma floating ("Guardar , cargando") on a braille line. */}
-      {loading && !ariaLabel && <span className="sr-only">{children ? '(cargando)' : 'Cargando'}</span>}
+      {isLoading && !ariaLabel && <span className="sr-only">{children ? '(cargando)' : 'Cargando'}</span>}
     </button>
   )
 }

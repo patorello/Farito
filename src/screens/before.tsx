@@ -108,7 +108,7 @@ function EmptyState({ onPick }: { onPick: (text: string) => void }) {
     <Card
       title="Contame cómo te sentís"
       description="Podés escribir con tus palabras: no hace falta que uses términos médicos."
-      icon={IconMoodSmile}
+      iconStart={IconMoodSmile}
       headingLevel={3}
     >
       <p className="mb-4">Si no sabés por dónde empezar, probá con una de estas:</p>
@@ -165,7 +165,7 @@ export default function AssistantScreen() {
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <h1 className="flex items-baseline gap-3 text-3xl font-bold tracking-tight">
             Asistente
-            <Badge tone="warning" size="sm">
+            <Badge variant="warning" size="sm">
               Maqueta
             </Badge>
           </h1>
@@ -173,7 +173,7 @@ export default function AssistantScreen() {
             <Button
               variant="ghost"
               size="sm"
-              icon={IconTrash}
+              iconStart={IconTrash}
               onClick={() => setMessages([])}
             >
               Vaciar conversación
@@ -216,12 +216,12 @@ export default function AssistantScreen() {
           <Input
             label="Tu mensaje"
             placeholder="Contame cómo te sentís hoy"
-            icon={IconMessageCircle}
+            iconStart={IconMessageCircle}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
           />
         </div>
-        <Button type="submit" icon={IconSend} disabled={draft.trim() === ''}>
+        <Button type="submit" iconStart={IconSend} disabled={draft.trim() === ''}>
           Enviar
         </Button>
       </form>

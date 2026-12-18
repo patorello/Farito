@@ -27,11 +27,11 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "ComponentType<IconProps>",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler junto al encabezado.",
+      "description": "Icono de Tabler delante del encabezado.",
       "inherited": false
     },
     {

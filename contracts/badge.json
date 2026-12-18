@@ -19,11 +19,11 @@
       "inherited": false
     },
     {
-      "name": "tone",
-      "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
-      "default": "neutral",
+      "name": "variant",
+      "type": "'secondary' | 'info' | 'success' | 'warning' | 'error'",
+      "default": "secondary",
       "required": false,
-      "description": "Qué tipo de estado comunica.",
+      "description": "Qué tipo de estado comunica. secondary es la etiqueta gris, sin estado.",
       "inherited": false
     },
     {
@@ -35,7 +35,7 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "ComponentType<IconProps>",
       "default": null,
       "required": false,
@@ -68,7 +68,7 @@
       "part": "root",
       "element": "span",
       "optional": false,
-      "description": "La etiqueta: fondo, borde y radio según el tono."
+      "description": "La etiqueta: fondo, borde y radio según la variante."
     },
     {
       "part": "dot",
@@ -133,8 +133,8 @@
       "Lectura (regla 4): el punto y el icono están ocultos con aria-hidden, así que el texto es obligatorio. TypeScript no deja escribir un badge sin texto.",
       "El color nunca va solo: el texto dice el estado, para quien no distingue colores.",
       "Si el estado cambia mientras la persona está en la pantalla, el badge no lo anuncia: hace falta una región viva (aria-live) en la pantalla.",
-      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. El texto y el punto de cada tono pasan sobre su fondo; los bordes de info, success, warning y danger, sobre la página.",
-      "El borde del tono neutral usa color.border.neutral, que la regla border-on-base deja fuera a propósito: el badge se reconoce por su fondo y su texto.",
+      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. El texto y el punto de cada variante pasan sobre su fondo; los bordes de info, success, warning y error, sobre la página.",
+      "El borde de la variante secondary usa color.border.neutral, que la regla border-on-base deja fuera a propósito: el badge se reconoce por su fondo y su texto.",
       "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
     ]
   },
@@ -143,12 +143,12 @@
   },
   "governance": {
     "mayExtendLocally": [
-      "Elegir tono, tamaño, icono de Tabler o punto.",
+      "Elegir variante, tamaño, icono de Tabler o punto.",
       "Escribir el texto.",
       "Colocarlo con className: márgenes o alineación."
     ],
     "mustEscalateToDS": [
-      "Tonos o tamaños nuevos.",
+      "Variantes o tamaños nuevos.",
       "Colores, alturas, radios o tipografía distintos de sus tokens.",
       "Badges sin texto o clickeables.",
       "Iconos que no sean de Tabler."

@@ -14,4 +14,4 @@ export { Card } from './Card'
 export type { CardProps } from './Card'
 
 export { Badge } from './Badge'
-export type { BadgeProps, BadgeSize, BadgeTone } from './Badge'
+export type { BadgeProps, BadgeSize, BadgeVariant } from './Badge'

@@ -20,10 +20,10 @@
     },
     {
       "name": "variant",
-      "type": "'primary' | 'secondary' | 'ghost' | 'danger'",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
       "default": "primary",
       "required": false,
-      "description": "Cuánto peso visual tiene: primary para la acción principal, secondary y ghost para las demás, danger para lo que borra o no se puede deshacer.",
+      "description": "Cuánto peso visual tiene: primary para la acción principal, secondary y ghost para las demás, error para lo que borra o no se puede deshacer.",
       "inherited": false
     },
     {
@@ -35,23 +35,23 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "ComponentType<IconProps>",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler. Se pasa el componente, no el elemento: icon={IconPlus}.",
+      "description": "Icono de Tabler delante del texto. Se pasa el componente, no el elemento: iconStart={IconPlus}.",
       "inherited": false
     },
     {
-      "name": "iconPosition",
-      "type": "'left' | 'right'",
-      "default": "left",
+      "name": "iconEnd",
+      "type": "ComponentType<IconProps>",
+      "default": null,
       "required": false,
-      "description": "De qué lado del texto va el icono.",
+      "description": "Icono de Tabler detrás del texto.",
       "inherited": false
     },
     {
-      "name": "loading",
+      "name": "isLoading",
       "type": "boolean",
       "default": false,
       "required": false,
@@ -87,7 +87,7 @@
       "type": "(event: MouseEvent<HTMLButtonElement>) => void",
       "default": null,
       "required": false,
-      "description": "Qué hace al pulsarlo. No se llama mientras loading está activo.",
+      "description": "Qué hace al pulsarlo. No se llama mientras isLoading está activo.",
       "inherited": true
     },
     {
@@ -119,11 +119,11 @@
     "intrinsic": [
       {
         "name": "hover",
-        "description": "El puntero está encima: el fondo cambia al token hover de su variante. ghost, que no tiene fondo, gana uno."
+        "description": "El puntero está encima: el fondo cambia al token hover de su variante. ghost, que no tiene fondo, gana uno. Solo si el botón se puede usar: desactivado o cargando, no cambia."
       },
       {
         "name": "pressed",
-        "description": "Se está pulsando: el fondo cambia al token pressed de su variante."
+        "description": "Se está pulsando: el fondo cambia al token pressed de su variante. Solo si el botón se puede usar."
       },
       {
         "name": "focus-visible",
@@ -133,7 +133,7 @@
     "authored": [
       {
         "name": "loading",
-        "prop": "loading",
+        "prop": "isLoading",
         "description": "Acción en curso. Cambia el icono por un círculo que gira, ignora los clics, se ve bloqueado y conserva el foco."
       },
       {
@@ -154,7 +154,7 @@
       "part": "leadingIcon",
       "element": "svg (icono de Tabler)",
       "optional": true,
-      "description": "Icono a la izquierda del texto. Oculto para el lector."
+      "description": "Icono delante del texto, con iconStart. Oculto para el lector."
     },
     {
       "part": "label",
@@ -166,13 +166,13 @@
       "part": "trailingIcon",
       "element": "svg (icono de Tabler)",
       "optional": true,
-      "description": "Icono a la derecha del texto, con iconPosition='right'. Oculto para el lector."
+      "description": "Icono detrás del texto, con iconEnd. Oculto para el lector."
     },
     {
       "part": "spinner",
       "element": "svg (IconLoader2)",
       "optional": true,
-      "description": "Círculo que gira mientras carga. Ocupa el lugar del icono. Oculto para el lector."
+      "description": "Círculo que gira mientras carga. Ocupa el lugar de iconStart, o el de iconEnd si es el único icono. Oculto para el lector."
     },
     {
       "part": "loadingText",
@@ -256,7 +256,7 @@
       "Con aria-labelledby, el nombre no suma «(cargando)»: solo queda aria-busy, que muchos lectores no anuncian.",
       "Cargando no es desactivado: usa aria-disabled y aria-busy en vez de disabled, para no perder el foco. Lo comprueba la historia KeyboardWhileLoading.",
       "Teclado (regla 2): la historia Keyboard recorre todas las variantes con Tab, comprueba el anillo doble sobre fondo claro y sobre fondo de marca, y pulsa con Enter y Espacio. Pasa en modo claro y oscuro.",
-      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. El texto y el icono de primary y danger pasan sobre su fondo en reposo, hover y pressed; los de secondary y ghost, sobre fondo neutro y sobre la página. El estado desactivado queda fuera de la regla, como dice docs/accesibilidad.md.",
+      "Contraste (regla 1): todas las parejas de color y fondo que usa pasan en docs/contraste.md, en modo claro y oscuro. El texto y el icono de primary y error pasan sobre su fondo en reposo, hover y pressed; los de secondary y ghost, sobre fondo neutro y sobre la página. El estado desactivado queda fuera de la regla, como dice docs/accesibilidad.md.",
       "Panel Accessibility de Storybook: 0 fallos y 0 casos sin resolver (Incomplete) en todas sus historias, en modo claro y oscuro."
     ]
   },

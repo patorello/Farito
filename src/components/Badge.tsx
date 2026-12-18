@@ -2,17 +2,17 @@ import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react'
 import type { IconProps } from '@tabler/icons-react'
 import { cn } from './cn'
 
-export type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
+export type BadgeVariant = 'secondary' | 'info' | 'success' | 'warning' | 'error'
 export type BadgeSize = 'sm' | 'md'
 
 export interface BadgeProps extends ComponentPropsWithRef<'span'> {
-  /** Which kind of state it communicates. */
-  tone?: BadgeTone
+  /** Which kind of state it communicates. secondary is the plain grey one. */
+  variant?: BadgeVariant
   /** How big it is. */
   size?: BadgeSize
-  /** Optional Tabler icon. */
-  icon?: ComponentType<IconProps>
-  /** Coloured dot to the left of the label. An alternative to the icon. */
+  /** Tabler icon before the label. */
+  iconStart?: ComponentType<IconProps>
+  /** Coloured dot before the label. An alternative to the icon. */
   dot?: boolean
   /**
    * The label. Required: the icon and the dot are hidden from screen readers,
@@ -24,20 +24,20 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
 // Every value comes from the badge's component tokens (tokens/tokens.json,
 // classes listed in docs/tokens.md). Dark mode needs no classes of its own:
 // the tokens change value with the system setting (tokens/README.md).
-const TONES: Record<BadgeTone, string> = {
-  neutral: 'bg-badge-background-neutral-strong text-badge-text-neutral border-badge-border-neutral',
+const VARIANTS: Record<BadgeVariant, string> = {
+  secondary: 'bg-badge-background-neutral-strong text-badge-text-neutral border-badge-border-neutral',
   info: 'bg-badge-background-info-subtle text-badge-text-info border-badge-border-info',
   success: 'bg-badge-background-success-subtle text-badge-text-success border-badge-border-success',
   warning: 'bg-badge-background-warning-subtle text-badge-text-warning border-badge-border-warning',
-  danger: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
+  error: 'bg-badge-background-error-subtle text-badge-text-error border-badge-border-error',
 }
 
-const DOT_COLORS: Record<BadgeTone, string> = {
-  neutral: 'bg-badge-dot-icon-neutral-subtle',
+const DOT_COLORS: Record<BadgeVariant, string> = {
+  secondary: 'bg-badge-dot-icon-neutral-subtle',
   info: 'bg-badge-dot-icon-info',
   success: 'bg-badge-dot-icon-success',
   warning: 'bg-badge-dot-icon-warning',
-  danger: 'bg-badge-dot-icon-error',
+  error: 'bg-badge-dot-icon-error',
 }
 
 const SIZES: Record<BadgeSize, string> = {
@@ -53,9 +53,9 @@ const SIZES: Record<BadgeSize, string> = {
  * mixing up "up to date" with "overdue" is not a cosmetic detail.
  */
 export function Badge({
-  tone = 'neutral',
+  variant = 'secondary',
   size = 'md',
-  icon: Icon,
+  iconStart: IconStart,
   dot = false,
   className,
   children,
@@ -67,7 +67,7 @@ export function Badge({
         'inline-flex items-center rounded-badge-radius border-badge-border-width-default',
         'text-badge-font-size leading-badge-line-height font-badge-font-weight',
         'whitespace-nowrap',
-        TONES[tone],
+        VARIANTS[variant],
         SIZES[size],
         className,
       )}
@@ -76,11 +76,11 @@ export function Badge({
       {dot && (
         <span
           aria-hidden="true"
-          className={cn('size-badge-dot-size shrink-0 rounded-badge-dot-radius', DOT_COLORS[tone])}
+          className={cn('size-badge-dot-size shrink-0 rounded-badge-dot-radius', DOT_COLORS[variant])}
         />
       )}
-      {!dot && Icon && (
-        <Icon
+      {!dot && IconStart && (
+        <IconStart
           stroke={2}
           aria-hidden="true"
           className="size-badge-icon-size shrink-0"
