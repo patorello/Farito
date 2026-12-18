@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Dialog",
   "file": "src/components/Dialog.tsx",
-  "import": "import { Dialog } from './components'",
+  "import": "import { Dialog } from '@/components'",
   "purpose": "Ventana modal: pide una decisión o un dato sin salir de la pantalla, como confirmar que se cancela un turno o agregar una nota, y bloquea el resto hasta que se cierra.",
   "neverUseFor": [
     "Avisar de algo que ya pasó, como un turno guardado: eso es un Toast, que no interrumpe.",

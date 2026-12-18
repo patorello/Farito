@@ -3,7 +3,7 @@ import { IconDownload, IconPlus, IconSearch, IconTrash } from '@tabler/icons-rea
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import { tabThrough } from '../stories/keyboard'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 const meta = {
   title: 'Components/Button',

@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Toast",
   "file": "src/components/Toast.tsx",
-  "import": "import { Toast } from './components'",
+  "import": "import { Toast } from '@/components'",
   "purpose": "Aviso breve sobre algo que acaba de pasar, como un turno guardado o un análisis que no se pudo subir. Lo anuncia el lector de pantalla sin mover el foco.",
   "neverUseFor": [
     "Pedir una decisión antes de seguir: eso es un Dialog.",

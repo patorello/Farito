@@ -8,7 +8,7 @@ import {
   IconStethoscope,
   IconTrash,
 } from '@tabler/icons-react'
-import { Badge, Button, Card, Input } from '../components'
+import { Badge, Button, Card, Input } from '@/components'
 
 /** Shown in the index menu. */
 export const title = 'Asistente'

@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IconCalendarEvent, IconCheck } from '@tabler/icons-react'
 import { tabThrough } from '../stories/keyboard'
-import { Badge } from './Badge'
-import { Button } from './Button'
+import { Badge, Button } from '@/components'
 
 const meta = {
   title: 'Components/Badge',

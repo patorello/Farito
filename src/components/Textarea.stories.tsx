@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { tabThrough } from '../stories/keyboard'
-import { Textarea } from './Textarea'
+import { Textarea } from '@/components'
 
 const meta = {
   title: 'Components/Textarea',

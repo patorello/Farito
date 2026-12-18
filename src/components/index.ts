@@ -1,8 +1,13 @@
 /**
  * Entry point for the components.
  *
- * Lets them be imported from a single place:
- *   import { Button, Badge } from './components'
+ * Every component and its types, from a single place. The rest of the project
+ * imports them from here, through the @/components alias (aliases.ts):
+ *   import { Button, Badge } from '@/components'
+ *
+ * Inside src/components, a component that uses another imports it from its own
+ * file ('@/components/Button'), not from here: going through this file would
+ * make it import itself.
  */
 export { Button } from './Button'
 export type { ButtonProps, ButtonSize, ButtonVariant } from './Button'

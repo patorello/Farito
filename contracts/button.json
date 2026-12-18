@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Button",
   "file": "src/components/Button.tsx",
-  "import": "import { Button } from './components'",
+  "import": "import { Button } from '@/components'",
   "purpose": "Lanza una acción en la misma pantalla: guardar, confirmar, borrar, buscar.",
   "neverUseFor": [
     "Ir a otra página o abrir un enlace: eso es un enlace (<a>), que el lector de pantalla anuncia distinto.",
