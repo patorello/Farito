@@ -41,7 +41,7 @@ const color = semantic.color
 /** The Tailwind class of a token, as docs/tokens.md lists it. */
 export function ClassLabel({ token }: { token: string }) {
   return (
-    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: '#1d4ed8' }}>{classOf(token)}</code>
+    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: 'var(--farito-semantic-color-text-brand)' }}>{classOf(token)}</code>
   )
 }
 
@@ -211,11 +211,11 @@ export function TypographySamples() {
         const weight = tokenAt(`semantic.typography.${style}.font-weight`)
         const weightValue = resolvedWeight(weight.value)
         return (
-          <div key={style} style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: 24, padding: '16px 0', borderTop: '1px solid #f0f0f0' }}>
+          <div key={style} style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: 24, padding: '16px 0', borderTop: '1px solid var(--farito-semantic-color-border-neutral)' }}>
             <div>
               <NameLabel>typography.{style}</NameLabel>
               <div><ClassLabel token={`typography.${style}.font-size`} /> <ValueLabel>· tamaño, interlineado y peso</ValueLabel></div>
-              <div style={{ fontSize: 12, color: '#737373', marginTop: 4 }}>{typeof group === 'object' && group !== null && '$description' in group ? String(group.$description) : ''}</div>
+              <div style={{ fontSize: 12, color: 'var(--farito-semantic-color-text-neutral-subtle)', marginTop: 4 }}>{typeof group === 'object' && group !== null && '$description' in group ? String(group.$description) : ''}</div>
               <div style={{ marginTop: 8, lineHeight: 1.5 }}>
                 <div><ValueLabel>font-size → {aliasPath(String(size.value))}</ValueLabel></div>
                 <div><ValueLabel>line-height → {aliasPath(String(lineHeight.value))} · </ValueLabel><ClassLabel token={`typography.${style}.line-height`} /></div>

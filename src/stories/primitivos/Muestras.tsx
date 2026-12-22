@@ -27,13 +27,13 @@ const SHADOW_PIECES = ['offset', 'blur'] as const
 
 export function NameLabel({ children }: { children: ReactNode }) {
   return (
-    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 12, color: '#525252' }}>{children}</code>
+    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 12, color: 'var(--farito-semantic-color-text-neutral-subtle)' }}>{children}</code>
   )
 }
 
 export function ValueLabel({ children }: { children: ReactNode }) {
   return (
-    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: '#a3a3a3' }}>{children}</code>
+    <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: 'var(--farito-semantic-color-text-neutral-subtle)' }}>{children}</code>
   )
 }
 
@@ -53,9 +53,9 @@ export function Section({ title, note, heading = true, children }: {
   children: ReactNode
 }) {
   return (
-    <section style={heading ? { marginBottom: 48, paddingTop: 24, borderTop: '1px solid #e5e5e5' } : { marginBottom: 48 }}>
+    <section style={heading ? { marginBottom: 48, paddingTop: 24, borderTop: '1px solid var(--farito-semantic-color-border-neutral)' } : { marginBottom: 48 }}>
       {heading && <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>{title}</h2>}
-      {note && <p style={{ fontSize: 14, color: '#525252', margin: '4px 0 20px' }}>{note}</p>}
+      {note && <p style={{ fontSize: 14, color: 'var(--farito-semantic-color-text-neutral-subtle)', margin: '4px 0 20px' }}>{note}</p>}
       {children}
     </section>
   )
@@ -68,7 +68,7 @@ export function Section({ title, note, heading = true, children }: {
 export function SamplesPage({ children }: { children: ReactNode }) {
   return (
     <Unstyled>
-      <div style={{ fontFamily: 'system-ui, sans-serif', color: '#171717' }}>{children}</div>
+      <div style={{ fontFamily: 'system-ui, sans-serif', color: 'var(--farito-semantic-color-text-neutral)' }}>{children}</div>
     </Unstyled>
   )
 }
@@ -111,7 +111,7 @@ export function ColorSamples({ heading = true }: SamplesProps) {
           </div>
         </div>
       </div>
-      <div style={{ fontSize: 13, color: '#525252', marginTop: 16 }}>
+      <div style={{ fontSize: 13, color: 'var(--farito-semantic-color-text-neutral-subtle)', marginTop: 16 }}>
         <p>
           La escala de marca comparte un único tono en todos sus escalones. La de Tailwind
           no: su tono se desvía según el escalón. El <strong>600</strong> de las dos coincide,
@@ -119,7 +119,7 @@ export function ColorSamples({ heading = true }: SamplesProps) {
         </p>
       </div>
       <details style={{ marginTop: 12, fontSize: 13 }}>
-        <summary style={{ cursor: 'pointer', color: '#525252' }}>Ver los valores</summary>
+        <summary style={{ cursor: 'pointer', color: 'var(--farito-semantic-color-text-neutral-subtle)' }}>Ver los valores</summary>
         <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '4px 16px' }}>
           {COLOR_FAMILIES.flatMap((family) =>
             stepsOf(tokens.color[family], isColor).map(({ name, value }) => (
@@ -274,8 +274,8 @@ export function ShadowSamples({ heading = true }: SamplesProps) {
             {stepsOf(tokens.shadow[piece], isDimension).map(({ name, value }) => (
               <div key={name} style={{ textAlign: 'center' }}>
                 <div style={{
-                  width: 72, height: 72, borderRadius: 8, background: '#fff',
-                  border: '1px solid #e5e5e5',
+                  width: 72, height: 72, borderRadius: 8, background: 'var(--farito-semantic-color-background-neutral)',
+                  border: '1px solid var(--farito-semantic-color-border-neutral)',
                   boxShadow: piece === 'offset'
                     ? `0 ${dimensionToCss(value)} 0 ${shadowColor}`
                     : `0 2px ${dimensionToCss(value)} ${shadowColor}`,
@@ -295,7 +295,7 @@ export function ShadowSamples({ heading = true }: SamplesProps) {
               <div style={{
                 width: 72, height: 72, borderRadius: 8,
                 background: colorToCss(value),
-                border: '1px solid #e5e5e5',
+                border: '1px solid var(--farito-semantic-color-border-neutral)',
               }} />
               <div style={{ marginTop: 6 }}><NameLabel>{name}</NameLabel></div>
               <ValueLabel>{colorToCss(value)}</ValueLabel>
@@ -321,7 +321,7 @@ export function BreakpointSamples({ heading = true }: SamplesProps) {
           }} />
         </div>
       ))}
-      <div style={{ fontSize: 13, color: '#525252', marginTop: 12 }}>
+      <div style={{ fontSize: 13, color: 'var(--farito-semantic-color-text-neutral-subtle)', marginTop: 12 }}>
         <p>Las barras están a media escala para que quepan: la de 1536px mide 768px en pantalla.</p>
       </div>
     </Section>
