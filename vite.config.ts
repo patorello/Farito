@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -18,5 +19,13 @@ export default defineConfig({
   preview: {
     port: 3000,
     strictPort: true,
+  },
+  // Logic tests (npm test): one Component.test.tsx next to each component.
+  // They run in Node with a simulated browser (jsdom). Keyboard and
+  // accessibility are tested in Storybook, in a real browser.
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/*.test.tsx'],
+    setupFiles: ['src/test/setup.ts'],
   },
 })
