@@ -138,14 +138,14 @@ function Row({ entry }: { entry: TokenEntry }) {
   return (
     <div style={{
       display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr) 290px', gap: 16, alignItems: 'center',
-      padding: '10px 0', borderTop: '1px solid #f0f0f0',
+      padding: '10px 0', borderTop: '1px solid var(--farito-semantic-color-border-neutral)',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', minHeight: 40 }}>
         <Preview entry={entry} target={target} />
       </div>
       <div>
         <div><NameLabel>{entry.name}</NameLabel> <ClassLabel token={entry.name} /></div>
-        <div style={{ fontSize: 13, color: '#525252', marginTop: 2, lineHeight: 1.4 }}>{entry.description}</div>
+        <div style={{ fontSize: 13, color: 'var(--farito-semantic-color-text-neutral-subtle)', marginTop: 2, lineHeight: 1.4 }}>{entry.description}</div>
       </div>
       <div style={{ whiteSpace: 'nowrap' }}><ValueLabel>→ </ValueLabel><NameLabel>{target}</NameLabel></div>
     </div>
@@ -163,7 +163,7 @@ function ComponentBlock({ name }: { name: (typeof COMPONENTS)[number] }) {
       <h3 style={{ fontSize: 16, fontWeight: 600, margin: '0 0 4px' }}>
         {componentName(name)} <ValueLabel>· {entries.length} tokens</ValueLabel>
       </h3>
-      <p style={{ fontSize: 14, color: '#525252', margin: '0 0 12px' }}>{group.$description}</p>
+      <p style={{ fontSize: 14, color: 'var(--farito-semantic-color-text-neutral-subtle)', margin: '0 0 12px' }}>{group.$description}</p>
       {entries.map((entry) => <Row key={entry.name} entry={entry} />)}
     </div>
   )

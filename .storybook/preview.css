@@ -3,13 +3,20 @@
    This gives the canvas the same surface the app uses, following the operating
    system's light/dark setting. Values come from Tailwind's own variables so
    they stay in step with the app. */
-body {
+body,
+.sbdocs-preview,
+.sbdocs-preview .docs-story {
   background: var(--color-white);
   color: var(--color-neutral-900);
 }
 
+/* The story boxes of a Docs page get the same surface. Storybook paints them
+   white in both of its themes, so a dark-mode component inside them sat on
+   white too. */
 @media (prefers-color-scheme: dark) {
-  body {
+  body,
+  .sbdocs-preview,
+  .sbdocs-preview .docs-story {
     background: var(--color-neutral-950);
     color: var(--color-neutral-100);
   }
